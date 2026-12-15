@@ -1,0 +1,43 @@
+/* A single timeline in viewport units. Camera yaw is positive to the left.
+   Keeping the same timeline on the way back also reverses every hinge. */
+(() => {
+  const smooth = (a,b,t) => {
+    const k = Math.min(1,Math.max(0,(t-a)/(b-a)))
+    return k*k*(3-2*k)
+  }
+  const rooms = [
+    {start:4.35, side: 1, z:-15.6},
+    {start:8.10, side:-1, z:-36.4},
+    {start:11.85,side: 1, z:-57.2}
+  ]
+  const stops = [0,...rooms.map(r=>r.start+.42),15]
+  // Shape-preserving Hermite splines keep the camera inside the apertures,
+  // with zero speed at stops and continuous velocity between waypoints.
+  function curve(knots) {
+    const slopes = knots.slice(1).map(([time,v],i)=>(v-knots[i][1])/(time-knots[i][0]))
+    const tangents = knots.map((_,i) => {
+      let a=slopes[i-1],b=slopes[i]
+      return a*b>0 ? 2*a*b/(a+b) : 0
+    })
+    return t => {
+      let i=0
+      while (i+2<knots.length && t>knots[i+1][0]) i++
+      const [a,x]=knots[i], [b,y]=knots[i+1]
+      const u=Math.min(1,Math.max(0,(t-a)/(b-a)))
+      return x+(y-x)*u*u*(3-2*u)+(b-a)*u*(1-u)*((1-u)*tangents[i]-u*tangents[i+1])
+    }
+  }
+  const x=[[0,0]], z=[[0,54],[.6,32],[1.28,13.2],[1.9,6.6],[2.43,0],[2.97,-9.6]]
+  const yaw=[[0,0]], height=[[0,1.2],[1.05,1.75],[1.9,2.52],[2.6,2.3],[3,2.64]]
+  rooms.forEach(({start:t,z:cz,side:s},i)=>{
+    x.push([t-1.11,0],[t-.84,-s*.78],[t-.51,-s*5.2],[t,-s*11.1],[t+.84,-s*11.1],[t+1.35,-s*5.2],[t+1.68,-s*.78],[t+1.96,0])
+    z.push([t-1.04,cz+1.7],[t-.7,cz+.14],[t-.46,cz],[t+1.30,cz],[t+1.54,cz-.14],[t+1.88,cz-1.7])
+    yaw.push([t-1.37,0],[t-1.04,s*.47],[t-.74,s*.94],[t-.5,s],[t+1.34,s],[t+1.58,s*.94],[t+1.88,s*.47],[t+2.21,0])
+    height.push([t-.53,2.44],[t,3.05],[t+.84,3.05],[t+1.35,2.44],[t+2.0,2.62])
+    if (i<2) z.push([t+2.3,cz-10.4])
+  })
+  z.push([14.32,-65.1],[14.93,-73.8],[15,-73.8])
+  height.push([14.15,2.55],[14.9,3.04])
+  const coords=[x,height,z,yaw].map(curve)
+  window.Journey = {smooth,stops,rooms,pose:t=>coords.map(f=>f(t))}
+})()

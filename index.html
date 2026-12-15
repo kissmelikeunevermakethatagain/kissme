@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru" data-type="product" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+  <meta charset="utf-8">
+  <script id="local-entry">if(location.protocol==="file:")location.replace("kissme.html"+location.hash)</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>kissme — сайты, 3D-модели и анимация</title>
+  <meta name="description" content="Я создаю сайты, 3D-модели и анимацию. Загляните в три зала замка kissme, чтобы увидеть мои работы и обсудить свой проект.">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <meta name="theme-color" content="#070a10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="kissme — сайты, 3D-модели и анимация">
+  <meta property="og:description" content="Три проекта в залах готического замка. Интерактивное портфолио kissme.">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="public/media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="public/media/castle.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="public/media/kissme.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="src/style.css">
+  <script>document.documentElement.classList.add('m-enter','js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head>
+<body>
+  <!-- Full-screen product stage. kissme's castle is one continuous WebGL scene across five destinations. -->
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="star" viewBox="0 0 20 24"><path fill="currentColor" stroke="none" d="M10 0Q11 11 20 12Q11 13 10 24Q9 13 0 12Q9 11 10 0Z"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+  <header class="mast">
+    <a class="skip skip-link" href="#evil-wig" data-go="1">К первой работе</a>
+    <nav class="navigation" aria-label="Главное меню">
+      <a href="#castle" data-go="0" aria-current="location">Главная</a>
+      <a href="#evil-wig" data-go="1">Проекты</a>
+      <button data-dialog="about">Обо мне</button>
+      <a href="#contact" data-go="4">Контакты</a>
+    </nav>
+    <div class="tools">
+      <button id="audio" aria-pressed="false" aria-label="Звук" class="sound glass">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Звук <span id="audio-state">выкл.</span></span>
+      </button>
+      <button class="menu" aria-label="Открыть меню" data-dialog="map"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top" data-big-scene="castle">
+    <div id="view" aria-hidden="true">
+      <div id="poster"></div>
+      <canvas id="world"></canvas>
+      <div id="grade"></div>
+      <canvas id="embers"></canvas>
+    </div>
+    <section class="hero destination" data-enter id="castle">
+      <div class="wrap">
+        <h1>
+          <img src="public/media/kissme.webp" width="2172" height="724" alt="kissme" fetchpriority="high">
+          <span class="specialties">Сайты <svg aria-hidden="true"><use href="#star"/></svg> 3D-модели <svg aria-hidden="true"><use href="#star"/></svg> Анимация</span>
+        </h1>
+      </div>
+    </section>
+    <section class="room destination" id="evil-wig">
+      <a class="projection glass" href="https://kissmelikeunevermakethatagain.github.io/EvilWig/v2/#top" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img src="public/media/evil-wig.webp" width="1368" height="798" alt="Сайт мастера париков ручной работы"></div>
+        <div class="caption"><div><span>Зал I</span><h2>Evil Wig</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
+      </a>
+    </section>
+    <section class="room destination" id="buh-innovacia">
+      <a class="projection glass" href="https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img src="public/media/buh.webp" width="1368" height="798" alt="Сайт бухгалтерской компании"></div>
+        <div class="caption"><div><span>Зал II</span><h2>Бух-инновация</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
+      </a>
+    </section>
+    <section class="room destination" id="made-by-chopa">
+      <a class="projection glass" href="https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img src="public/media/chopa.webp" width="1368" height="798" alt="Интерактивное портфолио цифровой студии"></div>
+        <div class="caption"><div><span>Зал III</span><h2>made by chopa</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
+      </a>
+    </section>
+    <section id="contact" class="destination">
+      <div class="invitation glass">
+        <h2>Есть идея для проекта?</h2>
+        <p>Напишите мне, и мы обсудим, как её воплотить.</p>
+        <div class="contact-links">
+          <a class="telegram" href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.2 3.5 2.8 10.6c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5L18.1 7c.5-.3.9-.1.5.3L9.8 15l-.3 4.3c.4 0 .6-.2.9-.4l2.2-2.1 4.7 3.4c.9.5 1.6.2 1.8-.9l3.2-14.5c.3-1.1-.4-1.7-1.1-1.3Z"/></svg>Telegram</a>
+          <div class="email"><a href="mailto:myalovatski@gmail.com">myalovatski@gmail.com</a>
+            <button id="copy" aria-label="Скопировать почту" title="Скопировать почту"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg></button>
+          </div>
+        </div>
+        <span id="feedback" role="status"></span>
+      </div>
+    </section>
+  </main>
+  <nav class="rail" aria-label="Остановки в замке">
+    <a href="#castle" data-go="0" aria-current="location" aria-label="У ворот"></a>
+    <a href="#evil-wig" data-go="1" aria-label="Evil Wig"></a>
+    <a href="#buh-innovacia" data-go="2" aria-label="Бух-инновация"></a>
+    <a href="#made-by-chopa" data-go="3" aria-label="made by chopa"></a>
+    <a href="#contact" data-go="4" aria-label="Тронный зал"></a>
+  </nav>
+
+  <div class="bottom">
+    <button class="map-link" data-dialog="map">
+      <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.5"/><path d="m20.6 9.1-3.1 8.5-6.1 5.3 3.1-8.5zM16 1v6m0 18v6M1 16h6m18 0h6"/><path fill="currentColor" d="m20.6 9.1-3.1 8.5-3-3.2z"/></svg>
+      <span>Карта замка</span>
+    </button>
+    <button class="advance" aria-label="Перейти к первому проекту">
+      <span>Листайте вниз</span>
+      <svg viewBox="0 0 48 48"><path d="M24 3V43M8 21Q20 25 24 40Q28 25 40 21M15 28Q21 32 24 43Q27 32 33 28"/><path d="M24 1 27 9 24 16 21 9Z" fill="currentColor"/></svg>
+    </button>
+    <div class="view-tools">
+      <button class="pause" aria-label="Остановить эффекты" title="Остановить эффекты" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button class="fullscreen" aria-label="Во весь экран" title="Во весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+  </div>
+
+  <dialog id="map" class="glass" aria-labelledby="map-title">
+    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <h2 id="map-title">Карта замка</h2>
+    <div class="stops">
+      <a href="#castle" data-go="0"><img src="public/media/castle.webp" alt="" width="70" height="39">У ворот</a>
+      <a href="#evil-wig" data-go="1"><img src="public/media/evil-wig.webp" alt="" width="70" height="39">Evil Wig</a>
+      <a href="#buh-innovacia" data-go="2"><img src="public/media/buh.webp" alt="" width="70" height="39">Бух-инновация</a>
+      <a href="#made-by-chopa" data-go="3"><img src="public/media/chopa.webp" alt="" width="70" height="39">made by chopa</a>
+      <a href="#contact" data-go="4"><img src="public/media/throne.webp" alt="" width="70" height="39">Контакты</a>
+    </div>
+    <button class="about-link" data-dialog="about">Обо мне <svg><use href="#arrow"/></svg></button>
+  </dialog>
+  <dialog id="about" class="glass" aria-labelledby="about-title">
+    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <h2 id="about-title">Я kissme</h2>
+    <p>Создаю сайты, моделирую в 3D и работаю с анимацией. Мне нравится придумывать, как посетитель будет двигаться по сайту.</p>
+    <p>Для своего портфолио я выбрал готический замок. В каждом из трёх залов можно открыть одну из моих работ.</p>
+    <a class="about-link" href="#contact" data-go="4">Обсудить проект <svg><use href="#arrow"/></svg></a>
+  </dialog>
+  <script type="module">if(location.protocol!=='file:')import('./assets/motion/motion.js')</script>
+  <script defer src="public/vendor/three.min.js"></script>
+  <script defer src="src/path.js"></script>
+  <script defer src="src/bridge.js"></script>
+  <script defer src="src/architecture.js"></script>
+  <script defer src="src/forest.js"></script>
+  <script defer src="src/castle.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
