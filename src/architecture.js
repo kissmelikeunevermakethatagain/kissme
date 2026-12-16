@@ -288,24 +288,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   function windowBay(parent,x,z,angle,mat=wall) {
     mesh(parent,new T.PlaneGeometry(W,14.2),mat,x,7.1,z,angle)
   }
-  for(let i=0;i<7;i++){
-    const z=-(i+.5)*W
-    vault(halls,z)
-    if(i)rib(halls,-i*W)
-    for(const s of [-1,1]){
-      const room=rooms.find(r=>Math.abs(r.z-z)<.1 && r.side===s)
-      if(room){
-        const g=place(halls,new T.Group(),-s*W/2,0,z,s*PI/2)
-        door(g,room.start)
-        mesh(g,new T.PlaneGeometry(W,4.2),ashlar,0,12.5)
-      } else {
-        windowBay(halls,-s*W/2,z,s*PI/2)
-        candles(halls,-s*4.68,z,6)
-      }
-      if(i)column(halls,-s*5.08,-i*W)
-      candles(halls,-s*4.26,-i*W-.76,7)
-    }
-  }
+  buildNave({halls,maps,mesh,place,light,W,rooms,door,vault,candles})
   const chapels=rooms.map((room,i)=>{
     const g=place(scene,new T.Group(),-room.side*W/2,0,room.z,room.side*PI/2)
     const glass=material(maps.wall,[0xffa275,0x8cceff,0x7794ff][i])

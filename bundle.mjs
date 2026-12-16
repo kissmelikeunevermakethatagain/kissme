@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const types={webp:'image/webp',jpg:'image/jpeg',woff2:'font/woff2',svg:'image/svg+xml'}
 const data=file=>'data:'+types[file.split('.').pop()]+';base64,'+read(file).toString('base64')
-const media=['castle','valley','boughs','bridge','gate','wall','throne','floor','vault','frame','kissme','evil-wig','buh','chopa']
+const media=['castle','valley','boughs','bridge','gate','wall','throne','floor','vault','limestone','runner','frame','kissme','evil-wig','buh','chopa']
 const baked=Object.fromEntries(media.map(n=>[n,data('public/media/'+n+'.webp')]))
 const html=read('index.html','utf8')
   .replace(/<script id="local-entry">.*?<\/script>/,'')

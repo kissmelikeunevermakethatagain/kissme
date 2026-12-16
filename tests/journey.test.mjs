@@ -96,3 +96,18 @@ test('Gallery paintings use local textures and keep the project links',()=>{
     assert.ok(bundle.includes('"'+id+'":"data:image/webp;base64,'))
   }
 })
+
+test('Corridor textures ship offline and the camera clears every pier and lantern',()=>{
+  const bundle=code('kissme.html')
+  for(const id of ['limestone','runner']){
+    assert.ok(bundle.includes('"'+id+'":"data:image/webp;base64,'))
+  }
+  for(let k=2400;k<14930;k++){
+    const [x,y,z]=pose(k/1000)
+    for(let bay=1;bay<7;bay++){
+      const dz=z+10.4*bay
+      assert.ok(Math.hypot(Math.abs(x)-4.94,dz)>1.05)
+      assert.ok(Math.hypot(Math.abs(x)-3.38,y-4.93,dz)>1.25)
+    }
+  }
+})

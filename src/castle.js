@@ -9,11 +9,12 @@ window.prepareWorld=async function(canvas) {
   scene.fog=new T.FogExp2(0x131b29,.031)
   const loader=new T.TextureLoader()
   const textures={}
-  const sources=['valley','boughs','bridge','gate','wall','throne','vault','floor','frame','evil-wig','buh','chopa']
+  const sources=['valley','boughs','bridge','gate','wall','throne','vault','limestone','runner','floor','frame','evil-wig','buh','chopa']
   await Promise.all(sources.map(async name=>{
     const texture=await loader.loadAsync(window.baked?.[name]||'public/media/'+name+'.webp')
     texture.colorSpace=T.SRGBColorSpace
     if(name==='floor'||name==='bridge')texture.wrapS=texture.wrapT=T.RepeatWrapping
+    if(name==='limestone'||name==='runner')texture.wrapS=texture.wrapT=T.MirroredRepeatWrapping
     textures[name]=texture
   }))
   const renderer=new T.WebGLRenderer({canvas,context,...options})
@@ -26,7 +27,7 @@ window.prepareWorld=async function(canvas) {
   const resolution={value:new T.Vector2()}
   const projector={value:new T.Vector4()}
   const ground=new T.Mesh(new T.PlaneGeometry(60,92),new T.ShaderMaterial({
-    uniforms:{stone:{value:textures.floor},projector},
+    uniforms:{stone:{value:textures.floor},rug:{value:textures.runner},projector},
     vertexShader:`
       varying vec3 v;
       void main(){
@@ -36,7 +37,7 @@ window.prepareWorld=async function(canvas) {
       }`,
     fragmentShader:`
       varying vec3 v;
-      uniform sampler2D stone;
+      uniform sampler2D stone,rug;
       uniform vec4 projector;
       void main(){
         // Diffuse stone. Light is tied to the masonry and candle positions.
@@ -54,7 +55,24 @@ window.prepareWorld=async function(canvas) {
         vec2 delta=(v.xz-projector.xy)*vec2(.31,.38);
         float spill=exp(-dot(delta,delta))*projector.w;
         light+=mix(vec3(.86,.43,.22),vec3(.20,.46,.76),projector.z)*spill;
-        vec3 col=tile*light;
+        float hall=1.-smoothstep(72.75,72.82,-v.z);
+        float lamp=exp(-pow(abs(bay-5.2)*.47,2.));
+        float well=exp(-pow(abs(x-3.42)*.64,2.));
+        float spillWindow=pow(max(0.,sin(bay*.302)),3.);
+        light+=hall*corridor*(vec3(.44,.21,.064)*lamp*(.26+well)
+          +vec3(.19,.3,.5)*spillWindow*(.4+well));
+        float pillar=length(vec2(x-4.91,min(bay,10.4-bay)));
+        light*=1.-hall*.83*(1.-smoothstep(.55,1.7,pillar));
+        vec3 velvet=texture2D(rug,vec2(v.x/3.2+.5,-v.z/4.8)).rgb;
+        float endDist=min(-v.z-.6,86.25+v.z);
+        float strip=smoothstep(0.,.03,endDist)*(1.-smoothstep(1.592,1.6,x));
+        vec3 hem=texture2D(rug,vec2(endDist/3.2,v.x/4.8)).rgb;
+        velvet=mix(hem,velvet,smoothstep(.25,.28,endDist));
+        light*=1.-.47*exp(-pow(abs(x-4.09)*1.96,2.)-pow(abs(min(bay,10.4-bay)-.9)*2.,2.));
+        light*=1.-.42*exp(-pow(abs(x-4.2)*2.,2.)-pow(abs(bay-5.2)*1.8,2.));
+        vec3 col=mix(tile,velvet*vec3(.77,.79,.88),strip)*light;
+        col*=1.-hall*.46*exp(-abs(x-1.61)*26.);
+
         gl_FragColor=vec4(mix(col,vec3(.012,.017,.03),smoothstep(20.,57.,dist)),1.);
         #include <colorspace_fragment>
       }`
