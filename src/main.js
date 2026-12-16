@@ -30,11 +30,13 @@
     ctx.clearRect(0,0,w,h)
     ctx.globalCompositeOperation='lighter'
 
-    for(const [a,b,c,d,e] of particles){
+    const count=Math.min(particles.length,Math.ceil(w*h/8400))
+    for(let i=0;i<count;i++){
+      const [a,b,c,d,e]=particles[i]
       const x=w*(a+.028*Math.sin(seconds*.23+c*17)),y=(b-seconds*(.008+d*.013)-.018*t+20)%1
       const power=(.52+.46*Math.sin(e*10+seconds*1.6))*Math.min(1,y*4,(1-y)*6)
       const glow=c>.38
-      ctx.globalAlpha=power*(t>1?.62:glow?.78:.39)
+      ctx.globalAlpha=power*(t>1?.43:glow?.68:.35)
       ctx.fillStyle=glow?'#ffc18a':'#d9eaff'
       const radius=.45+1.3*e
       ctx.beginPath();ctx.ellipse(x,y*h,radius*.7,radius,e*1.6,0,Math.PI*2);ctx.fill()
@@ -51,9 +53,16 @@
     unit=(root.scrollHeight-innerHeight)/(shortRoute()?last:duration)
     if(priorUnit && (routeChanged||Math.abs(unit-priorUnit)>1))scrollTarget(target)
     else target=readScroll()
-    dust.width=innerWidth;dust.height=innerHeight
+    const scale=Math.min(1,1440/innerWidth)
+    dust.width=innerWidth*scale;dust.height=innerHeight*scale
     world?.resize()
     lastDraw=lastDust=-1
+  }
+  for(const stop of all('.rail a')){
+    const name=document.createElement('span')
+    name.className='stop-name'
+    name.textContent=stop.getAttribute('aria-label')
+    stop.append(name)
   }
   function changeStop(index){
     if(index===current)return
@@ -121,10 +130,11 @@
     }
     try {history.replaceState(null,'','#'+sections[i].id)}catch{}
   }
+  let modalOpen=false
   function frame(now){
     const dt=Math.min(.09,(now-lastFrame)/1000)
     lastFrame=now
-    if(!paused){
+    if(!paused && !modalOpen){
       sceneTime+=dt
       const follow=1-Math.exp(-dt*3.4)
       driftX+=(pointerX-driftX)*follow
@@ -146,7 +156,15 @@
       progress+=distance*(1-Math.exp(-dt*9))
       if(Math.abs(distance)<.00025)progress=target
     }
-    const changed=progress!==lastDraw
+    // Keep the bridge in view on a slow connection until the halls are textured.
+    if(world && !world.interiorReady && progress>1.3){
+      if(trip && !trip.skip)trip.start+=dt*1000
+      progress=1.3
+    }
+    // Once inside a room, both the camera and doors hold still for reading.
+    const still=rooms.find(r=>progress>=r.start && progress<=r.start+.84)
+    const shown=still ? still.start+.42 : progress
+    const changed=shown!==lastDraw
     if(changed){
       update(progress)
       lastMove=now
@@ -155,15 +173,15 @@
       world?.settle(progress,sceneTime)
       lastMove=0
     }
-    if(world && (changed||(!paused && (progress<1.6 || lastMove) && now-lastDust>=40))){
+    if(world && (changed||(!paused && !modalOpen && (progress<1.6 || (lastMove&&!still)) && now-lastDust>=40))){
       world.draw(progress,sceneTime,dt,changed,driftX,driftY)
       if(!root.classList.contains('ready'))root.classList.add('ready')
     }
-    if(lastDust<0 || (!paused && now-lastDust>=40) || (changed&&paused)){
+    if(lastDust<0 || (!paused && !modalOpen && now-lastDust>=40) || (changed&&paused)){
       atmosphere(progress,sceneTime)
       lastDust=now
     }
-    lastDraw=progress
+    lastDraw=shown
     requestAnimationFrame(frame)
   }
   // Native wheel and touch scrolling always take priority over a menu journey.
@@ -210,6 +228,7 @@
     b.onclick=()=>{
       $('dialog[open]')?.close()
       const dialog=$('#'+b.dataset.dialog)
+      modalOpen=true
       if(b.dataset.service!==undefined){
         const item=dialog.querySelectorAll('details')[+b.dataset.service]
         item.open=true
@@ -222,6 +241,7 @@
     }
   }
   for(const panel of all('dialog')){
+    panel.addEventListener('close',()=>{modalOpen=!!$('dialog[open]')})
     panel.querySelector('.close').onclick=()=>panel.close()
     panel.addEventListener('click',e=>{
       if(e.target!==panel)return
@@ -274,12 +294,13 @@
     flat=true
     world=null
     root.classList.remove('ready')
+    root.classList.add('flat')
     resize()
     lastDraw=-1
   }
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();fallback()})
   function prepare(){
-    prepareWorld(canvas).then(w=>{
+    prepareWorld(canvas,progress,fallback).then(w=>{
       if(!w)return fallback()
       flat=false;world=w;lastDraw=-1
     }).catch(error=>{console.warn('Статичная галерея kissme',error);fallback()})

@@ -256,7 +256,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   }
   function candles(parent,x,z,count){
     for(let i=0;i<count;i++){
-      const height=.15+.64*(Math.abs(Math.sin(135.8*i+x))**3)
+      const height=.19+.74*(Math.abs(Math.sin(135.8*i+x))**3)
       const px=x+Math.sin(7*i)*.43,pz=z+Math.cos(11*i)*.34
       mesh(parent,new T.CylinderGeometry(.048,.06,height,8),wax,px,height/2,pz)
       mesh(parent,new T.SphereGeometry(.037,6,5).scale(.65,1.96,.72),warm,px,height+.1,pz)
@@ -288,100 +288,107 @@ window.buildCastle = function (scene, maps, time, galleries) {
   function windowBay(parent,x,z,angle,mat=wall) {
     mesh(parent,new T.PlaneGeometry(W,14.2),mat,x,7.1,z,angle)
   }
-  buildNave({halls,maps,mesh,place,light,W,rooms,door,vault,candles})
-  const chapels=rooms.map((room,i)=>{
-    const g=place(scene,new T.Group(),-room.side*W/2,0,room.z,room.side*PI/2)
-    const glass=i===3?material(maps.library,0xffe4c3):material(maps.wall,[0xffa275,0x8cceff,0x7794ff][i])
-    for(let bay=0;bay<2;bay++){
-      const z=-(bay+.5)*W
-      vault(g,z)
-      rib(g,-bay*W)
-      for(const s of [-1,1]){
-        windowBay(g,s*W/2,z,-s*PI/2,glass)
-        column(g,s*5.08,-bay*W)
-        candles(g,s*4.35,z+1,8)
-        candles(g,s*4.25,-bay*W-.82,7)
+  let flames,lightMat,chapels=[]
+  halls.visible=false
+  function buildInterior(){
+    buildNave({halls,maps,mesh,place,light,W,rooms,door,vault,candles})
+    chapels=rooms.map((room,i)=>{
+      const g=place(scene,new T.Group(),-room.side*W/2,0,room.z,room.side*PI/2)
+      const glass=i===3?material(maps.library,0xffe4c3):material(maps.wall,[0xffa275,0x8cceff,0x7794ff][i])
+      for(let bay=0;bay<2;bay++){
+        const z=-(bay+.5)*W
+        vault(g,z)
+        rib(g,-bay*W)
+        for(const s of [-1,1]){
+          windowBay(g,s*W/2,z,-s*PI/2,glass)
+          column(g,s*5.08,-bay*W)
+          candles(g,s*4.35,z+1,8)
+          candles(g,s*4.25,-bay*W-.82,7)
+        }
+      }
+      windowBay(g,0,-2*W,0,glass)
+      for(const s of [-1,1]) {
+        column(g,s*4.75,-W*2+.24)
+        candles(g,s*2.7,-W*2+1,12)
+        candles(g,s*3.55,-W*1.23,12)
+      }
+      batch(g)
+      galleries.push(i===3 ? buildBook(g,maps) : buildGallery(g,maps,time,i))
+      return g
+    })
+
+    // The apse opens into a wider chamber. Relief follows the throne, the
+    // stairs and the two statues so they separate from the far rose window.
+    const apse=place(halls,new T.Group(),0,0,-9*W)
+    rib(apse,0)
+    for(const s of [-1,1]){
+      column(apse,s*5.09,0)
+      windowBay(apse,s*10.4,0,0)
+      candles(apse,s*4.24,.82,13)
+      for(let i=0;i<2;i++)windowBay(apse,s*14.6,-W*(.5+i),-s*PI/2)
+    }
+    mesh(apse,new T.PlaneGeometry(31,20),ceiling,0,13.8,-9).rotation.x=PI/2
+    const apseGeo=new T.PlaneGeometry(29.8,13.68,180,120)
+    const pos=apseGeo.attributes.position,uv=apseGeo.attributes.uv
+    for(let i=0;i<pos.count;i++){
+      const x=Math.abs(pos.getX(i)), y=pos.getY(i)+6.84
+      const steps=Math.max(0,1.9-y)*.34
+      const seat=1.4*(1-smooth(1.7,2.95,x))*(1-smooth(3.9,10.6,y))
+      const angels=1.1*(1-smooth(.6,2.4,Math.abs(x-10.7)))
+      const relief=steps+seat+angels
+      pos.setXYZ(i,pos.getX(i)*(1-relief/13.5),pos.getY(i)+(3.04-y)*relief/13.5,relief)
+      uv.setY(i,.185+.815*uv.getY(i))
+    }
+    mesh(apse,apseGeo,material(maps.throne,0xffffff,{fog:false}),0,6.84,-14.5)
+    for(const s of [-1,1]){
+      for(let i=0;i<5;i++){
+        candles(apse,s*(4.4+i*.52),-4.1-i*1.55,9)
       }
     }
-    windowBay(g,0,-2*W,0,glass)
-    for(const s of [-1,1]) {
-      column(g,s*4.75,-W*2+.24)
-      candles(g,s*2.7,-W*2+1,12)
-      candles(g,s*3.55,-W*1.23,12)
-    }
-    batch(g)
-    galleries.push(i===3 ? buildBook(g,maps) : buildGallery(g,maps,time,i))
-    return g
-  })
+    batch(halls)
 
-  // The apse opens into a wider chamber. Relief follows the throne, the
-  // stairs and the two statues so they separate from the far rose window.
-  const apse=place(halls,new T.Group(),0,0,-9*W)
-  rib(apse,0)
-  for(const s of [-1,1]){
-    column(apse,s*5.09,0)
-    windowBay(apse,s*10.4,0,0)
-    candles(apse,s*4.24,.82,13)
-    for(let i=0;i<2;i++)windowBay(apse,s*14.6,-W*(.5+i),-s*PI/2)
+    // Light sprites have soft edges, no square alpha borders or hard depth writes.
+    const lights=new T.BufferGeometry()
+    lights.setAttribute('position',new T.Float32BufferAttribute(lightData.flatMap(([p])=>p.toArray()),3))
+    lights.setAttribute('size',new T.Float32BufferAttribute(lightData.map(d=>d[1]),1))
+    lights.setAttribute('power',new T.Float32BufferAttribute(lightData.map(d=>d[2]),1))
+    lightMat=new T.ShaderMaterial({
+      uniforms:{time,scale:{value:650}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+      vertexShader:`
+        uniform float time, scale;
+        attribute float size,power;
+        varying float strength;
+        void main(){
+          vec4 p=modelViewMatrix*vec4(position,1.);
+          float d=-p.z;
+          gl_Position=projectionMatrix*p;
+          float flicker=sin(time*7.+position.x*16.)*.06+sin(time*13.+position.z)*.04;
+          gl_PointSize=clamp(size*scale/max(d,.01),1.,480.);
+          strength=power*(.9+flicker)*smoothstep(.2,2.,d)*(1.-smoothstep(21.,58.,d));
+        }`,
+      fragmentShader:`
+        varying float strength;
+        void main(){
+          float r=distance(gl_PointCoord,vec2(.5))*2.;
+          float f=max(0.,1.-r);
+          gl_FragColor=vec4(1.,.45,.16,strength*pow(f,3.6)*.67);
+        }`
+    })
+    flames=new T.Points(lights,lightMat)
+    flames.visible=false
+    scene.add(flames)
   }
-  mesh(apse,new T.PlaneGeometry(31,20),ceiling,0,13.8,-9).rotation.x=PI/2
-  const apseGeo=new T.PlaneGeometry(29.8,13.68,180,120)
-  const pos=apseGeo.attributes.position,uv=apseGeo.attributes.uv
-  for(let i=0;i<pos.count;i++){
-    const x=Math.abs(pos.getX(i)), y=pos.getY(i)+6.84
-    const steps=Math.max(0,1.9-y)*.34
-    const seat=1.4*(1-smooth(1.7,2.95,x))*(1-smooth(3.9,10.6,y))
-    const angels=1.1*(1-smooth(.6,2.4,Math.abs(x-10.7)))
-    const relief=steps+seat+angels
-    pos.setXYZ(i,pos.getX(i)*(1-relief/13.5),pos.getY(i)+(3.04-y)*relief/13.5,relief)
-    uv.setY(i,.185+.815*uv.getY(i))
-  }
-  mesh(apse,apseGeo,material(maps.throne,0xffffff,{fog:false}),0,6.84,-14.5)
-  for(const s of [-1,1]){
-    for(let i=0;i<5;i++){
-      candles(apse,s*(4.4+i*.52),-4.1-i*1.55,9)
-    }
-  }
-  batch(halls)
-
-  // Light sprites have soft edges, no square alpha borders or hard depth writes.
-  const lights=new T.BufferGeometry()
-  lights.setAttribute('position',new T.Float32BufferAttribute(lightData.flatMap(([p])=>p.toArray()),3))
-  lights.setAttribute('size',new T.Float32BufferAttribute(lightData.map(d=>d[1]),1))
-  lights.setAttribute('power',new T.Float32BufferAttribute(lightData.map(d=>d[2]),1))
-  const lightMat=new T.ShaderMaterial({
-    uniforms:{time,scale:{value:650}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-    vertexShader:`
-      uniform float time, scale;
-      attribute float size,power;
-      varying float strength;
-      void main(){
-        vec4 p=modelViewMatrix*vec4(position,1.);
-        float d=-p.z;
-        gl_Position=projectionMatrix*p;
-        float flicker=sin(time*7.+position.x*16.)*.06+sin(time*13.+position.z)*.04;
-        gl_PointSize=clamp(size*scale/max(d,.01),1.,480.);
-        strength=power*(.9+flicker)*smoothstep(.2,2.,d)*(1.-smoothstep(21.,58.,d));
-      }`,
-    fragmentShader:`
-      varying float strength;
-      void main(){
-        float r=distance(gl_PointCoord,vec2(.5))*2.;
-        float f=max(0.,1.-r);
-        gl_FragColor=vec4(1.,.43,.13,strength*pow(f,4.0)*.62);
-      }`
-  })
-  const flames=new T.Points(lights,lightMat)
-  scene.add(flames)
-  return function update(t,resolution,z){
+  return {buildInterior,update}
+  function update(t,resolution,z,x){
     if(t<2.43)updateFire(z)
     wings.opacity=smooth(.94,1.32,t)
-    lightMat.uniforms.scale.value=resolution
+    if(lightMat)lightMat.uniforms.scale.value=resolution
     outside.visible=t<2.43
-    halls.visible=t>1.3
+    // Beyond the jamb the camera faces the room until it crosses back.
+    halls.visible=t>1.3 && Math.abs(x)<W/2+.6
     gate.visible=t<3.15
-    flames.visible=t>1.3
-    chapels.forEach((g,i)=>g.visible=Math.abs(t-rooms[i].start-.42)<1.9)
+    if(flames)flames.visible=t>1.3
+    chapels.forEach((g,i)=>g.visible=Math.abs(t-rooms[i].start-.42)<1.53)
     for(const {hinges,start,entrance} of moving){
       let swing=entrance?smooth(1.46,2.25,t):
         smooth(start-1.03,start-.46,t)*(1-smooth(start+1.30,start+1.87,t))

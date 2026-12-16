@@ -27,7 +27,7 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
         float d=distance(v,cameraPosition);
         vec3 color=vec3(.008,.015,.022)+tile*vec3(.68,.75,.9);
         if(deck>.5){
-          // Fire breaks into short dashes across rough wet cobbles.
+          // Fire breaks into short dashes across rough cobbles.
           float gloss=smoothstep(.011,.09,tile.r);
           float glint=texture2D(stone,v.xz*vec2(.31,.43)).r;
           float width=abs(layer-2.42+glint*3.);
@@ -35,7 +35,7 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
           float splinter=exp(-abs(layer+glint*.65-.11)*3.);
           float beam=stripe+splinter*(.24+.78*gloss);
           float shine=beam*(tile.r*3.1+.024+glint*1.38);
-          color=color*1.22+glow*shine*(.98+.065*cos(v.z*.97+time*2.));
+          color=color*1.17+glow*shine*(.58+.065*cos(v.z*.97+time*2.));
           color*=1.-smoothstep(2.35,3.21,layer)*.58;
         }else{
           float warm=max(0.,1.75-distance(vec2(lamp,v.y),vec2(0.,1.85)));

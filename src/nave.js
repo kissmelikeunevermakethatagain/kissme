@@ -24,7 +24,7 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
         float grooves=texture2D(carved,fract(uv*vec2(.37,.29))).g;
         float patina=clamp((grain-.065)*5.6,.1,1.4);
         float textureLight=.46+min(1.1,grooves*12.);
-        vec3 base=mix(vec3(.145,.163,.19),vec3(.49,.284,.106),brass)*(.13+.52*patina)*mix(.63+.44*textureLight,textureLight,brass);
+        vec3 base=mix(vec3(.145,.163,.19),vec3(.52,.31,.124),brass)*(.13+.52*patina)*mix(.63+.44*textureLight,textureLight,brass);
         float z=mod(p.z+5.2,10.4)-5.2;
         vec3 lamp=vec3(sign(p.x)*3.38- p.x,4.93-p.y,-z);
         float d=length(lamp);
@@ -36,10 +36,10 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
         vec3 col=base*(vec3(.32,.43,.63)*(.09+.82*max(0.,side))
                      +vec3(1.,.44,.14)*(warmLight+candle*.62));
         float edge=pow(1.-clamp(dot(eye,n),0.,1.),3.);
-        col+=vec3(.25,.36,.54)*edge*(.012+.027*brass);
+        col+=vec3(.28,.42,.63)*edge*(.012+.027*brass);
         col+=vec3(1.,.6,.24)*pow(max(0.,dot(n,normalize(l+eye))),26.)*brass*.42/(1.+d);
         col*=.62+.38*smoothstep(.0,.44,p.y);
-        gl_FragColor=vec4(mix(col,vec3(.007,.011,.02),smoothstep(13.,64.,distance(cameraPosition,p))),1.);
+        gl_FragColor=vec4(mix(col,vec3(.009,.015,.026),smoothstep(13.,64.,distance(cameraPosition,p))),1.);
         #include <colorspace_fragment>
       }`
   })
@@ -66,7 +66,7 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
   const cylinder=(g,x,y,z,r,b,h,m=finish,n=12)=>mesh(g,new T.CylinderGeometry(r,b,h,n),m,x,y,z)
   const line=(g,points,r,m=finish)=>{
     const path=new T.QuadraticBezierCurve3(...points.map(v=>new T.Vector3(...v)))
-    mesh(g,new T.TubeGeometry(path,r<.02?5:16,r,7,false),m)
+    mesh(g,new T.TubeGeometry(path,r<.02?5:14,r,6,false),m)
   }
   function pier(g){
     cylinder(g,0,3.9,0,.44,.51,7.8)
@@ -118,7 +118,7 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
   function windowRelief(g){
     // Recess the glass. Sculpt the two statues and the medieval jambs
     // independently so their silhouettes shift when viewed from the side.
-    const panel=new T.PlaneGeometry(W,14.2,80,60)
+    const panel=new T.PlaneGeometry(W,14.2,48,40)
     const p=panel.attributes.position
     for(let k=0;k<p.count;k++){
       const x=Math.abs(p.getX(k)),y=p.getY(k)+7.1

@@ -7,7 +7,7 @@ window.buildForest=function(scene, maps) {
   const plane=new T.PlaneGeometry(1,1)
   function branch(z,tint){
     const material=new T.MeshBasicMaterial({map:maps.boughs,color:tint,transparent:true,
-      fog:false,depthWrite:false,side:T.DoubleSide,alphaTest:.02})
+      fog:false,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,alphaTest:.02})
     // Curve the lower trunk out of the field of view, including on phones.
     const treeShape=new T.PlaneGeometry(1,1,6,25)
     const p=treeShape.attributes.position
@@ -59,15 +59,15 @@ window.buildForest=function(scene, maps) {
       x=x*2+1.5;y=y*2+2
     }
     const edge=Math.max(0,1-(u*2-1)**2-(v*2-1)**2)
-    pixels.data.set([171,191,207,255*edge**1.7*Math.max(0,.39+d*.96)],i*4)
+    pixels.data.set([156,181,209,255*edge**1.7*Math.max(0,.39+d*.96)],i*4)
   }
   ctx.putImageData(pixels,0,0)
   const texture=new T.CanvasTexture(map)
   texture.colorSpace=T.SRGBColorSpace
   const layers=[]
   for(const s of [-1,1]){
-    for(const [z,x,y,w,h,opacity] of [[2,25,5,50,14,.32],[13,13,1.3,30,8,.35],[24,14,2,27,6.2,.36],[34,7,.6,19,4.6,.33],[43,5,1.05,12,2.4,.31],[48,2.4,.62,9,1.7,.26],[51,1.6,.73,5.6,1.25,.25]]){
-      const mat=new T.MeshBasicMaterial({map:texture,fog:false,transparent:true,depthWrite:false})
+    for(const [z,x,y,w,h,opacity] of [[2,25,5,50,14,.32],[13,13,1.3,30,8,.35],[24,14,2,27,6.2,.36],[34,7,.6,19,4.6,.33],[43,5,1.05,12,2.4,.31],[48,2.4,.62,9,1.7,.32],[51,1.6,.73,5.6,1.25,.25]]){
+      const mat=new T.MeshBasicMaterial({map:texture,forceSinglePass:true,fog:false,transparent:true,depthWrite:false})
       const bank=new T.Mesh(plane,mat)
       bank.scale.set(w*s,h*(s===1?1:-1),1)
       bank.position.set(s*x,y,z+s*.24)
@@ -85,8 +85,8 @@ window.buildForest=function(scene, maps) {
       const distance=z-bank.position.z
       bank.visible=distance>.2
       if(!bank.visible)continue
-      bank.position.x=x+w*.125*Math.sin(phase+time*.16)
-      bank.position.y=y+h*.085*Math.sin(phase+time*.22)
+      bank.position.x=x+w*.125*Math.sin(phase+time*(.095+.002*z))
+      bank.position.y=y+h*.085*Math.sin(phase+time*.17)
       bank.material.opacity=opacity*Journey.smooth(.2,Math.max(1,w*.15),distance)
     }
   }

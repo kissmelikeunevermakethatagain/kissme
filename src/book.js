@@ -15,7 +15,7 @@ window.buildBook=function(parent,maps){
   }
   // Each leaf bends away from the seam. The lower leaves fan out over the boards.
   function sheet(material){
-    const mesh=new T.Mesh(new T.PlaneGeometry(1,1,52,8),material)
+    const mesh=new T.Mesh(new T.PlaneGeometry(1,1,material.isShaderMaterial ? 52 : 32,material.isShaderMaterial ? 8 : 3),material)
     book.add(mesh)
     return mesh
   }

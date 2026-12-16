@@ -51,17 +51,17 @@ window.buildGallery=function(parent,maps,time,index){
       void main(){
         vec3 ink=texture2D(image,p).rgb;
         float value=dot(ink,vec3(.2126,.7152,.0722));
-        ink=mix(ink,vec3(value),.23-.12*focus);
+        ink=mix(ink,vec3(value),.19-.14*focus);
         // Pigment over fine linen, lit by the high window and two candles.
         vec2 threads=p*vec2(840.,490.);
         float grain=fract(sin(dot(floor(threads),vec2(12.9898,78.233)))*43758.54);
-        float weave=1.+(grain-.5)*.095;
+        float weave=1.+(grain-.5)*.065;
         vec2 edge=min(p,1.-p)*vec2(1.,.5833);
         float border=min(edge.x,edge.y);
         float shade=mix(.23,1.,smoothstep(.0,.036,border));
         vec2 q=p-.5;
-        float vignette=1.-dot(q,q)*1.43;
-        vec3 skylight=mix(vec3(.69,.77,.85),vec3(.94,.76,.55),warm);
+        float vignette=1.-dot(q,q)*1.2;
+        vec3 skylight=mix(vec3(.72,.80,.91),vec3(.94,.76,.55),warm);
         float flame=1.+.045*sin(time*5.3)+.024*sin(time*8.);
         float corners=exp(-length(vec2(edge.x,p.y*.62))*5.);
         vec3 light=skylight*(.58+.25*p.y)+vec3(1.,.46,.14)*corners*flame;
@@ -85,7 +85,7 @@ window.buildGallery=function(parent,maps,time,index){
     position.setXYZ(i,[-.583,-.49,.49,.583][c],[h/2+.151,h/2-.006,-h/2+.006,-h/2-.105][r],.012)
     uv.setXY(i,[0,144/1536,1392/1536,1][c],1-[0,300/1024,831/1024,1][r])
   }
-  surround.material.color.setHex(0xb1a28f)
+  surround.material.color.setHex(0xc0ab8d)
   const center=new T.Vector3()
   let width
   function resize(aspect){

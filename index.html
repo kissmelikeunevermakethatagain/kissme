@@ -16,7 +16,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="public/media/mark.svg" type="image/svg+xml">
   <link rel="preload" href="public/media/castle.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="public/media/kissme.webp" as="image" fetchpriority="high">
+  <link rel="preload" crossorigin="anonymous" href="public/media/kissme.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="public/media/valley.webp" as="image">
+  <link rel="preload" href="public/media/boughs.webp" as="image">
+  <link rel="preload" href="public/media/bridge.webp" as="image">
+  <link rel="preload" href="public/media/gate.webp" as="image">
+  <link rel="preload" href="public/media/wall.webp" as="image">
+  <link rel="preload" href="public/media/vault.webp" as="image">
+  <link rel="preload" href="public/media/floor.webp" as="image">
   <link rel="stylesheet" href="assets/motion/motion.css">
   <link rel="stylesheet" href="src/style.css">
   <script>document.documentElement.classList.add('m-enter','js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -52,26 +59,26 @@
     <section class="hero destination" id="castle">
       <div class="wrap">
         <h1>
-          <span class="carving"><img src="public/media/kissme.webp" width="2172" height="724" alt="kissme" fetchpriority="high"></span>
+          <span class="carving"><img decoding="async" crossorigin="anonymous" src="public/media/kissme.webp" width="2172" height="724" alt="kissme" fetchpriority="high"></span>
         </h1>
         <button class="specialties" data-go="4" aria-label="Услуги — сайты, сервисы, 3D и анимация">Сайты <svg aria-hidden="true"><use href="#star"/></svg> Сервисы <svg aria-hidden="true"><use href="#star"/></svg> 3D и анимация</button>
       </div>
     </section>
     <section class="room destination" id="evil-wig">
-      <a class="projection" href="https://kissmelikeunevermakethatagain.github.io/EvilWig/v2/#top" target="_blank" rel="noopener noreferrer">
-        <div class="screen"><img src="public/media/evil-wig.webp" width="1368" height="798" alt="Сайт мастера париков ручной работы"></div>
+      <a class="projection" href="https://kissmelikeunevermakethatagain.github.io/EvilWig/v2/#top" aria-label="Зал I. Evil Wig. Сайт мастера париков ручной работы. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img loading="lazy" decoding="async" src="public/media/evil-wig.webp" width="1368" height="798" alt="Сайт мастера париков ручной работы"></div>
         <div class="caption"><div><span>Зал I</span><h2>Evil Wig</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
     </section>
     <section class="room destination" id="buh-innovacia">
-      <a class="projection" href="https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-        <div class="screen"><img src="public/media/buh.webp" width="1368" height="798" alt="Сайт бухгалтерской компании"></div>
+      <a class="projection" href="https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com" aria-label="Зал II. Бух-инновация. Сайт бухгалтерской компании. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img loading="lazy" decoding="async" src="public/media/buh.webp" width="1368" height="798" alt="Сайт бухгалтерской компании"></div>
         <div class="caption"><div><span>Зал II</span><h2>Бух-инновация</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
     </section>
     <section class="room destination" id="made-by-chopa">
-      <a class="projection" href="https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-        <div class="screen"><img src="public/media/chopa.webp" width="1368" height="798" alt="Интерактивное портфолио цифровой студии"></div>
+      <a class="projection" href="https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com" aria-label="Зал III. made by chopa. Интерактивное портфолио цифровой студии. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img loading="lazy" decoding="async" src="public/media/chopa.webp" width="1368" height="798" alt="Интерактивное портфолио цифровой студии"></div>
         <div class="caption"><div><span>Зал III</span><h2>made by chopa</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
     </section>
@@ -98,7 +105,7 @@
     <section id="contact" class="destination">
       <div class="invitation">
         <h2>Есть идея?</h2>
-        <p>Расскажите о проекте. Обсудим, как его реализовать.</p>
+        <p>Расскажите о проекте, и я предложу, с чего начать.</p>
         <div class="contact-links">
           <a class="telegram" href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.2 3.5 2.8 10.6c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5L18.1 7c.5-.3.9-.1.5.3L9.8 15l-.3 4.3c.4 0 .6-.2.9-.4l2.2-2.1 4.7 3.4c.9.5 1.6.2 1.8-.9l3.2-14.5c.3-1.1-.4-1.7-1.1-1.3Z"/></svg>@opm_boy</a>
           <div class="email"><a href="mailto:myalovatski@gmail.com">myalovatski@gmail.com</a>
@@ -119,7 +126,7 @@
   </nav>
 
   <div class="bottom">
-    <button class="map-link" data-dialog="map">
+    <button class="map-link" aria-label="Карта замка" data-dialog="map">
       <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.5"/><path d="m20.6 9.1-3.1 8.5-6.1 5.3 3.1-8.5zM16 1v6m0 18v6M1 16h6m18 0h6"/><path fill="currentColor" d="m20.6 9.1-3.1 8.5-3-3.2z"/></svg>
       <span>Карта замка</span>
     </button>
@@ -137,12 +144,12 @@
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <h2 id="map-title">Карта замка</h2>
     <div class="stops">
-      <a href="#castle" data-go="0"><img src="public/media/castle.webp" alt="" width="70" height="39">У ворот</a>
-      <a href="#evil-wig" data-go="1"><img src="public/media/evil-wig.webp" alt="" width="70" height="39">Evil Wig</a>
-      <a href="#buh-innovacia" data-go="2"><img src="public/media/buh.webp" alt="" width="70" height="39">Бух-инновация</a>
-      <a href="#made-by-chopa" data-go="3"><img src="public/media/chopa.webp" alt="" width="70" height="39">made by chopa</a>
-      <a href="#services" data-go="4"><img src="public/media/library.webp" alt="" width="70" height="39">Зал IV · Мастерская</a>
-      <a href="#contact" data-go="5"><img src="public/media/throne.webp" alt="" width="70" height="39">Контакты</a>
+      <a href="#castle" data-go="0"><img loading="lazy" decoding="async" src="public/media/castle.webp" alt="" width="70" height="39">У ворот</a>
+      <a href="#evil-wig" data-go="1"><img loading="lazy" decoding="async" src="public/media/evil-wig.webp" alt="" width="70" height="39">Evil Wig</a>
+      <a href="#buh-innovacia" data-go="2"><img loading="lazy" decoding="async" src="public/media/buh.webp" alt="" width="70" height="39">Бух-инновация</a>
+      <a href="#made-by-chopa" data-go="3"><img loading="lazy" decoding="async" src="public/media/chopa.webp" alt="" width="70" height="39">made by chopa</a>
+      <a href="#services" data-go="4"><img loading="lazy" decoding="async" src="public/media/library.webp" alt="" width="70" height="39">Мастерская</a>
+      <a href="#contact" data-go="5"><img loading="lazy" decoding="async" src="public/media/throne.webp" alt="" width="70" height="39">Тронный зал</a>
     </div>
     <button class="about-link" data-dialog="about">Обо мне <svg><use href="#arrow"/></svg></button>
   </dialog>
@@ -188,9 +195,9 @@
   </dialog>
   <dialog id="about" class="glass" aria-labelledby="about-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
-    <h2 id="about-title">Я kissme</h2>
-    <p>Создаю сайты и веб-сервисы, моделирую в 3D и работаю с анимацией. Мне нравится придумывать, как посетитель будет двигаться по сайту.</p>
-    <p>Для своего портфолио я выбрал готический замок. В первых трёх залах можно открыть мои работы, а в четвёртом — выбрать услугу.</p>
+    <h2 id="about-title">О мастере</h2>
+    <p>Создаю сайты и веб-сервисы, моделирую в 3D и работаю с анимацией. Начинаю с того, что человек должен увидеть и сделать на сайте. Потом выстраиваю маршрут, подбираю свет и движение.</p>
+    <p>Здесь этот маршрут проходит через четыре зала. Прокрутка ведёт камеру, а карта позволяет сразу перейти к нужной работе.</p>
     <a class="about-link" href="#contact" data-go="5">Обсудить проект <svg><use href="#arrow"/></svg></a>
   </dialog>
   <script type="module">if(location.protocol!=='file:')import('./assets/motion/motion.js')</script>

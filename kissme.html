@@ -15,8 +15,6 @@
   <meta property="og:image" content="share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgZmlsbD0iIzBiMGMwZSIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiLz48cGF0aCBmaWxsPSIjYjlhODkwIiBkPSJNMzIgMlEzNSAzMCA1NSAzMlEzNSAzNCAzMiA2MlEyOSAzNCA5IDMyUTI5IDMwIDMyIDJaIi8+PC9zdmc+Cg==" type="image/svg+xml">
-  
-  
   <style>/*
   taste-skill motion.css - the micro-interactions a company site has (figma.com, x.ai): one small
   opt-in layer over system.css and ui/cards.css. Link it after them (data-motion on <html> is optional);
@@ -370,19 +368,14 @@ h2{font:400 clamp(36px,4.2vw,70px)/1.04 var(--serif);letter-spacing:-.03em}
 .mast{justify-content:flex-end;top:calc(var(--edgeY) + env(safe-area-inset-top));height:52px}
 .mast>*,.bottom>*{pointer-events:auto}
 .navigation{display:flex;gap:clamp(28px,3.3vw,64px);position:absolute;left:50%;translate:-50% 0;white-space:nowrap;font:500 clamp(14px,1.08vw,18px)/1 var(--serif);letter-spacing:.14em;text-transform:uppercase}
-.navigation>*{text-transform:inherit;display:flex;position:relative;align-items:center;min-height:44px;color:#aaa59d;text-shadow:0 1px 5px #000,0 0 9px #000;letter-spacing:inherit}
+.navigation>*{text-transform:inherit;display:flex;position:relative;align-items:center;min-height:44px;color:#c4b9a9;text-shadow:0 1px 5px #000,0 0 9px #000;letter-spacing:inherit}
 .navigation>*::before,.navigation>*::after{content:"";position:absolute;top:calc(100% - 1px);left:50%;width:0;height:1px;background:linear-gradient(to right,transparent,#ad9377,transparent);transform:translate(-50%,-50%);transition:.3s}
 .navigation>*::after{width:5px;height:5px;transform:translate(-50%,-50%) rotate(45deg) scale(0);background:#c9b297;box-shadow:0 0 10px #dca76577}
 .navigation>:is([aria-current],:hover){color:#dfcfb9}
 .navigation>:is([aria-current],:hover)::before{width:110%}
 .navigation>[aria-current]::after{transform:translate(-50%,-50%) rotate(45deg) scale(1)}
 .tools,.view-tools{display:flex;align-items:center;gap:12px}
-.glass{
-  background:linear-gradient(116deg,#ffffff12,transparent 28% 74%,#c2e0ff0c),#10172470;
-  border:1px solid #dfeeff52;
-  box-shadow:inset 0 1px 1px #fff3,inset 0 -1px 1px #fff1,0 6px 40px #03060d42;
-  backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);
-}
+
 .telegram:hover{background-color:#dbeaff22;border-color:#cddffcaa;transform:translateY(-1px)}
 .menu{display:none}
 #view,#view>*{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -401,29 +394,29 @@ h2{font:400 clamp(36px,4.2vw,70px)/1.04 var(--serif);letter-spacing:-.03em}
 .js .hero{opacity:1;visibility:visible}
 .hero .wrap{pointer-events:none;transform-origin:center;position:relative;top:-2vh}
 .hero h1{display:grid;justify-items:center}
-.carving{display:block;width:min(38vw,62vh,780px);position:relative;isolation:isolate;filter:drop-shadow(0 2px 1px #020407) drop-shadow(0 6px 7px #030609)}
-.carving img{filter:grayscale(.92) brightness(.82) contrast(1.08)}
+.carving{display:block;width:min(40vw,64vh,780px);position:relative;isolation:isolate;filter:drop-shadow(0 2px 1px #020407) drop-shadow(0 6px 7px #030609)}
+.carving img{filter:grayscale(.92) brightness(.88) contrast(1.08)}
 .carving::after{content:'';position:absolute;inset:0;mask:center/contain no-repeat var(--kissme);background:linear-gradient(175deg,#acbfd3 4%,#627380 41%,#2c353f 66%,#936342 100%);mix-blend-mode:soft-light}
-.specialties{margin:0 auto;min-height:44px;font:500 clamp(13px,1.07vw,21px)/1.3 var(--serif);display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.05vw,20px);text-transform:uppercase;letter-spacing:.17em;text-shadow:0 -1px 1px #020306,0 1px 3px #000,0 0 10px #000;color:#b2aca1;white-space:nowrap}
+.specialties{margin:0 auto;min-height:44px;font:500 clamp(14px,1.12vw,21px)/1.3 var(--serif);display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.05vw,20px);text-transform:uppercase;letter-spacing:.17em;text-shadow:0 -1px 1px #020306,0 1px 3px #000,0 0 10px #000;color:#c5b9a6;white-space:nowrap}
 .specialties svg{width:.61em;height:.95em;color:#a28d73}
 .specialties::before,.specialties::after,.navigation::before,.navigation::after{content:'';width:clamp(34px,5.7vw,130px);height:9px;background:linear-gradient(90deg,transparent,#807869 70%,#bfb39e);clip-path:polygon(0 50%,84% 39%,89% 0,94% 39%,100% 50%,94% 61%,89% 100%,84% 61%)}
 .specialties::after,.navigation::after{transform:scaleX(-1)}
 .navigation{align-items:center}
 .navigation::before,.navigation::after{width:4vw;opacity:.8}
 @media(max-width:980px){.navigation::before,.navigation::after{display:none}}
-.rail{filter:sepia(.46) brightness(.78);position:fixed;z-index:3;top:50%;right:calc(var(--edge) - 13px);translate:0 -50%;display:grid}
+.rail{filter:drop-shadow(0 1px 3px #000);position:fixed;z-index:3;top:50%;right:calc(var(--edge) - 13px);translate:0 -50%;display:grid}
 .rail a{width:44px;height:clamp(46px,6.6vh,72px);position:relative;display:grid;place-items:center}
-.rail a::before,.rail a::after{content:"";position:absolute;width:6px;height:6px;border:1px solid #eeeff3aa;rotate:45deg;transition:background .3s,transform .3s,box-shadow .3s}
+.rail a::before,.rail a::after{content:"";position:absolute;width:6px;height:6px;border:1px solid #e2c59baa;rotate:45deg;transition:background .3s,transform .3s,box-shadow .3s}
 .rail a::after{border-color:transparent}
-.rail a[aria-current]::after{transform:scale(2.15);border-color:#f0f7ffbb}
-.rail a[aria-current]::before,.rail a:hover::before{background:white;box-shadow:0 0 11px #d5ecff}
+.rail a[aria-current]::after{transform:scale(2.15);border-color:#e7be82}
+.rail a[aria-current]::before,.rail a:hover::before{background:#ffe2b0;box-shadow:0 0 12px #ca8243}
 .rail a + a{--start:calc(50% - 13px)}
 .rail a + a::after{pointer-events:none}
-.rail a{background:linear-gradient(#d7eaff61,#d7eaff61) center top / 1px var(--start,0px) no-repeat,linear-gradient(#d7eaff61,#d7eaff61) center bottom / 1px var(--end,calc(50% - 13px)) no-repeat}
+.rail a{background:linear-gradient(#c3a77760,#c3a77760) center top / 1px var(--start,0px) no-repeat,linear-gradient(#c3a77760,#c3a77760) center bottom / 1px var(--end,calc(50% - 13px)) no-repeat}
 .rail a:last-child{--end:0px}
 .rail a:hover{scale:1.08}
-.bottom{font-family:var(--serif);color:#bab1a4;bottom:calc(var(--edgeY) + env(safe-area-inset-bottom))}
-.map-link{font-size:13px;letter-spacing:.13em;text-transform:uppercase;gap:11px;min-height:44px}
+.bottom{font-family:var(--serif);color:#caba9f;bottom:calc(var(--edgeY) + env(safe-area-inset-bottom))}
+.map-link{font-size:14px;letter-spacing:.13em;text-transform:uppercase;gap:11px;min-height:44px}
 .map-link svg{width:28px;height:28px;stroke-width:1.1;transition:transform .65s}
 .map-link:hover svg{transform:rotate(70deg)}
 .advance{position:absolute;bottom:0;left:50%;translate:-50% 0;flex-direction:column;gap:11px;text-shadow:0 1px 4px #000,0 0 12px #000;text-transform:uppercase;letter-spacing:.22em;font-size:13px;white-space:nowrap;min-width:64px;min-height:48px}
@@ -454,19 +447,25 @@ body:not([data-current="0"]) .advance:not(.back) span{display:none}
 .email a:hover{text-decoration:underline;text-underline-offset:5px}
 #copy{width:44px;height:44px}
 #feedback{position:absolute;top:calc(100% + 6px);right:24px;color:white;font-size:13px}
-dialog.glass{width:min(92vw,510px);max-height:90dvh;padding:38px;border-radius:26px;border-color:#cedfff55;background-color:#090f1be0;text-align:left;color:var(--ink)}
+dialog.glass{
+  width:min(92vw,510px);max-height:90dvh;padding:38px;
+  border:1px solid #a38050;border-radius:3px;outline:1px solid #b397616b;outline-offset:-7px;
+  background:radial-gradient(ellipse at top,#40301e70,transparent 65%),#0c0d10f7;
+  box-shadow:inset 0 0 40px #0009,0 18px 70px #000c;
+  text-align:left;color:#e7d8bf;overscroll-behavior:contain;scrollbar-color:#85653e #151315
+}
 dialog[open]{animation:appear .24s var(--m-ease)}
-dialog::backdrop{background:#02060f99;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+dialog::backdrop{background:#02060f99;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 @keyframes appear{from{opacity:0;transform:translateY(10px)}}
 dialog h2{font-size:42px;margin:0 0 24px}
 .close{position:absolute;right:20px;top:20px}
 .stops a{display:flex;align-items:center;gap:20px;min-height:64px;border-top:1px solid #fff2}
 .stops img{width:70px;aspect-ratio:1.8;object-fit:cover;border-radius:5px}
 .stops a:hover{background:#ffffff0d;transform:translateX(4px)}
-.stops [aria-current]::after{content:"";width:6px;height:6px;background:white;rotate:45deg;margin-left:auto;margin-right:8px}
+.stops [aria-current]::after{content:"";width:6px;height:6px;background:#ceaa72;rotate:45deg;margin-left:auto;margin-right:8px}
 .about-link{padding-top:20px;margin-top:8px;min-height:44px;display:inline-flex}
 .about-link:hover{text-decoration:underline;text-underline-offset:6px}
-#about p{margin-bottom:16px;color:#e3e9f1;line-height:1.65}
+#about p{margin-bottom:16px;color:#ded4c4;font:500 20px/1.42 var(--serif)}
 @media (max-aspect-ratio: 1/1){
   .carving{width:min(60vw,530px)}
 }
@@ -478,7 +477,7 @@ dialog h2{font-size:42px;margin:0 0 24px}
   .tools{gap:8px}
   .navigation,.rail{display:none}
   .carving{width:min(79vw,56vh)}
-  .specialties{letter-spacing:.11em;gap:1.6vw;font-size:clamp(9px,2.67vw,14px)}
+  .specialties{letter-spacing:.11em;gap:1.6vw;font-size:clamp(11px,2.9vw,14px)}
   .specialties::before,.specialties::after{width:7vw;height:6px}
   .specialties svg{width:8px}
   .map-link span{display:none}
@@ -535,7 +534,7 @@ html:not(.js) .bottom,html:not(.js) .tools,html:not(.js) [data-dialog],html:not(
 }
 @media(max-width:365px){
   .specialties{letter-spacing:.11em}
-  .advance span{display:block;font-size:8px}
+  .advance span{display:block;font-size:10px}
   .advance{gap:0}
   .view-tools{margin-right:-15px}
   .view-tools button{width:40px}
@@ -550,9 +549,9 @@ html:not(.js) .bottom,html:not(.js) .tools,html:not(.js) [data-dialog],html:not(
 
 .specialties:hover{color:#e0d2bd}
 #map .about-link+.about-link{margin-left:22px}
-#catalog{width:min(92vw,710px);padding:34px 44px 36px;color:#d7d3c9;overscroll-behavior:contain;border:1px solid #aa9c815c;border-radius:18px;background:radial-gradient(ellipse at top,#25303c70,transparent 68%),#090d12ed;--indent:48px}
+#catalog{width:min(92vw,710px);padding:34px 44px 36px;--indent:48px}
 #catalog h2{margin:0 44px 8px 0;font-size:clamp(36px,4vw,50px)}
-.estimate,.scope p{font-size:14px;line-height:1.65;color:#b7babe}
+.estimate,.scope p{font:500 19px/1.4 var(--serif);color:#d2c5b2}
 .estimate{margin:0 0 23px}
 #catalog details{border-top:1px solid #c8baa538}
 #catalog details:last-child{border-bottom:1px solid #c8baa538}
@@ -561,22 +560,24 @@ html:not(.js) .bottom,html:not(.js) .tools,html:not(.js) [data-dialog],html:not(
 #catalog summary:focus-visible{outline:1px solid #cbb491;outline-offset:3px}
 .roman,.price{font:500 15px/1.2 var(--serif);color:#bca486}
 .service-title{font:500 29px/1.1 var(--serif)}
-.purpose{grid-area:2/2/3/5;font-size:13px;color:#a4adb7}
+.purpose{grid-area:2/2/3/5;font-size:13px;color:#b6a999}
 #catalog summary::after{content:"";justify-self:end;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;color:#bda582}
 #catalog details[open] summary::after{background-size:100% 1px,0 0}
 #catalog summary:hover,.scope a:hover,#catalog details[open] .service-title{color:#f3d7ac}
 .scope{padding:0 24px 12px var(--indent)}
-.scope a{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:4px;color:#d5b68f;font-size:14px}
+.scope a{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:4px;color:#e3bf88;font:500 18px var(--serif)}
 .scope svg{height:16px;width:16px}
 @media(max-width:600px){
   #catalog{padding:22px 18px;--indent:26px}
   #catalog .close{top:14px;right:10px}
   #catalog summary{grid-template-columns:var(--indent) 1fr auto 22px;padding:13px 0}
   .service-title{font-size:clamp(20px,5.9vw,28px)}
-  .price,.roman{font-size:13px}
+  .price{display:none}
+  .roman{font-size:13px}
+  #catalog summary::after{grid-column:4;grid-row:1}
   .purpose{font-size:12px}
   .scope{padding-right:0}
-  .scope p,.estimate{font-size:13px}
+  .scope p,.estimate{font-size:17px}
   .estimate{margin-bottom:16px}
   .specialties::before,.specialties::after{width:4vw}
 }
@@ -588,13 +589,15 @@ html:not(.js) .bottom,html:not(.js) .tools,html:not(.js) [data-dialog],html:not(
 
 .projection{display:block;position:relative;width:min(80vw,83vh);margin:auto;aspect-ratio:12/7;font-family:var(--serif);color:#c9b79e;transition:color .25s}
 .ready .projection{position:absolute;translate:-50% -50%;margin:0}
-.ready .screen{opacity:0}
-html:not(.ready) .screen::after{content:"";position:absolute;inset:-25% -9% -18%;border-style:solid;border-width:0;border-image:var(--frame) 300 144 193 144 / 18% 8% 13% 8%;pointer-events:none}
+.js:not(.flat) .screen{display:none}
+.js:not(.ready):not(.flat) .room .caption{top:50%}
+.js:not(.ready):not(.flat) .codex{visibility:hidden}
+html:is(.flat,:not(.js)) .screen::after{content:"";position:absolute;inset:-25% -9% -18%;border-style:solid;border-width:0;border-image:var(--frame) 300 144 193 144 / 18% 8% 13% 8%;pointer-events:none}
 .screen{position:absolute;inset:0;box-shadow:0 0 0 3px #756149,0 0 0 11px #15120e}
 .screen img{filter:brightness(.75) sepia(.18)}
 .caption{position:absolute;top:115%;left:50%;translate:-50% 0;display:flex;gap:clamp(16px,2vw,38px);align-items:center;justify-content:center;white-space:nowrap;text-shadow:0 1px 4px black,0 0 9px black}
 .caption>div:first-child,.visit{display:flex;align-items:center;gap:12px}
-.caption h2{font-size:clamp(22px,3.5vh,46px);letter-spacing:0;color:#ded1bc}
+.caption h2{font-size:clamp(22px,3.5vh,46px);letter-spacing:0;color:#efddbf}
 .caption span,.visit{font-size:clamp(12px,1.65vh,18px);letter-spacing:.13em;text-transform:uppercase}
 .visit{min-height:44px;gap:7px}
 .visit:before{content:'';width:1px;height:20px;background:#bba48288;margin-right:clamp(9px,1.6vw,24px)}
@@ -614,7 +617,7 @@ html:not(.ready) .screen::after{content:"";position:absolute;inset:-25% -9% -18%
 /* The illuminated manuscript in the library */
 .study{padding:0}
 .codex{position:absolute;top:50%;left:50%;translate:-50% -50%;width:min(80vw,106vh);height:63vh;display:grid;grid-template-columns:1fr 1fr;container-type:size;color:#2e1b12;font-family:var(--serif)}
-html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0 6px #35190f}
+html:is(.flat,:not(.js)) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0 6px #35190f}
 .leaf{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:5% 11%;min-width:0}
 .chapter{font-size:1.75cqw;letter-spacing:.26em;color:#6e2315;text-transform:uppercase}
 .author h2{
@@ -656,8 +659,8 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
   .work button{min-height:7.55cqh;font-size:clamp(16px,4.05cqh,30px)}
   .work p{margin-top:2cqh;font-size:clamp(12px,3cqh,20px)}
   .work{padding-bottom:4cqh}
-  html:not(.ready) .codex{background:center/100% 100% var(--folio)}
-  html:not(.ready) .codex .leaf{background:none;box-shadow:none}
+  html:is(.flat,:not(.js)) .codex{background:center/100% 100% var(--folio)}
+  html:is(.flat,:not(.js)) .codex .leaf{background:none;box-shadow:none}
 }
 @media(min-aspect-ratio:1/1) and (max-height:600px){
   .story,.work p{display:none}
@@ -694,6 +697,81 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
   .invitation h2{font-size:26px;margin:0}
 }
 @media(max-width:380px){.contact-links{flex-direction:column;gap:0}}
+
+/* Gilded wayfinding and manuscript details */
+.navigation a:focus-visible,.navigation button:focus-visible,.bottom button:focus-visible,
+.rail a:focus-visible,dialog :focus-visible{outline:1px solid #ecc281;outline-offset:3px}
+.rail .stop-name{display:none}
+.rail a:is(:hover,:focus-visible){z-index:1}
+.rail a:is(:hover,:focus-visible)::after{background:#c79958}
+@media(hover:hover),(pointer:fine){
+  .rail a .stop-name{
+    display:block;position:absolute;right:100%;white-space:nowrap;pointer-events:none;
+    padding:6px 14px;color:#eedbbe;background:linear-gradient(90deg,#06060999,#15100ded);
+    border-right:1px solid #bb935c;font:500 17px var(--serif);
+    opacity:0;translate:6px 0;transition:opacity .2s,translate .2s
+  }
+  .rail a:is(:hover,:focus-visible) .stop-name{opacity:1;translate:0}
+}
+@media(hover:none) and (pointer:coarse){.rail .stop-name{display:none}}
+.specialties svg{transition:rotate .5s,color .3s}
+.specialties:hover svg{rotate:90deg;color:#efbd7a}
+.menu span:first-child{width:26px}
+.menu span:last-child{width:16px;align-self:flex-end;margin-right:9px}
+.menu{filter:drop-shadow(0 1px 4px #000)}
+.map-link:hover,.view-tools button:hover,.advance:hover{color:#ffe0ac}
+
+.pause[aria-pressed=true]{color:#f4c78b;opacity:1}
+.caption{padding-inline:16px;background:radial-gradient(ellipse,#090604bf,transparent 72%)}
+.caption span{color:#d4ad74}
+.visit{color:#e2c393}
+.visit svg{width:16px}
+.projection:focus-visible{outline-color:#e6bd80;outline-offset:6px}
+.projection:is(:hover,:focus-visible) .visit svg{translate:2px -2px}
+dialog h2{color:#eed7af;letter-spacing:.015em}
+dialog .close{color:#cfb182}
+dialog .close:hover{color:#ffdeb1;background:#d8a95315}
+#map h2{text-align:center;font-size:clamp(29px,4vw,42px);margin:0 25px 18px}
+#map h2:after,#about h2:after{
+  content:'✥';display:block;color:#bd955c;font:20px/1.4 Georgia;
+  background:linear-gradient(90deg,transparent,#99794c 38%,transparent 39% 61%,#99794c 62%,transparent) center/100% 1px no-repeat;
+  width:160px;text-align:center;margin:6px auto 0
+}
+.stops a{font:500 clamp(18px,2vw,23px)/1.12 var(--serif);border-color:#a889553e;gap:16px;padding:4px 8px}
+.stops img{border-radius:1px;outline:1px solid #967548;outline-offset:2px;filter:sepia(.32) brightness(.79);transition:filter .25s}
+.stops a:is([aria-current],:hover,:focus-visible) img{filter:none}
+.stops a:is([aria-current],:hover,:focus-visible){background:linear-gradient(90deg,#bd8c431a,transparent);color:#ffdda6}
+.stops a:last-child{border-bottom:1px solid #a889553e}
+#map .about-link,#about .about-link{font:500 19px var(--serif);color:#e6bf88;padding-top:8px}
+#map .about-link{display:flex;margin-inline:auto}
+#about h2{text-align:center}
+#about p:first-of-type:first-letter{float:left;font:500 52px/.94 var(--serif);margin-right:6px;color:#d3a361}
+#catalog details[open]{background:linear-gradient(100deg,#deab5b0d,transparent)}
+#catalog details[open] .roman{color:#ffd49a}
+#catalog .price{font-style:italic}
+#catalog .scope a:hover{text-decoration:underline;text-underline-offset:5px}
+.work button{transition:background-color .25s,color .25s}
+.work button:is(:hover,:focus-visible){background:linear-gradient(90deg,transparent,#85261415,transparent);color:#761608}
+.work button:is(:hover,:focus-visible):after{content:'✦'}
+@media(min-aspect-ratio:1/1){.work p{font-size:max(14px,2.06cqw)}}
+.author a{min-height:36px}
+.invitation p{text-wrap:balance}
+.contact-links a:focus-visible,#copy:focus-visible{outline-color:#dfb16f}
+#feedback{inset:auto 0 0;text-align:center;font:500 15px var(--serif);color:#f4cf96}
+@media(max-width:480px){
+  .stops img{width:56px;height:34px}
+  .stops a{padding-inline:4px;gap:12px}
+  .stops [aria-current]::after{flex:none;margin-right:3px}
+  #map h2,#about h2{font-size:28px}
+  #map .close,#about .close{right:7px;top:9px}
+  .invitation{padding-bottom:20px}
+}
+@media(max-height:540px){
+  .stops a{min-height:48px}
+  .stops img{width:54px;height:30px}
+  .author a{min-height:24px}
+  .caption{padding-inline:0}
+}
 </style>
   <script>document.documentElement.classList.add('m-enter','js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head>
@@ -728,26 +806,26 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
     <section class="hero destination" id="castle">
       <div class="wrap">
         <h1>
-          <span class="carving"><img data-source="kissme" width="2172" height="724" alt="kissme" fetchpriority="high"></span>
+          <span class="carving"><img decoding="async" crossorigin="anonymous" data-source="kissme" width="2172" height="724" alt="kissme" fetchpriority="high"></span>
         </h1>
         <button class="specialties" data-go="4" aria-label="Услуги — сайты, сервисы, 3D и анимация">Сайты <svg aria-hidden="true"><use href="#star"/></svg> Сервисы <svg aria-hidden="true"><use href="#star"/></svg> 3D и анимация</button>
       </div>
     </section>
     <section class="room destination" id="evil-wig">
-      <a class="projection" href="https://kissmelikeunevermakethatagain.github.io/EvilWig/v2/#top" target="_blank" rel="noopener noreferrer">
-        <div class="screen"><img data-source="evil-wig" width="1368" height="798" alt="Сайт мастера париков ручной работы"></div>
+      <a class="projection" href="https://kissmelikeunevermakethatagain.github.io/EvilWig/v2/#top" aria-label="Зал I. Evil Wig. Сайт мастера париков ручной работы. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img loading="lazy" decoding="async" data-source="evil-wig" width="1368" height="798" alt="Сайт мастера париков ручной работы"></div>
         <div class="caption"><div><span>Зал I</span><h2>Evil Wig</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
     </section>
     <section class="room destination" id="buh-innovacia">
-      <a class="projection" href="https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-        <div class="screen"><img data-source="buh" width="1368" height="798" alt="Сайт бухгалтерской компании"></div>
+      <a class="projection" href="https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com" aria-label="Зал II. Бух-инновация. Сайт бухгалтерской компании. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img loading="lazy" decoding="async" data-source="buh" width="1368" height="798" alt="Сайт бухгалтерской компании"></div>
         <div class="caption"><div><span>Зал II</span><h2>Бух-инновация</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
     </section>
     <section class="room destination" id="made-by-chopa">
-      <a class="projection" href="https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-        <div class="screen"><img data-source="chopa" width="1368" height="798" alt="Интерактивное портфолио цифровой студии"></div>
+      <a class="projection" href="https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com" aria-label="Зал III. made by chopa. Интерактивное портфолио цифровой студии. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
+        <div class="screen"><img loading="lazy" decoding="async" data-source="chopa" width="1368" height="798" alt="Интерактивное портфолио цифровой студии"></div>
         <div class="caption"><div><span>Зал III</span><h2>made by chopa</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
     </section>
@@ -774,7 +852,7 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
     <section id="contact" class="destination">
       <div class="invitation">
         <h2>Есть идея?</h2>
-        <p>Расскажите о проекте. Обсудим, как его реализовать.</p>
+        <p>Расскажите о проекте, и я предложу, с чего начать.</p>
         <div class="contact-links">
           <a class="telegram" href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.2 3.5 2.8 10.6c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5L18.1 7c.5-.3.9-.1.5.3L9.8 15l-.3 4.3c.4 0 .6-.2.9-.4l2.2-2.1 4.7 3.4c.9.5 1.6.2 1.8-.9l3.2-14.5c.3-1.1-.4-1.7-1.1-1.3Z"/></svg>@opm_boy</a>
           <div class="email"><a href="mailto:myalovatski@gmail.com">myalovatski@gmail.com</a>
@@ -795,7 +873,7 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
   </nav>
 
   <div class="bottom">
-    <button class="map-link" data-dialog="map">
+    <button class="map-link" aria-label="Карта замка" data-dialog="map">
       <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.5"/><path d="m20.6 9.1-3.1 8.5-6.1 5.3 3.1-8.5zM16 1v6m0 18v6M1 16h6m18 0h6"/><path fill="currentColor" d="m20.6 9.1-3.1 8.5-3-3.2z"/></svg>
       <span>Карта замка</span>
     </button>
@@ -813,12 +891,12 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <h2 id="map-title">Карта замка</h2>
     <div class="stops">
-      <a href="#castle" data-go="0"><img data-source="castle" alt="" width="70" height="39">У ворот</a>
-      <a href="#evil-wig" data-go="1"><img data-source="evil-wig" alt="" width="70" height="39">Evil Wig</a>
-      <a href="#buh-innovacia" data-go="2"><img data-source="buh" alt="" width="70" height="39">Бух-инновация</a>
-      <a href="#made-by-chopa" data-go="3"><img data-source="chopa" alt="" width="70" height="39">made by chopa</a>
-      <a href="#services" data-go="4"><img data-source="library" alt="" width="70" height="39">Зал IV · Мастерская</a>
-      <a href="#contact" data-go="5"><img data-source="throne" alt="" width="70" height="39">Контакты</a>
+      <a href="#castle" data-go="0"><img loading="lazy" decoding="async" data-source="castle" alt="" width="70" height="39">У ворот</a>
+      <a href="#evil-wig" data-go="1"><img loading="lazy" decoding="async" data-source="evil-wig" alt="" width="70" height="39">Evil Wig</a>
+      <a href="#buh-innovacia" data-go="2"><img loading="lazy" decoding="async" data-source="buh" alt="" width="70" height="39">Бух-инновация</a>
+      <a href="#made-by-chopa" data-go="3"><img loading="lazy" decoding="async" data-source="chopa" alt="" width="70" height="39">made by chopa</a>
+      <a href="#services" data-go="4"><img loading="lazy" decoding="async" data-source="library" alt="" width="70" height="39">Мастерская</a>
+      <a href="#contact" data-go="5"><img loading="lazy" decoding="async" data-source="throne" alt="" width="70" height="39">Тронный зал</a>
     </div>
     <button class="about-link" data-dialog="about">Обо мне <svg><use href="#arrow"/></svg></button>
   </dialog>
@@ -864,9 +942,9 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
   </dialog>
   <dialog id="about" class="glass" aria-labelledby="about-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
-    <h2 id="about-title">Я kissme</h2>
-    <p>Создаю сайты и веб-сервисы, моделирую в 3D и работаю с анимацией. Мне нравится придумывать, как посетитель будет двигаться по сайту.</p>
-    <p>Для своего портфолио я выбрал готический замок. В первых трёх залах можно открыть мои работы, а в четвёртом — выбрать услугу.</p>
+    <h2 id="about-title">О мастере</h2>
+    <p>Создаю сайты и веб-сервисы, моделирую в 3D и работаю с анимацией. Начинаю с того, что человек должен увидеть и сделать на сайте. Потом выстраиваю маршрут, подбираю свет и движение.</p>
+    <p>Здесь этот маршрут проходит через четыре зала. Прокрутка ведёт камеру, а карта позволяет сразу перейти к нужной работе.</p>
     <a class="about-link" href="#contact" data-go="5">Обсудить проект <svg><use href="#arrow"/></svg></a>
   </dialog>
   <script>for(const img of document.querySelectorAll("img[data-source]"))img.src=baked[img.dataset.source]</script>
@@ -1359,7 +1437,7 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
         float d=distance(v,cameraPosition);
         vec3 color=vec3(.008,.015,.022)+tile*vec3(.68,.75,.9);
         if(deck>.5){
-          // Fire breaks into short dashes across rough wet cobbles.
+          // Fire breaks into short dashes across rough cobbles.
           float gloss=smoothstep(.011,.09,tile.r);
           float glint=texture2D(stone,v.xz*vec2(.31,.43)).r;
           float width=abs(layer-2.42+glint*3.);
@@ -1367,7 +1445,7 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
           float splinter=exp(-abs(layer+glint*.65-.11)*3.);
           float beam=stripe+splinter*(.24+.78*gloss);
           float shine=beam*(tile.r*3.1+.024+glint*1.38);
-          color=color*1.22+glow*shine*(.98+.065*cos(v.z*.97+time*2.));
+          color=color*1.17+glow*shine*(.58+.065*cos(v.z*.97+time*2.));
           color*=1.-smoothstep(2.35,3.21,layer)*.58;
         }else{
           float warm=max(0.,1.75-distance(vec2(lamp,v.y),vec2(0.,1.85)));
@@ -1508,17 +1586,17 @@ window.buildGallery=function(parent,maps,time,index){
       void main(){
         vec3 ink=texture2D(image,p).rgb;
         float value=dot(ink,vec3(.2126,.7152,.0722));
-        ink=mix(ink,vec3(value),.23-.12*focus);
+        ink=mix(ink,vec3(value),.19-.14*focus);
         // Pigment over fine linen, lit by the high window and two candles.
         vec2 threads=p*vec2(840.,490.);
         float grain=fract(sin(dot(floor(threads),vec2(12.9898,78.233)))*43758.54);
-        float weave=1.+(grain-.5)*.095;
+        float weave=1.+(grain-.5)*.065;
         vec2 edge=min(p,1.-p)*vec2(1.,.5833);
         float border=min(edge.x,edge.y);
         float shade=mix(.23,1.,smoothstep(.0,.036,border));
         vec2 q=p-.5;
-        float vignette=1.-dot(q,q)*1.43;
-        vec3 skylight=mix(vec3(.69,.77,.85),vec3(.94,.76,.55),warm);
+        float vignette=1.-dot(q,q)*1.2;
+        vec3 skylight=mix(vec3(.72,.80,.91),vec3(.94,.76,.55),warm);
         float flame=1.+.045*sin(time*5.3)+.024*sin(time*8.);
         float corners=exp(-length(vec2(edge.x,p.y*.62))*5.);
         vec3 light=skylight*(.58+.25*p.y)+vec3(1.,.46,.14)*corners*flame;
@@ -1542,7 +1620,7 @@ window.buildGallery=function(parent,maps,time,index){
     position.setXYZ(i,[-.583,-.49,.49,.583][c],[h/2+.151,h/2-.006,-h/2+.006,-h/2-.105][r],.012)
     uv.setXY(i,[0,144/1536,1392/1536,1][c],1-[0,300/1024,831/1024,1][r])
   }
-  surround.material.color.setHex(0xb1a28f)
+  surround.material.color.setHex(0xc0ab8d)
   const center=new T.Vector3()
   let width
   function resize(aspect){
@@ -1600,7 +1678,7 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
         float grooves=texture2D(carved,fract(uv*vec2(.37,.29))).g;
         float patina=clamp((grain-.065)*5.6,.1,1.4);
         float textureLight=.46+min(1.1,grooves*12.);
-        vec3 base=mix(vec3(.145,.163,.19),vec3(.49,.284,.106),brass)*(.13+.52*patina)*mix(.63+.44*textureLight,textureLight,brass);
+        vec3 base=mix(vec3(.145,.163,.19),vec3(.52,.31,.124),brass)*(.13+.52*patina)*mix(.63+.44*textureLight,textureLight,brass);
         float z=mod(p.z+5.2,10.4)-5.2;
         vec3 lamp=vec3(sign(p.x)*3.38- p.x,4.93-p.y,-z);
         float d=length(lamp);
@@ -1612,10 +1690,10 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
         vec3 col=base*(vec3(.32,.43,.63)*(.09+.82*max(0.,side))
                      +vec3(1.,.44,.14)*(warmLight+candle*.62));
         float edge=pow(1.-clamp(dot(eye,n),0.,1.),3.);
-        col+=vec3(.25,.36,.54)*edge*(.012+.027*brass);
+        col+=vec3(.28,.42,.63)*edge*(.012+.027*brass);
         col+=vec3(1.,.6,.24)*pow(max(0.,dot(n,normalize(l+eye))),26.)*brass*.42/(1.+d);
         col*=.62+.38*smoothstep(.0,.44,p.y);
-        gl_FragColor=vec4(mix(col,vec3(.007,.011,.02),smoothstep(13.,64.,distance(cameraPosition,p))),1.);
+        gl_FragColor=vec4(mix(col,vec3(.009,.015,.026),smoothstep(13.,64.,distance(cameraPosition,p))),1.);
         #include <colorspace_fragment>
       }`
   })
@@ -1642,7 +1720,7 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
   const cylinder=(g,x,y,z,r,b,h,m=finish,n=12)=>mesh(g,new T.CylinderGeometry(r,b,h,n),m,x,y,z)
   const line=(g,points,r,m=finish)=>{
     const path=new T.QuadraticBezierCurve3(...points.map(v=>new T.Vector3(...v)))
-    mesh(g,new T.TubeGeometry(path,r<.02?5:16,r,7,false),m)
+    mesh(g,new T.TubeGeometry(path,r<.02?5:14,r,6,false),m)
   }
   function pier(g){
     cylinder(g,0,3.9,0,.44,.51,7.8)
@@ -1694,7 +1772,7 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
   function windowRelief(g){
     // Recess the glass. Sculpt the two statues and the medieval jambs
     // independently so their silhouettes shift when viewed from the side.
-    const panel=new T.PlaneGeometry(W,14.2,80,60)
+    const panel=new T.PlaneGeometry(W,14.2,48,40)
     const p=panel.attributes.position
     for(let k=0;k<p.count;k++){
       const x=Math.abs(p.getX(k)),y=p.getY(k)+7.1
@@ -1784,7 +1862,7 @@ window.buildBook=function(parent,maps){
   }
   // Each leaf bends away from the seam. The lower leaves fan out over the boards.
   function sheet(material){
-    const mesh=new T.Mesh(new T.PlaneGeometry(1,1,52,8),material)
+    const mesh=new T.Mesh(new T.PlaneGeometry(1,1,material.isShaderMaterial ? 52 : 32,material.isShaderMaterial ? 8 : 3),material)
     book.add(mesh)
     return mesh
   }
@@ -2162,7 +2240,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   }
   function candles(parent,x,z,count){
     for(let i=0;i<count;i++){
-      const height=.15+.64*(Math.abs(Math.sin(135.8*i+x))**3)
+      const height=.19+.74*(Math.abs(Math.sin(135.8*i+x))**3)
       const px=x+Math.sin(7*i)*.43,pz=z+Math.cos(11*i)*.34
       mesh(parent,new T.CylinderGeometry(.048,.06,height,8),wax,px,height/2,pz)
       mesh(parent,new T.SphereGeometry(.037,6,5).scale(.65,1.96,.72),warm,px,height+.1,pz)
@@ -2194,100 +2272,107 @@ window.buildCastle = function (scene, maps, time, galleries) {
   function windowBay(parent,x,z,angle,mat=wall) {
     mesh(parent,new T.PlaneGeometry(W,14.2),mat,x,7.1,z,angle)
   }
-  buildNave({halls,maps,mesh,place,light,W,rooms,door,vault,candles})
-  const chapels=rooms.map((room,i)=>{
-    const g=place(scene,new T.Group(),-room.side*W/2,0,room.z,room.side*PI/2)
-    const glass=i===3?material(maps.library,0xffe4c3):material(maps.wall,[0xffa275,0x8cceff,0x7794ff][i])
-    for(let bay=0;bay<2;bay++){
-      const z=-(bay+.5)*W
-      vault(g,z)
-      rib(g,-bay*W)
-      for(const s of [-1,1]){
-        windowBay(g,s*W/2,z,-s*PI/2,glass)
-        column(g,s*5.08,-bay*W)
-        candles(g,s*4.35,z+1,8)
-        candles(g,s*4.25,-bay*W-.82,7)
+  let flames,lightMat,chapels=[]
+  halls.visible=false
+  function buildInterior(){
+    buildNave({halls,maps,mesh,place,light,W,rooms,door,vault,candles})
+    chapels=rooms.map((room,i)=>{
+      const g=place(scene,new T.Group(),-room.side*W/2,0,room.z,room.side*PI/2)
+      const glass=i===3?material(maps.library,0xffe4c3):material(maps.wall,[0xffa275,0x8cceff,0x7794ff][i])
+      for(let bay=0;bay<2;bay++){
+        const z=-(bay+.5)*W
+        vault(g,z)
+        rib(g,-bay*W)
+        for(const s of [-1,1]){
+          windowBay(g,s*W/2,z,-s*PI/2,glass)
+          column(g,s*5.08,-bay*W)
+          candles(g,s*4.35,z+1,8)
+          candles(g,s*4.25,-bay*W-.82,7)
+        }
+      }
+      windowBay(g,0,-2*W,0,glass)
+      for(const s of [-1,1]) {
+        column(g,s*4.75,-W*2+.24)
+        candles(g,s*2.7,-W*2+1,12)
+        candles(g,s*3.55,-W*1.23,12)
+      }
+      batch(g)
+      galleries.push(i===3 ? buildBook(g,maps) : buildGallery(g,maps,time,i))
+      return g
+    })
+
+    // The apse opens into a wider chamber. Relief follows the throne, the
+    // stairs and the two statues so they separate from the far rose window.
+    const apse=place(halls,new T.Group(),0,0,-9*W)
+    rib(apse,0)
+    for(const s of [-1,1]){
+      column(apse,s*5.09,0)
+      windowBay(apse,s*10.4,0,0)
+      candles(apse,s*4.24,.82,13)
+      for(let i=0;i<2;i++)windowBay(apse,s*14.6,-W*(.5+i),-s*PI/2)
+    }
+    mesh(apse,new T.PlaneGeometry(31,20),ceiling,0,13.8,-9).rotation.x=PI/2
+    const apseGeo=new T.PlaneGeometry(29.8,13.68,180,120)
+    const pos=apseGeo.attributes.position,uv=apseGeo.attributes.uv
+    for(let i=0;i<pos.count;i++){
+      const x=Math.abs(pos.getX(i)), y=pos.getY(i)+6.84
+      const steps=Math.max(0,1.9-y)*.34
+      const seat=1.4*(1-smooth(1.7,2.95,x))*(1-smooth(3.9,10.6,y))
+      const angels=1.1*(1-smooth(.6,2.4,Math.abs(x-10.7)))
+      const relief=steps+seat+angels
+      pos.setXYZ(i,pos.getX(i)*(1-relief/13.5),pos.getY(i)+(3.04-y)*relief/13.5,relief)
+      uv.setY(i,.185+.815*uv.getY(i))
+    }
+    mesh(apse,apseGeo,material(maps.throne,0xffffff,{fog:false}),0,6.84,-14.5)
+    for(const s of [-1,1]){
+      for(let i=0;i<5;i++){
+        candles(apse,s*(4.4+i*.52),-4.1-i*1.55,9)
       }
     }
-    windowBay(g,0,-2*W,0,glass)
-    for(const s of [-1,1]) {
-      column(g,s*4.75,-W*2+.24)
-      candles(g,s*2.7,-W*2+1,12)
-      candles(g,s*3.55,-W*1.23,12)
-    }
-    batch(g)
-    galleries.push(i===3 ? buildBook(g,maps) : buildGallery(g,maps,time,i))
-    return g
-  })
+    batch(halls)
 
-  // The apse opens into a wider chamber. Relief follows the throne, the
-  // stairs and the two statues so they separate from the far rose window.
-  const apse=place(halls,new T.Group(),0,0,-9*W)
-  rib(apse,0)
-  for(const s of [-1,1]){
-    column(apse,s*5.09,0)
-    windowBay(apse,s*10.4,0,0)
-    candles(apse,s*4.24,.82,13)
-    for(let i=0;i<2;i++)windowBay(apse,s*14.6,-W*(.5+i),-s*PI/2)
+    // Light sprites have soft edges, no square alpha borders or hard depth writes.
+    const lights=new T.BufferGeometry()
+    lights.setAttribute('position',new T.Float32BufferAttribute(lightData.flatMap(([p])=>p.toArray()),3))
+    lights.setAttribute('size',new T.Float32BufferAttribute(lightData.map(d=>d[1]),1))
+    lights.setAttribute('power',new T.Float32BufferAttribute(lightData.map(d=>d[2]),1))
+    lightMat=new T.ShaderMaterial({
+      uniforms:{time,scale:{value:650}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+      vertexShader:`
+        uniform float time, scale;
+        attribute float size,power;
+        varying float strength;
+        void main(){
+          vec4 p=modelViewMatrix*vec4(position,1.);
+          float d=-p.z;
+          gl_Position=projectionMatrix*p;
+          float flicker=sin(time*7.+position.x*16.)*.06+sin(time*13.+position.z)*.04;
+          gl_PointSize=clamp(size*scale/max(d,.01),1.,480.);
+          strength=power*(.9+flicker)*smoothstep(.2,2.,d)*(1.-smoothstep(21.,58.,d));
+        }`,
+      fragmentShader:`
+        varying float strength;
+        void main(){
+          float r=distance(gl_PointCoord,vec2(.5))*2.;
+          float f=max(0.,1.-r);
+          gl_FragColor=vec4(1.,.45,.16,strength*pow(f,3.6)*.67);
+        }`
+    })
+    flames=new T.Points(lights,lightMat)
+    flames.visible=false
+    scene.add(flames)
   }
-  mesh(apse,new T.PlaneGeometry(31,20),ceiling,0,13.8,-9).rotation.x=PI/2
-  const apseGeo=new T.PlaneGeometry(29.8,13.68,180,120)
-  const pos=apseGeo.attributes.position,uv=apseGeo.attributes.uv
-  for(let i=0;i<pos.count;i++){
-    const x=Math.abs(pos.getX(i)), y=pos.getY(i)+6.84
-    const steps=Math.max(0,1.9-y)*.34
-    const seat=1.4*(1-smooth(1.7,2.95,x))*(1-smooth(3.9,10.6,y))
-    const angels=1.1*(1-smooth(.6,2.4,Math.abs(x-10.7)))
-    const relief=steps+seat+angels
-    pos.setXYZ(i,pos.getX(i)*(1-relief/13.5),pos.getY(i)+(3.04-y)*relief/13.5,relief)
-    uv.setY(i,.185+.815*uv.getY(i))
-  }
-  mesh(apse,apseGeo,material(maps.throne,0xffffff,{fog:false}),0,6.84,-14.5)
-  for(const s of [-1,1]){
-    for(let i=0;i<5;i++){
-      candles(apse,s*(4.4+i*.52),-4.1-i*1.55,9)
-    }
-  }
-  batch(halls)
-
-  // Light sprites have soft edges, no square alpha borders or hard depth writes.
-  const lights=new T.BufferGeometry()
-  lights.setAttribute('position',new T.Float32BufferAttribute(lightData.flatMap(([p])=>p.toArray()),3))
-  lights.setAttribute('size',new T.Float32BufferAttribute(lightData.map(d=>d[1]),1))
-  lights.setAttribute('power',new T.Float32BufferAttribute(lightData.map(d=>d[2]),1))
-  const lightMat=new T.ShaderMaterial({
-    uniforms:{time,scale:{value:650}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-    vertexShader:`
-      uniform float time, scale;
-      attribute float size,power;
-      varying float strength;
-      void main(){
-        vec4 p=modelViewMatrix*vec4(position,1.);
-        float d=-p.z;
-        gl_Position=projectionMatrix*p;
-        float flicker=sin(time*7.+position.x*16.)*.06+sin(time*13.+position.z)*.04;
-        gl_PointSize=clamp(size*scale/max(d,.01),1.,480.);
-        strength=power*(.9+flicker)*smoothstep(.2,2.,d)*(1.-smoothstep(21.,58.,d));
-      }`,
-    fragmentShader:`
-      varying float strength;
-      void main(){
-        float r=distance(gl_PointCoord,vec2(.5))*2.;
-        float f=max(0.,1.-r);
-        gl_FragColor=vec4(1.,.43,.13,strength*pow(f,4.0)*.62);
-      }`
-  })
-  const flames=new T.Points(lights,lightMat)
-  scene.add(flames)
-  return function update(t,resolution,z){
+  return {buildInterior,update}
+  function update(t,resolution,z,x){
     if(t<2.43)updateFire(z)
     wings.opacity=smooth(.94,1.32,t)
-    lightMat.uniforms.scale.value=resolution
+    if(lightMat)lightMat.uniforms.scale.value=resolution
     outside.visible=t<2.43
-    halls.visible=t>1.3
+    // Beyond the jamb the camera faces the room until it crosses back.
+    halls.visible=t>1.3 && Math.abs(x)<W/2+.6
     gate.visible=t<3.15
-    flames.visible=t>1.3
-    chapels.forEach((g,i)=>g.visible=Math.abs(t-rooms[i].start-.42)<1.9)
+    if(flames)flames.visible=t>1.3
+    chapels.forEach((g,i)=>g.visible=Math.abs(t-rooms[i].start-.42)<1.53)
     for(const {hinges,start,entrance} of moving){
       let swing=entrance?smooth(1.46,2.25,t):
         smooth(start-1.03,start-.46,t)*(1-smooth(start+1.30,start+1.87,t))
@@ -2305,7 +2390,7 @@ window.buildForest=function(scene, maps) {
   const plane=new T.PlaneGeometry(1,1)
   function branch(z,tint){
     const material=new T.MeshBasicMaterial({map:maps.boughs,color:tint,transparent:true,
-      fog:false,depthWrite:false,side:T.DoubleSide,alphaTest:.02})
+      fog:false,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,alphaTest:.02})
     // Curve the lower trunk out of the field of view, including on phones.
     const treeShape=new T.PlaneGeometry(1,1,6,25)
     const p=treeShape.attributes.position
@@ -2357,15 +2442,15 @@ window.buildForest=function(scene, maps) {
       x=x*2+1.5;y=y*2+2
     }
     const edge=Math.max(0,1-(u*2-1)**2-(v*2-1)**2)
-    pixels.data.set([171,191,207,255*edge**1.7*Math.max(0,.39+d*.96)],i*4)
+    pixels.data.set([156,181,209,255*edge**1.7*Math.max(0,.39+d*.96)],i*4)
   }
   ctx.putImageData(pixels,0,0)
   const texture=new T.CanvasTexture(map)
   texture.colorSpace=T.SRGBColorSpace
   const layers=[]
   for(const s of [-1,1]){
-    for(const [z,x,y,w,h,opacity] of [[2,25,5,50,14,.32],[13,13,1.3,30,8,.35],[24,14,2,27,6.2,.36],[34,7,.6,19,4.6,.33],[43,5,1.05,12,2.4,.31],[48,2.4,.62,9,1.7,.26],[51,1.6,.73,5.6,1.25,.25]]){
-      const mat=new T.MeshBasicMaterial({map:texture,fog:false,transparent:true,depthWrite:false})
+    for(const [z,x,y,w,h,opacity] of [[2,25,5,50,14,.32],[13,13,1.3,30,8,.35],[24,14,2,27,6.2,.36],[34,7,.6,19,4.6,.33],[43,5,1.05,12,2.4,.31],[48,2.4,.62,9,1.7,.32],[51,1.6,.73,5.6,1.25,.25]]){
+      const mat=new T.MeshBasicMaterial({map:texture,forceSinglePass:true,fog:false,transparent:true,depthWrite:false})
       const bank=new T.Mesh(plane,mat)
       bank.scale.set(w*s,h*(s===1?1:-1),1)
       bank.position.set(s*x,y,z+s*.24)
@@ -2383,15 +2468,15 @@ window.buildForest=function(scene, maps) {
       const distance=z-bank.position.z
       bank.visible=distance>.2
       if(!bank.visible)continue
-      bank.position.x=x+w*.125*Math.sin(phase+time*.16)
-      bank.position.y=y+h*.085*Math.sin(phase+time*.22)
+      bank.position.x=x+w*.125*Math.sin(phase+time*(.095+.002*z))
+      bank.position.y=y+h*.085*Math.sin(phase+time*.17)
       bank.material.opacity=opacity*Journey.smooth(.2,Math.max(1,w*.15),distance)
     }
   }
   return {resize,update}
 }
 </script>
-  <script >window.prepareWorld=async function(canvas) {
+  <script >window.prepareWorld=async function(canvas,initialTime,onError) {
   const T=THREE,{smooth,pose}=Journey
   const options={antialias:false,alpha:false,powerPreference:'high-performance'}
   const context=canvas.getContext('webgl2',options)||canvas.getContext('webgl',options)
@@ -2400,23 +2485,43 @@ window.buildForest=function(scene, maps) {
   const camera=new T.PerspectiveCamera(54,1,.055,640)
   scene.background=new T.Color(0x080d16)
   scene.fog=new T.FogExp2(0x131b29,.031)
-  const loader=new T.TextureLoader()
+  const renderer=new T.WebGLRenderer({canvas,context,...options})
+  const anisotropy=Math.min(6,renderer.capabilities.getMaxAnisotropy())
+  const entrance=['valley','boughs','bridge','gate','wall','vault','floor']
+  const inside=['limestone','runner','frame','evil-wig','buh','chopa','library','folio','throne']
   const textures={}
-  const sources=['valley','boughs','bridge','gate','wall','throne','vault','library','folio','limestone','runner','floor','frame','evil-wig','buh','chopa']
-  await Promise.all(sources.map(async name=>{
-    const texture=await loader.loadAsync(window.baked?.[name]||'public/media/'+name+'.webp')
+  const loader=new T.ImageLoader()
+  loader.setCrossOrigin(undefined)
+  for(const name of [...entrance,...inside]){
+    const texture=new T.Texture()
     texture.colorSpace=T.SRGBColorSpace
+    texture.anisotropy=anisotropy
     if(name==='floor'||name==='bridge')texture.wrapS=texture.wrapT=T.RepeatWrapping
     if(name==='limestone'||name==='runner')texture.wrapS=texture.wrapT=T.MirroredRepeatWrapping
     textures[name]=texture
+  }
+  const load=names=>Promise.all(names.map(async name=>{
+    textures[name].image=await loader.loadAsync(window.baked?.[name]||'public/media/'+name+'.webp')
+    textures[name].needsUpdate=true
   }))
-  const renderer=new T.WebGLRenderer({canvas,context,...options})
-  const anisotropy=Math.min(6,renderer.capabilities.getMaxAnisotropy())
-  for(const name of sources)textures[name].anisotropy=anisotropy
+  const direct=initialTime>1.3
+  await load(direct ? [...entrance,...inside] : entrance)
+  let interiorReady=direct
+  let loading=false
+  function warmInterior(){
+    if(loading||interiorReady)return
+    loading=true
+    load(inside).then(()=>{
+      buildInterior()
+      galleries.forEach(g=>g.resize(aspect))
+      interiorReady=true
+    }).catch(onError)
+  }
   const time={value:0}
   const forest=buildForest(scene,textures)
   const galleries=[]
-  const moveDoors=buildCastle(scene,textures,time,galleries)
+  const {buildInterior,update:moveDoors}=buildCastle(scene,textures,time,galleries)
+  if(direct)buildInterior()
   const resolution={value:new T.Vector2()}
   const projector={value:new T.Vector4()}
   const ground=new T.Mesh(new T.PlaneGeometry(60,114),new T.ShaderMaterial({
@@ -2452,8 +2557,8 @@ window.buildForest=function(scene, maps) {
         float lamp=exp(-pow(abs(bay-5.2)*.47,2.));
         float well=exp(-pow(abs(x-3.42)*.64,2.));
         float spillWindow=pow(max(0.,sin(bay*.302)),3.);
-        light+=hall*corridor*(vec3(.44,.21,.064)*lamp*(.26+well)
-          +vec3(.19,.3,.5)*spillWindow*(.4+well));
+        light+=hall*corridor*(vec3(.53,.24,.075)*lamp*(.26+well)
+          +vec3(.18,.32,.59)*spillWindow*(.4+well));
         float pillar=length(vec2(x-4.91,min(bay,10.4-bay)));
         light*=1.-hall*.83*(1.-smoothstep(.55,1.7,pillar));
         vec3 velvet=texture2D(rug,vec2(v.x/3.2+.5,-v.z/4.8)).rgb;
@@ -2463,10 +2568,10 @@ window.buildForest=function(scene, maps) {
         velvet=mix(hem,velvet,smoothstep(.25,.28,endDist));
         light*=1.-.47*exp(-pow(abs(x-4.09)*1.96,2.)-pow(abs(min(bay,10.4-bay)-.9)*2.,2.));
         light*=1.-.42*exp(-pow(abs(x-4.2)*2.,2.)-pow(abs(bay-5.2)*1.8,2.));
-        vec3 col=mix(tile,velvet*vec3(.77,.79,.88),strip)*light;
-        col*=1.-hall*.46*exp(-abs(x-1.61)*26.);
+        vec3 col=mix(tile,velvet*vec3(.84,.72,.77),strip)*light;
+        col*=1.-hall*.62*exp(-abs(x-1.61)*26.);
 
-        gl_FragColor=vec4(mix(col,vec3(.012,.017,.03),smoothstep(20.,57.,dist)),1.);
+        gl_FragColor=vec4(mix(col,vec3(.013,.021,.036),smoothstep(20.,57.,dist)),1.);
         #include <colorspace_fragment>
       }`
   }))
@@ -2479,9 +2584,13 @@ window.buildForest=function(scene, maps) {
     aspect=innerWidth/innerHeight
     forest.resize(aspect)
     galleries.forEach(g=>g.resize(aspect))
-    ratio=Math.min(devicePixelRatio,1.65,Math.sqrt(2180000/(innerWidth*innerHeight)))*(settled?1:quality)
-    renderer.setPixelRatio(ratio)
-    renderer.setSize(innerWidth,innerHeight,false)
+    resizeBuffer()
+  }
+  function resizeBuffer(){
+    const next=Math.min(devicePixelRatio,1.65,Math.sqrt(2180000/(innerWidth*innerHeight)))*(settled?1:quality)
+    if(next===ratio && canvas.width===Math.floor(innerWidth*next) && canvas.height===Math.floor(innerHeight*next))return
+    ratio=next
+    renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
     renderer.getDrawingBufferSize(resolution.value)
     previous=-1
   }
@@ -2494,7 +2603,7 @@ window.buildForest=function(scene, maps) {
     offsetX=dx; offsetY=dy
     if(moving&&settled){
       settled=false
-      resize()
+      resizeBuffer()
     }
     if(moving && t>0 && previous>0){
       slowFrames=dt>.029?slowFrames+1:Math.max(0,slowFrames-1)
@@ -2502,11 +2611,11 @@ window.buildForest=function(scene, maps) {
       if(slowFrames>9 && quality>.6){
         quality=Math.max(.6,quality-.2)
         slowFrames=0
-        resize()
+        resizeBuffer()
       }else if(fastFrames>80 && quality<1){
         quality=Math.min(1,quality+.2)
         fastFrames=0
-        resize()
+        resizeBuffer()
       }
     }
     const [x,y,z,turn]=pose(t)
@@ -2529,15 +2638,14 @@ window.buildForest=function(scene, maps) {
     camera.projectionMatrix.elements[8]=-sway*22/(fit*aspect)
     camera.projectionMatrix.elements[9]=T.MathUtils.lerp(offset,.25,enter)+rise*22/fit-.135*interior-.16*apse
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+    camera.updateMatrixWorld()
     if(t<.8){
-      camera.updateMatrixWorld()
       anchor.set(0,1.2+270*54/900,0).project(camera)
       const zoom=camera.projectionMatrix.elements[5]*fit/1800*54/z
       const scale=aspect<.95 ? 1+.14*Math.tanh((zoom-1)/.14) : zoom
       inscription.style.transform='translate3d('+anchor.x*50+'vw,'+(-anchor.y*50)+'vh,0) scale('+scale+')'
     }
     time.value=seconds
-    camera.updateMatrixWorld()
     Journey.rooms.forEach(({start,side,z:roomZ},i)=>{
       if(Math.abs(t-start-.42)<1.9){
         if(i===3||t>=start-.47&&t<=start+1.31)galleries[i].project(camera)
@@ -2545,19 +2653,21 @@ window.buildForest=function(scene, maps) {
         projector.value.set(-side*16.1,roomZ,i===0||i===3?0:1,power*.23)
       }
     })
-    moveDoors(t,resolution.value.y*.93,z)
+    moveDoors(t,resolution.value.y*.93,z,x)
     ground.visible=t>1.3
     renderer.render(scene,camera)
+    if(t>0 && !interiorReady)warmInterior()
     previous=t
   }
   // Keep the architecture and fine engravings crisp at each reading stop.
   function settle(t,seconds){
     if(quality===1||settled)return
     settled=true
-    resize()
+    resizeBuffer()
     draw(t,seconds,0,false)
   }
-  return {draw,resize,settle}
+  if(!direct)setTimeout(warmInterior,1400)
+  return {draw,resize,settle,get interiorReady(){return interiorReady}}
 }
 </script>
   <script >(() => {
@@ -2592,11 +2702,13 @@ window.buildForest=function(scene, maps) {
     ctx.clearRect(0,0,w,h)
     ctx.globalCompositeOperation='lighter'
 
-    for(const [a,b,c,d,e] of particles){
+    const count=Math.min(particles.length,Math.ceil(w*h/8400))
+    for(let i=0;i<count;i++){
+      const [a,b,c,d,e]=particles[i]
       const x=w*(a+.028*Math.sin(seconds*.23+c*17)),y=(b-seconds*(.008+d*.013)-.018*t+20)%1
       const power=(.52+.46*Math.sin(e*10+seconds*1.6))*Math.min(1,y*4,(1-y)*6)
       const glow=c>.38
-      ctx.globalAlpha=power*(t>1?.62:glow?.78:.39)
+      ctx.globalAlpha=power*(t>1?.43:glow?.68:.35)
       ctx.fillStyle=glow?'#ffc18a':'#d9eaff'
       const radius=.45+1.3*e
       ctx.beginPath();ctx.ellipse(x,y*h,radius*.7,radius,e*1.6,0,Math.PI*2);ctx.fill()
@@ -2613,9 +2725,16 @@ window.buildForest=function(scene, maps) {
     unit=(root.scrollHeight-innerHeight)/(shortRoute()?last:duration)
     if(priorUnit && (routeChanged||Math.abs(unit-priorUnit)>1))scrollTarget(target)
     else target=readScroll()
-    dust.width=innerWidth;dust.height=innerHeight
+    const scale=Math.min(1,1440/innerWidth)
+    dust.width=innerWidth*scale;dust.height=innerHeight*scale
     world?.resize()
     lastDraw=lastDust=-1
+  }
+  for(const stop of all('.rail a')){
+    const name=document.createElement('span')
+    name.className='stop-name'
+    name.textContent=stop.getAttribute('aria-label')
+    stop.append(name)
   }
   function changeStop(index){
     if(index===current)return
@@ -2683,10 +2802,11 @@ window.buildForest=function(scene, maps) {
     }
     try {history.replaceState(null,'','#'+sections[i].id)}catch{}
   }
+  let modalOpen=false
   function frame(now){
     const dt=Math.min(.09,(now-lastFrame)/1000)
     lastFrame=now
-    if(!paused){
+    if(!paused && !modalOpen){
       sceneTime+=dt
       const follow=1-Math.exp(-dt*3.4)
       driftX+=(pointerX-driftX)*follow
@@ -2708,7 +2828,15 @@ window.buildForest=function(scene, maps) {
       progress+=distance*(1-Math.exp(-dt*9))
       if(Math.abs(distance)<.00025)progress=target
     }
-    const changed=progress!==lastDraw
+    // Keep the bridge in view on a slow connection until the halls are textured.
+    if(world && !world.interiorReady && progress>1.3){
+      if(trip && !trip.skip)trip.start+=dt*1000
+      progress=1.3
+    }
+    // Once inside a room, both the camera and doors hold still for reading.
+    const still=rooms.find(r=>progress>=r.start && progress<=r.start+.84)
+    const shown=still ? still.start+.42 : progress
+    const changed=shown!==lastDraw
     if(changed){
       update(progress)
       lastMove=now
@@ -2717,15 +2845,15 @@ window.buildForest=function(scene, maps) {
       world?.settle(progress,sceneTime)
       lastMove=0
     }
-    if(world && (changed||(!paused && (progress<1.6 || lastMove) && now-lastDust>=40))){
+    if(world && (changed||(!paused && !modalOpen && (progress<1.6 || (lastMove&&!still)) && now-lastDust>=40))){
       world.draw(progress,sceneTime,dt,changed,driftX,driftY)
       if(!root.classList.contains('ready'))root.classList.add('ready')
     }
-    if(lastDust<0 || (!paused && now-lastDust>=40) || (changed&&paused)){
+    if(lastDust<0 || (!paused && !modalOpen && now-lastDust>=40) || (changed&&paused)){
       atmosphere(progress,sceneTime)
       lastDust=now
     }
-    lastDraw=progress
+    lastDraw=shown
     requestAnimationFrame(frame)
   }
   // Native wheel and touch scrolling always take priority over a menu journey.
@@ -2772,6 +2900,7 @@ window.buildForest=function(scene, maps) {
     b.onclick=()=>{
       $('dialog[open]')?.close()
       const dialog=$('#'+b.dataset.dialog)
+      modalOpen=true
       if(b.dataset.service!==undefined){
         const item=dialog.querySelectorAll('details')[+b.dataset.service]
         item.open=true
@@ -2784,6 +2913,7 @@ window.buildForest=function(scene, maps) {
     }
   }
   for(const panel of all('dialog')){
+    panel.addEventListener('close',()=>{modalOpen=!!$('dialog[open]')})
     panel.querySelector('.close').onclick=()=>panel.close()
     panel.addEventListener('click',e=>{
       if(e.target!==panel)return
@@ -2836,12 +2966,13 @@ window.buildForest=function(scene, maps) {
     flat=true
     world=null
     root.classList.remove('ready')
+    root.classList.add('flat')
     resize()
     lastDraw=-1
   }
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();fallback()})
   function prepare(){
-    prepareWorld(canvas).then(w=>{
+    prepareWorld(canvas,progress,fallback).then(w=>{
       if(!w)return fallback()
       flat=false;world=w;lastDraw=-1
     }).catch(error=>{console.warn('Статичная галерея kissme',error);fallback()})

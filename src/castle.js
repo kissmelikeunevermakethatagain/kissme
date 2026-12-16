@@ -1,4 +1,4 @@
-window.prepareWorld=async function(canvas) {
+window.prepareWorld=async function(canvas,initialTime,onError) {
   const T=THREE,{smooth,pose}=Journey
   const options={antialias:false,alpha:false,powerPreference:'high-performance'}
   const context=canvas.getContext('webgl2',options)||canvas.getContext('webgl',options)
@@ -7,23 +7,43 @@ window.prepareWorld=async function(canvas) {
   const camera=new T.PerspectiveCamera(54,1,.055,640)
   scene.background=new T.Color(0x080d16)
   scene.fog=new T.FogExp2(0x131b29,.031)
-  const loader=new T.TextureLoader()
+  const renderer=new T.WebGLRenderer({canvas,context,...options})
+  const anisotropy=Math.min(6,renderer.capabilities.getMaxAnisotropy())
+  const entrance=['valley','boughs','bridge','gate','wall','vault','floor']
+  const inside=['limestone','runner','frame','evil-wig','buh','chopa','library','folio','throne']
   const textures={}
-  const sources=['valley','boughs','bridge','gate','wall','throne','vault','library','folio','limestone','runner','floor','frame','evil-wig','buh','chopa']
-  await Promise.all(sources.map(async name=>{
-    const texture=await loader.loadAsync(window.baked?.[name]||'public/media/'+name+'.webp')
+  const loader=new T.ImageLoader()
+  loader.setCrossOrigin(undefined)
+  for(const name of [...entrance,...inside]){
+    const texture=new T.Texture()
     texture.colorSpace=T.SRGBColorSpace
+    texture.anisotropy=anisotropy
     if(name==='floor'||name==='bridge')texture.wrapS=texture.wrapT=T.RepeatWrapping
     if(name==='limestone'||name==='runner')texture.wrapS=texture.wrapT=T.MirroredRepeatWrapping
     textures[name]=texture
+  }
+  const load=names=>Promise.all(names.map(async name=>{
+    textures[name].image=await loader.loadAsync(window.baked?.[name]||'public/media/'+name+'.webp')
+    textures[name].needsUpdate=true
   }))
-  const renderer=new T.WebGLRenderer({canvas,context,...options})
-  const anisotropy=Math.min(6,renderer.capabilities.getMaxAnisotropy())
-  for(const name of sources)textures[name].anisotropy=anisotropy
+  const direct=initialTime>1.3
+  await load(direct ? [...entrance,...inside] : entrance)
+  let interiorReady=direct
+  let loading=false
+  function warmInterior(){
+    if(loading||interiorReady)return
+    loading=true
+    load(inside).then(()=>{
+      buildInterior()
+      galleries.forEach(g=>g.resize(aspect))
+      interiorReady=true
+    }).catch(onError)
+  }
   const time={value:0}
   const forest=buildForest(scene,textures)
   const galleries=[]
-  const moveDoors=buildCastle(scene,textures,time,galleries)
+  const {buildInterior,update:moveDoors}=buildCastle(scene,textures,time,galleries)
+  if(direct)buildInterior()
   const resolution={value:new T.Vector2()}
   const projector={value:new T.Vector4()}
   const ground=new T.Mesh(new T.PlaneGeometry(60,114),new T.ShaderMaterial({
@@ -59,8 +79,8 @@ window.prepareWorld=async function(canvas) {
         float lamp=exp(-pow(abs(bay-5.2)*.47,2.));
         float well=exp(-pow(abs(x-3.42)*.64,2.));
         float spillWindow=pow(max(0.,sin(bay*.302)),3.);
-        light+=hall*corridor*(vec3(.44,.21,.064)*lamp*(.26+well)
-          +vec3(.19,.3,.5)*spillWindow*(.4+well));
+        light+=hall*corridor*(vec3(.53,.24,.075)*lamp*(.26+well)
+          +vec3(.18,.32,.59)*spillWindow*(.4+well));
         float pillar=length(vec2(x-4.91,min(bay,10.4-bay)));
         light*=1.-hall*.83*(1.-smoothstep(.55,1.7,pillar));
         vec3 velvet=texture2D(rug,vec2(v.x/3.2+.5,-v.z/4.8)).rgb;
@@ -70,10 +90,10 @@ window.prepareWorld=async function(canvas) {
         velvet=mix(hem,velvet,smoothstep(.25,.28,endDist));
         light*=1.-.47*exp(-pow(abs(x-4.09)*1.96,2.)-pow(abs(min(bay,10.4-bay)-.9)*2.,2.));
         light*=1.-.42*exp(-pow(abs(x-4.2)*2.,2.)-pow(abs(bay-5.2)*1.8,2.));
-        vec3 col=mix(tile,velvet*vec3(.77,.79,.88),strip)*light;
-        col*=1.-hall*.46*exp(-abs(x-1.61)*26.);
+        vec3 col=mix(tile,velvet*vec3(.84,.72,.77),strip)*light;
+        col*=1.-hall*.62*exp(-abs(x-1.61)*26.);
 
-        gl_FragColor=vec4(mix(col,vec3(.012,.017,.03),smoothstep(20.,57.,dist)),1.);
+        gl_FragColor=vec4(mix(col,vec3(.013,.021,.036),smoothstep(20.,57.,dist)),1.);
         #include <colorspace_fragment>
       }`
   }))
@@ -86,9 +106,13 @@ window.prepareWorld=async function(canvas) {
     aspect=innerWidth/innerHeight
     forest.resize(aspect)
     galleries.forEach(g=>g.resize(aspect))
-    ratio=Math.min(devicePixelRatio,1.65,Math.sqrt(2180000/(innerWidth*innerHeight)))*(settled?1:quality)
-    renderer.setPixelRatio(ratio)
-    renderer.setSize(innerWidth,innerHeight,false)
+    resizeBuffer()
+  }
+  function resizeBuffer(){
+    const next=Math.min(devicePixelRatio,1.65,Math.sqrt(2180000/(innerWidth*innerHeight)))*(settled?1:quality)
+    if(next===ratio && canvas.width===Math.floor(innerWidth*next) && canvas.height===Math.floor(innerHeight*next))return
+    ratio=next
+    renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio)
     renderer.getDrawingBufferSize(resolution.value)
     previous=-1
   }
@@ -101,7 +125,7 @@ window.prepareWorld=async function(canvas) {
     offsetX=dx; offsetY=dy
     if(moving&&settled){
       settled=false
-      resize()
+      resizeBuffer()
     }
     if(moving && t>0 && previous>0){
       slowFrames=dt>.029?slowFrames+1:Math.max(0,slowFrames-1)
@@ -109,11 +133,11 @@ window.prepareWorld=async function(canvas) {
       if(slowFrames>9 && quality>.6){
         quality=Math.max(.6,quality-.2)
         slowFrames=0
-        resize()
+        resizeBuffer()
       }else if(fastFrames>80 && quality<1){
         quality=Math.min(1,quality+.2)
         fastFrames=0
-        resize()
+        resizeBuffer()
       }
     }
     const [x,y,z,turn]=pose(t)
@@ -136,15 +160,14 @@ window.prepareWorld=async function(canvas) {
     camera.projectionMatrix.elements[8]=-sway*22/(fit*aspect)
     camera.projectionMatrix.elements[9]=T.MathUtils.lerp(offset,.25,enter)+rise*22/fit-.135*interior-.16*apse
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+    camera.updateMatrixWorld()
     if(t<.8){
-      camera.updateMatrixWorld()
       anchor.set(0,1.2+270*54/900,0).project(camera)
       const zoom=camera.projectionMatrix.elements[5]*fit/1800*54/z
       const scale=aspect<.95 ? 1+.14*Math.tanh((zoom-1)/.14) : zoom
       inscription.style.transform='translate3d('+anchor.x*50+'vw,'+(-anchor.y*50)+'vh,0) scale('+scale+')'
     }
     time.value=seconds
-    camera.updateMatrixWorld()
     Journey.rooms.forEach(({start,side,z:roomZ},i)=>{
       if(Math.abs(t-start-.42)<1.9){
         if(i===3||t>=start-.47&&t<=start+1.31)galleries[i].project(camera)
@@ -152,17 +175,19 @@ window.prepareWorld=async function(canvas) {
         projector.value.set(-side*16.1,roomZ,i===0||i===3?0:1,power*.23)
       }
     })
-    moveDoors(t,resolution.value.y*.93,z)
+    moveDoors(t,resolution.value.y*.93,z,x)
     ground.visible=t>1.3
     renderer.render(scene,camera)
+    if(t>0 && !interiorReady)warmInterior()
     previous=t
   }
   // Keep the architecture and fine engravings crisp at each reading stop.
   function settle(t,seconds){
     if(quality===1||settled)return
     settled=true
-    resize()
+    resizeBuffer()
     draw(t,seconds,0,false)
   }
-  return {draw,resize,settle}
+  if(!direct)setTimeout(warmInterior,1400)
+  return {draw,resize,settle,get interiorReady(){return interiorReady}}
 }
