@@ -109,6 +109,9 @@ window.buildGallery=function(parent,maps,time,index){
     center.project(camera)
     const distance=-panel.position.z-(Math.abs(camera.position.x)-5.2)
     const pixels=innerHeight*camera.projectionMatrix.elements[5]*width/(2*distance)
+    const room=link.parentElement
+    room.style.setProperty('--corner-x',((center.x+1)*innerWidth+pixels)/2+'px')
+    room.style.setProperty('--corner-y',((1-center.y)*innerHeight-pixels*h)/2+'px')
     link.style.width=pixels+'px'
     link.style.left=(center.x+1)*50+'%'
     link.style.top=(1-center.y)*50+'%'

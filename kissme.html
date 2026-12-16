@@ -604,7 +604,7 @@ html:is(.flat,:not(.js)) .screen::after{content:"";position:absolute;inset:-25% 
 .projection:is(:hover,:focus-visible) .visit{color:#ffe0ae}
 @media(max-width:620px){
   .caption{top:122%;flex-direction:column;gap:0}
-  .caption h2{font-size:26px}
+  .caption h2{font-size:26px;line-height:1.18}
   .visit:before{display:none}
 }
 @media(max-height:540px){
@@ -619,7 +619,7 @@ html:is(.flat,:not(.js)) .screen::after{content:"";position:absolute;inset:-25% 
 .codex{position:absolute;top:50%;left:50%;translate:-50% -50%;width:min(80vw,106vh);height:63vh;display:grid;grid-template-columns:1fr 1fr;container-type:size;color:#2e1b12;font-family:var(--serif)}
 html:is(.flat,:not(.js)) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0 6px #35190f}
 .leaf{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:5% 11%;min-width:0}
-.chapter{font-size:1.75cqw;letter-spacing:.26em;color:#6e2315;text-transform:uppercase}
+.chapter{font-size:1.75cqw;letter-spacing:.26em;color:#391006;text-transform:uppercase}
 .author h2{
   width:83%;align-self:center;aspect-ratio:3;margin:.6cqh 0 3cqh;
   color:transparent;font-size:0;
@@ -634,17 +634,17 @@ html:is(.flat,:not(.js)) .leaf{background:center/100% 100% var(--folio);box-shad
   color:#771c10;border:3px double #893519;background:#aa5b261a
 }
 .leaf .story{margin-top:2cqh}
-.author a{display:inline-flex;align-self:center;align-items:center;gap:.55em;font-size:2.4cqw;margin-top:3cqh;color:#681d15;font-style:italic}
+.author a{display:inline-flex;align-self:center;align-items:center;gap:.55em;font-size:2.4cqw;margin-top:3cqh;color:#491009;font-style:italic}
 .author a:before,.author a:after{content:'';width:2em;height:1px;background:linear-gradient(90deg,transparent,#802816)}
 .author a:after{rotate:180deg}
 .work h3{color:#651909;font-size:5.7cqw;font-weight:500;margin:0;line-height:1}
 .work h3:after{content:'✥';display:block;font:3.5cqw/1.25 Georgia;margin:.5cqh auto 1.4cqh;background:linear-gradient(90deg,transparent,#8f4921 37%,transparent 38% 62%,#8f4921 63%,transparent) center/100% 1px no-repeat;width:74%}
 .work button{width:100%;min-height:9.6cqh;justify-content:flex-start;font:500 2.95cqw/1.1 var(--serif);color:#301506}
-.work button span{color:#771c10;font-size:.76em;min-width:19%;text-align:center;margin-right:4%;border-right:1px solid #89401c88}
+.work button span{color:#400e06;font-size:.76em;min-width:19%;text-align:center;margin-right:4%;border-right:1px solid #89401c88}
 .work button:after{content:'✧';margin-left:auto;font-size:.75em;color:#772513}
 .work button:hover,.author a:hover{color:#881d0e;background:#7b331110}
 .work button:hover:after{content:'✦'}
-.work p{margin-top:3cqh;font-size:2cqw;font-style:italic;color:#592511}
+.work p{margin-top:3cqh;font-size:2cqw;font-style:italic;color:#2b0d03}
 .codex :focus-visible{outline:2px solid #691906;outline-offset:2px}
 @media(max-aspect-ratio:999/1000){
   .codex{grid-template-columns:1fr;grid-template-rows:36% 64%;height:min(69vh,143vw);width:85.5vw}
@@ -656,7 +656,7 @@ html:is(.flat,:not(.js)) .leaf{background:center/100% 100% var(--folio);box-shad
   .author .story,.author a{display:none}
   .work h3{font-size:5.5cqh}
   .work h3:after{font-size:3cqh;margin-bottom:0}
-  .work button{min-height:7.55cqh;font-size:clamp(16px,4.05cqh,30px)}
+  .work button{min-height:clamp(40px,8.05cqh,72px);font-size:clamp(16px,4.05cqh,30px)}
   .work p{margin-top:2cqh;font-size:clamp(12px,3cqh,20px)}
   .work{padding-bottom:4cqh}
   html:is(.flat,:not(.js)) .codex{background:center/100% 100% var(--folio)}
@@ -769,8 +769,162 @@ dialog .close:hover{color:#ffdeb1;background:#d8a95315}
 @media(max-height:540px){
   .stops a{min-height:48px}
   .stops img{width:54px;height:30px}
-  .author a{min-height:24px}
+  .author a{min-height:26px}
   .caption{padding-inline:0}
+}
+
+/* A plan of the nave, with the doors ordered from the bridge to the apse. */
+#map{width:min(94vw,810px);padding:28px 42px 20px}
+.atlas{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:5%}
+.plan{position:relative;aspect-ratio:320/440;background:radial-gradient(ellipse,#ba905015,transparent 72%)}
+.plan canvas{width:100%;height:100%;display:block}
+.pin{
+  position:absolute;translate:-50% -50%;border-radius:50%;background:#211c17;
+  color:#f6d399;font-size:25px;width:15%;aspect-ratio:1;min-width:42px;
+  border:1px solid #ad8755;box-shadow:0 3px 8px #000c,inset 0 0 9px #040304;z-index:1
+}
+.pin canvas{width:92%;height:92%}
+.pin.here{outline:1px solid #f7ce8d;outline-offset:4px}
+.pin.chosen{box-shadow:0 0 19px #d4a14e96,inset 0 0 6px #d5bc8144;transform:scale(1.08)}
+#map .stops a{min-height:clamp(61px,9vh,76px)}
+.stops small{display:block;font:500 13px/1.25 Manrope,sans-serif;color:#bcad97;margin-top:4px}
+.stops a.chosen{color:#ffdfab;background:linear-gradient(90deg,#c899462d,transparent)}
+#map .stops a[aria-current]::after{width:8px;height:8px;box-shadow:0 0 10px #ddac5c}
+@media(max-width:740px){
+  #map{width:min(95vw,460px);padding:22px 20px 16px}
+  #map h2{margin-bottom:6px}
+  .atlas{display:flex;flex-direction:column;gap:12px}
+  .plan{width:min(52vw,24vh);min-width:154px}
+  .pin{min-width:32px;font-size:18px}
+  .stops{width:100%}
+  #map .stops a{min-height:52px;font-size:18px;padding:5px}
+  .stops small{font-size:12px;margin-top:1px}
+  #map .stops img{width:50px;height:30px}
+}
+@media(max-height:700px) and (max-width:740px){
+  .atlas{flex-direction:column-reverse}
+  .plan{width:200px}
+}
+@media(min-width:761px) and (max-aspect-ratio:2/1){
+  body:not([data-current="0"]):not([data-current="5"]) .rail{right:0;background:radial-gradient(ellipse,#060302ac,transparent 75%)}
+}
+.inspect{
+  width:44px;height:44px;position:absolute;z-index:2;
+  left:var(--corner-x,calc(50% + min(40vw,41.5vh)));
+  top:var(--corner-y,calc(50% - min(23.33vw,24.2vh)));
+  translate:calc(-100% - 10px) 10px;
+  color:#f9deb2;background:#100c09db;box-shadow:0 2px 8px #11080570,inset 0 0 0 3px #16100c;
+  border:1px solid #b4935a;border-radius:50%
+}
+.inspect svg{width:21px;height:21px}
+.inspect:is(:hover,:focus-visible){background:#432015;box-shadow:0 0 18px #f9cf8696}
+#viewer{width:fit-content;max-width:97vw;max-height:96dvh;padding:18px 22px 10px;color:#edd8b8;background:#100f10;border:1px solid #927852;box-shadow:inset 0 0 32px #000c,0 16px 70px #000}
+#viewer::backdrop{background:#030306e8}
+.work-heading{padding-right:50px;margin-bottom:14px}
+.work-heading h2{font-size:clamp(26px,3.4vh,38px);margin:0 0 4px}
+.work-heading p{font:500 16px/1.3 var(--serif);color:#c9b99f}
+#viewer .close{right:10px;top:8px}
+.view-port{
+  width:min(88vw,124vh,1368px);aspect-ratio:12/7;overflow:auto;overscroll-behavior:contain;
+  outline:1px solid #a07d51;outline-offset:2px;scrollbar-width:thin;scrollbar-color:#ab8550 #1e1915
+}
+.view-port img{width:100%;cursor:zoom-in}
+.view-port.enlarged img{width:200%;max-width:none;cursor:grab}
+.view-port.enlarged img:active{cursor:grabbing}
+.work-tools{display:flex;align-items:center;gap:8px;margin-top:10px;font:500 19px var(--serif)}
+.work-tools button,.work-tools a{min-height:44px;min-width:44px}
+.work-tools a{display:flex;align-items:center;gap:6px;margin-left:auto;color:#e6bb7c}
+.work-tools svg{width:16px;height:16px}
+.work-tools button:hover,.work-tools a:hover{color:#fff4da;text-shadow:0 0 10px #faca77}
+.work-tools .zoom{min-width:6em;border-inline:1px solid #96713f70}
+@media(max-width:600px){
+  #viewer{padding:18px 12px 8px}
+  .work-tools{font-size:16px;gap:0}
+  .work-tools .zoom{min-width:5.3em}
+  .view-port{width:88vw}
+  .view-port.enlarged{height:51dvh;aspect-ratio:auto}
+  .view-port.enlarged img{width:max(275%,88dvh)}
+  .inspect{translate:-100% 0;background:#0d0807c9}
+}
+@media(max-height:550px) and (orientation:landscape){
+  #viewer{padding:10px 58px 5px}
+  .view-port{width:min(72vw,137vh)}
+  .work-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .work-tools{margin-top:2px;font-size:16px}
+}
+
+.seal{display:none}
+@media(max-aspect-ratio:4/5) and (min-height:640px){
+  .seal{
+    display:block;position:absolute;top:calc(100% + 14px);
+    left:50%;translate:-50%;width:clamp(40px,6.6vh,75px);aspect-ratio:1;
+    border:2px solid #9e7745;border-radius:50%;padding:3px;
+    box-shadow:0 4px 7px #0009,inset 1px 2px 7px #ffcb7c44,inset -1px -2px 8px #000a
+  }
+  .inspect{translate:calc(-100% + 6px) -50%}
+}
+@media(max-width:360px){
+  .work-tools a svg{display:none}
+  .work-tools a{white-space:nowrap}
+  .work-tools .zoom{min-width:5em}
+  .work-tools button{min-width:40px}
+}
+@media(orientation:landscape) and (max-height:620px){
+  #map{padding:12px 45px 12px 16px;width:min(96vw,710px)}
+  #map .close{top:6px;right:5px}
+  #map h2{margin:0;font-size:24px}
+  #map h2:after{display:none}
+  #map .atlas{display:grid;grid-template-columns:42% 55%;gap:3%}
+  #map .plan{width:min(45vh,95%);min-width:120px;margin:auto}
+  #map .stops a{min-height:39px;padding:4px;gap:10px;font-size:17px}
+  #map .stops img{width:39px;height:24px}
+  #map .stops small{display:none}
+  #map .about-link{padding:0;margin-top:0;min-height:34px;font-size:16px}
+  #map .pin{min-width:30px;font-size:18px}
+}
+
+/* The thread records the position between reading stops. */
+.rail::before{
+  content:'';position:absolute;top:8.333%;height:83.334%;width:1px;left:50%;pointer-events:none;
+  background:linear-gradient(#775534,#ebc48a);transform-origin:top;transform:scaleY(var(--journey,0))
+}
+@media(min-width:761px) and (hover:hover) and (min-height:610px){
+  body:not([data-current="0"]) .advance:not(.back):is(:hover,:focus-visible) span{
+    display:block;position:absolute;bottom:94%;padding:7px 16px;background:radial-gradient(ellipse,#050404,transparent 75%);
+    font-size:12px;color:#efd4a5
+  }
+}
+#contact.active .invitation h2::before{animation:rule-left .65s ease-out both;transform-origin:right}
+#contact.active .invitation h2::after{animation:rule-right .65s ease-out both;transform-origin:center}
+@keyframes rule-left{from{scale:0 1;opacity:0}}
+@keyframes rule-right{from{scale:0 1;translate:-50% 0;opacity:0}}
+#contact.active .contact-links{animation:appear .45s .12s ease-out both}
+@media(max-height:600px){
+  #feedback{inset:auto 0 0;font-size:13px;background:#100b09}
+}
+@media(max-width:740px){
+  .pin::before{content:'';position:absolute;inset:-6px;border-radius:50%}
+}
+
+/* A solid reading surface for people who request stronger contrast. */
+@media(prefers-contrast:more),(forced-colors:active){
+  .leaf{background:#f5dfb4;color:#200e04}
+  .author h2{mask:none;-webkit-mask:none;font-size:min(7cqw,9cqh);color:#411308;background:none;aspect-ratio:auto}
+  .work button,.work button span,.author a,.work h3,.chapter,.work p{color:#210b02}
+  .navigation>*,.bottom,.caption,.invitation{background:#070607;color:#ffefd9}
+  .work button,.author a,.contact-links a{text-decoration:underline}
+  .pin{outline:1px solid currentColor}
+}
+html:not(.js) .work button{display:flex;cursor:default}
+html:not(.js) .work button:after{content:none}
+@media(max-aspect-ratio:999/1000) and (max-height:680px){
+  .work p{display:none}
+  .work button{min-height:min(44px,9.6cqh)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .work button{min-height:14cqh}
+  .work h3:after{display:none}
+  .work h3{margin-bottom:3cqh}
 }
 </style>
   <script>document.documentElement.classList.add('m-enter','js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -816,18 +970,27 @@ dialog .close:hover{color:#ffdeb1;background:#d8a95315}
         <div class="screen"><img loading="lazy" decoding="async" data-source="evil-wig" width="1368" height="798" alt="Сайт мастера париков ручной работы"></div>
         <div class="caption"><div><span>Зал I</span><h2>Evil Wig</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
+      <button class="inspect" data-dialog="viewer" aria-label="Рассмотреть работу" title="Рассмотреть работу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+      </button>
     </section>
     <section class="room destination" id="buh-innovacia">
       <a class="projection" href="https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com" aria-label="Зал II. Бух-инновация. Сайт бухгалтерской компании. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
         <div class="screen"><img loading="lazy" decoding="async" data-source="buh" width="1368" height="798" alt="Сайт бухгалтерской компании"></div>
         <div class="caption"><div><span>Зал II</span><h2>Бух-инновация</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
+      <button class="inspect" data-dialog="viewer" aria-label="Рассмотреть работу" title="Рассмотреть работу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+      </button>
     </section>
     <section class="room destination" id="made-by-chopa">
       <a class="projection" href="https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com" aria-label="Зал III. made by chopa. Интерактивное портфолио цифровой студии. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
         <div class="screen"><img loading="lazy" decoding="async" data-source="chopa" width="1368" height="798" alt="Интерактивное портфолио цифровой студии"></div>
         <div class="caption"><div><span>Зал III</span><h2>made by chopa</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
+      <button class="inspect" data-dialog="viewer" aria-label="Рассмотреть работу" title="Рассмотреть работу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+      </button>
     </section>
     <section class="destination study" id="services" aria-labelledby="study-title">
       <div class="codex">
@@ -835,7 +998,7 @@ dialog .close:hover{color:#ffdeb1;background:#d8a95315}
           <span class="chapter">Мастерская</span>
           <h2 id="study-title">kissme</h2>
           <p>Я делаю сайты и&nbsp;веб-сервисы, создаю 3D-модели и&nbsp;анимацию.</p>
-          <p class="story">Для своих работ я построил этот замок. Здесь вместо страниц — залы, а&nbsp;каждый поворот открывает новую историю.</p>
+          <p class="story">Могу провести проект от&nbsp;первого эскиза до&nbsp;запуска или взять отдельную часть работы — например, собрать 3D-сцену.</p>
           <a href="#contact" data-go="5">Написать мне</a>
         </div>
         <div class="leaf work">
@@ -852,7 +1015,7 @@ dialog .close:hover{color:#ffdeb1;background:#d8a95315}
     <section id="contact" class="destination">
       <div class="invitation">
         <h2>Есть идея?</h2>
-        <p>Расскажите о проекте, и я предложу, с чего начать.</p>
+        <p>Напишите, что хотите создать. Обсудим первый шаг.</p>
         <div class="contact-links">
           <a class="telegram" href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.2 3.5 2.8 10.6c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5L18.1 7c.5-.3.9-.1.5.3L9.8 15l-.3 4.3c.4 0 .6-.2.9-.4l2.2-2.1 4.7 3.4c.9.5 1.6.2 1.8-.9l3.2-14.5c.3-1.1-.4-1.7-1.1-1.3Z"/></svg>@opm_boy</a>
           <div class="email"><a href="mailto:myalovatski@gmail.com">myalovatski@gmail.com</a>
@@ -887,9 +1050,22 @@ dialog .close:hover{color:#ffdeb1;background:#d8a95315}
     </div>
   </div>
 
+  <dialog id="viewer" aria-labelledby="work-title">
+    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <div class="work-heading" aria-live="polite"><h2 id="work-title"></h2><p></p></div>
+    <div class="view-port" tabindex="0" aria-label="Изображение проекта"><img alt=""></div>
+    <div class="work-tools">
+      <button class="prev" aria-label="Предыдущая работа">←</button>
+      <button class="zoom" aria-pressed="false">Увеличить</button>
+      <button class="next" aria-label="Следующая работа">→</button>
+      <a target="_blank" rel="noopener noreferrer">Открыть сайт <svg><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
   <dialog id="map" class="glass" aria-labelledby="map-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <h2 id="map-title">Карта замка</h2>
+    <div class="atlas">
+      <div class="plan"><canvas width="640" height="880" aria-hidden="true"></canvas></div>
     <div class="stops">
       <a href="#castle" data-go="0"><img loading="lazy" decoding="async" data-source="castle" alt="" width="70" height="39">У ворот</a>
       <a href="#evil-wig" data-go="1"><img loading="lazy" decoding="async" data-source="evil-wig" alt="" width="70" height="39">Evil Wig</a>
@@ -897,6 +1073,7 @@ dialog .close:hover{color:#ffdeb1;background:#d8a95315}
       <a href="#made-by-chopa" data-go="3"><img loading="lazy" decoding="async" data-source="chopa" alt="" width="70" height="39">made by chopa</a>
       <a href="#services" data-go="4"><img loading="lazy" decoding="async" data-source="library" alt="" width="70" height="39">Мастерская</a>
       <a href="#contact" data-go="5"><img loading="lazy" decoding="async" data-source="throne" alt="" width="70" height="39">Тронный зал</a>
+    </div>
     </div>
     <button class="about-link" data-dialog="about">Обо мне <svg><use href="#arrow"/></svg></button>
   </dialog>
@@ -1463,7 +1640,7 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
   const deck=mesh(wall,new T.PlaneGeometry(6.7,57,4,19),masonry,0,0,28.5)
   deck.rotation.x=-Math.PI/2
   const fire=new T.ShaderMaterial({
-    uniforms:{time},side,transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+    uniforms:{time},side,forceSinglePass:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:`
       varying vec2 p;
       varying float seed;
@@ -1486,6 +1663,17 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
         float flame=(1.-smoothstep(width*.42,width+.007,abs(x)))*smoothstep(-.02,.04,y)*(1.-smoothstep(h*.7,h,y));
         vec3 col=vec3(1.,.22,.024)*halo*(.19+.04*sin(t*3.))
                 +vec3(1.,.51,.067)*flame+vec3(1.,.79,.44)*flame*pow(max(0.,1.-y),4.);
+        // Secondary tongues peel away from the core over the brazier.
+        float fork=abs(x-.088*sin(y*11.+t*.5)-.09*y);
+        col+=vec3(.72,.16,.022)*(1.-smoothstep(.0,.046,fork))
+             *smoothstep(.10,.24,y)*(1.-smoothstep(h*.64,h*1.35,y));
+        for(int i=0;i<5;i++){
+          float n=float(i);
+          float age=fract(t*(.088+n*.009)+n*.216);
+          vec2 spark=vec2(.13*sin(seed+n*13.+age*3.)+.22*age*age,.08+.97*age);
+          float d=length((q-spark)*vec2(1.,.5));
+          col+=vec3(1.,.42,.066)*(1.-smoothstep(.002,.012,d))*(1.-age);
+        }
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
       }`
@@ -1644,6 +1832,9 @@ window.buildGallery=function(parent,maps,time,index){
     center.project(camera)
     const distance=-panel.position.z-(Math.abs(camera.position.x)-5.2)
     const pixels=innerHeight*camera.projectionMatrix.elements[5]*width/(2*distance)
+    const room=link.parentElement
+    room.style.setProperty('--corner-x',((center.x+1)*innerWidth+pixels)/2+'px')
+    room.style.setProperty('--corner-y',((1-center.y)*innerHeight-pixels*h)/2+'px')
     link.style.width=pixels+'px'
     link.style.left=(center.x+1)*50+'%'
     link.style.top=(1-center.y)*50+'%'
@@ -1920,7 +2111,11 @@ window.buildBook=function(parent,maps){
           float light=.89-.95*dot(uv-.5,uv-.5)+.08*uv.y;
           light+=.14*exp(-pow(abs(u-.31)*7.,2.))*(1.-single);
           light*=1.-.21*smoothstep(.92,1.,u);
-          vec3 c=texture2D(page,uv).rgb*vec3(1.,.88,.73)*light*gutter;
+          // Bounce light on the reading area, retaining the crease and worn edges.
+          vec2 border=min(uv,1.-uv);
+          float writing=smoothstep(.02,.105,min(border.x,border.y));
+          float exposure=mix(light*gutter,max(light*gutter,.99),writing);
+          vec3 c=texture2D(page,uv).rgb*vec3(1.,.88,.73)*exposure;
           gl_FragColor=vec4(c,1.);
           #include <colorspace_fragment>
         }`
@@ -1982,6 +2177,161 @@ window.buildBook=function(parent,maps){
   return {resize,project}
 }
 </script>
+  <script >// The same engraved dies appear on the chamber standards and the floor plan.
+window.Regalia=(()=>{
+  const houses=[
+    {cloth:'#78182b',metal:'#efbd7a',name:'Роза'},
+    {cloth:'#144556',metal:'#d4d9bf',name:'Весы'},
+    {cloth:'#3e2965',metal:'#e5cbfd',name:'Звезда'},
+    {cloth:'#663613',metal:'#fbd594',name:'Перо'}
+  ]
+  const tau=Math.PI*2
+  function engrave(ctx,index){
+    const line=(path,solid=false)=>{
+      const d=new Path2D(path)
+      if(solid)ctx.fill(d)
+      else ctx.stroke(d)
+    }
+    function circle(r){
+      ctx.beginPath()
+      ctx.arc(0,0,r,0,tau)
+      ctx.stroke()
+    }
+    ctx.save()
+    ctx.fillStyle=ctx.strokeStyle=houses[index].metal
+    ctx.lineWidth=2
+    circle(91)
+    circle(96)
+    for(let i=0;i<24;i++){
+      ctx.rotate(tau/24)
+      line(i%3?'M-2 86L0 81L2 86Z':'M-4 87L0 74L4 87Z',true)
+    }
+    ctx.lineWidth=3
+    if(index===0){
+      for(let i=0;i<5;i++){
+        ctx.rotate(tau/5)
+        line('M0 -54 Q-19 -78 -34 -48 Q-43 -24 -13 -13 L0 -23 L13 -13 Q43 -24 34 -48 Q19 -78 0 -54Z')
+        line('M0 -35 Q-10 -53 -22 -48 Q-31 -35 -6 -20Z',true)
+        line('M29 -40L44 -60L41 -27Z',true)
+      }
+      circle(13)
+      circle(6)
+    }else if(index===1){
+      line('M0 -66L6 -41L0 31L-6 -41ZM0 18L-10 44L-34 51H34L10 44Z',true)
+      for(const side of [-1,1]){
+        ctx.save()
+        ctx.scale(side,1)
+        line('M0 -34Q14 -47 44 -23L52 -27M44 -23L23 15H65Z')
+        line('M20 15Q44 51 68 15Z',true)
+        ctx.restore()
+      }
+    }else if(index===2){
+      circle(44)
+      circle(29)
+      for(let i=0;i<8;i++){
+        ctx.rotate(tau/8)
+        const tip=i%2?70:48
+        line('M0 -'+tip+'L-9 -20L0 -7Z',true)
+        line('M0 -'+tip+'L9 -20L0 -7Z')
+      }
+    }else{
+      line('M-49 58Q-15 6 47 -57M-32 35Q-40 -34 54 -64Q53 -39 43 -24L25 -20L39 -18L25 -1L13 1L22 5Q5 20 -28 27')
+      for(let i=0;i<5;i++)line('M'+(-23+i*11)+' '+(16-i*12)+'l4 -21')
+      line('M-10 45L0 29H28L40 45V58H-10ZM1 23H28V28H1Z',true)
+    }
+    ctx.restore()
+  }
+  function textile(index){
+    const canvas=document.createElement('canvas')
+    canvas.width=256
+    canvas.height=1024
+    const ctx=canvas.getContext('2d')
+    const house=houses[index]
+    ctx.fillStyle=house.cloth
+    ctx.fillRect(0,0,256,1024)
+    ctx.fillStyle=ctx.strokeStyle=house.metal
+    for(let y=0;y<960;y+=64){
+      for(let x=0;x<260;x+=64){
+        ctx.globalAlpha=.086
+        ctx.fill(new Path2D('M'+x+' '+y+'q3 28 32 32q-29 3 -32 32q-3 -29 -32 -32q29 -4 32 -32'))
+      }
+      ctx.globalAlpha=.74
+      for(const x of [15,241]){
+        ctx.fill(new Path2D('M'+x+' '+y+'l5 26 -5 20 -5 -20Z'))
+      }
+    }
+    ctx.globalAlpha=.94
+    for(const gap of [6,23,28]){
+      ctx.lineWidth=gap===23?3:1
+      ctx.stroke(new Path2D('M'+gap+' 0V'+(885-gap)+'L128 '+(1017-gap*2)+'L'+(256-gap)+' '+(885-gap)+'V0'))
+    }
+    ctx.translate(128,466)
+    engrave(ctx,index)
+    for(const side of [1,-1]){
+      ctx.save()
+      ctx.scale(1,side)
+      ctx.lineWidth=2
+      ctx.stroke(new Path2D('M-85 36Q-73 92 0 139Q73 92 85 36M0 96V348M-8 180L0 306L8 180L0 139Z'))
+      ctx.fill(new Path2D('M0 96L-11 125L0 169L11 125ZM0 306L-6 334L0 373L6 334Z'))
+      for(let j=0;j<4;j++){
+        ctx.translate(0,50)
+        ctx.stroke(new Path2D('M0 145Q-11 123 -38 114Q-82 103 -65 80Q-50 70 -49 92M0 145Q11 123 38 114Q82 103 65 80Q50 70 49 92'))
+      }
+      ctx.restore()
+    }
+    const texture=new THREE.CanvasTexture(canvas)
+    texture.colorSpace=THREE.SRGBColorSpace
+    texture.anisotropy=4
+    return texture
+  }
+  function install(halls,chapels,rooms,maps,mesh,batch){
+    const T=THREE
+    const metal=new T.MeshBasicMaterial({color:0xdfae6b,map:maps.gate})
+    const cloth=new T.PlaneGeometry(1,1,32,18)
+    const {position,uv}=cloth.attributes
+    const colors=[]
+    for(let i=0;i<position.count;i++){
+      const u=uv.getX(i),v=uv.getY(i)
+      const phase=u*tau*3.5+Math.sin(5*v+u*3)*.4
+      const fold=Math.sin(phase)+.37*Math.sin(phase*2.1)
+      const hem=Math.abs(u-.5)*.32*(1-v)**5
+      position.setXYZ(i,u-.5,v-1+hem,.074*fold+.07*(1-v))
+      const light=(.42+.26*Math.cos(phase)+.12*Math.sin(phase*2))*(.58+.55*Math.sin(v*3.14))
+      colors.push(light,light*.93,light*.87)
+    }
+    cloth.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+    const fittings=new T.Group()
+    halls.add(fittings)
+    rooms.forEach(({side,z},index)=>{
+      const fabric=new T.MeshBasicMaterial({map:textile(index),vertexColors:true,side:T.DoubleSide})
+      function hang(parent,hardware,x,y,depth,angle,size){
+        const banner=mesh(parent,cloth,fabric,x,y,depth,angle)
+        banner.scale.set(size,size*3.94,size)
+        const rod=new T.Group()
+        hardware.add(rod)
+        rod.position.set(x,y,depth)
+        rod.rotation.y=angle
+        rod.scale.setScalar(size)
+        mesh(rod,new T.CylinderGeometry(.033,.033,1.38,8),metal).rotation.z=Math.PI/2
+        for(const s of [-1,1]){
+          mesh(rod,new T.OctahedronGeometry(.096),metal,s*.72,0,0)
+          mesh(rod,new T.CylinderGeometry(.047,.047,.095,8),metal,s*.58,0,0).rotation.z=Math.PI/2
+          mesh(rod,new T.CylinderGeometry(.012,.012,2.7,5),metal,s*.5,1.33,0)
+        }
+        mesh(rod,new T.OctahedronGeometry(.055),metal,0,-3.95,.1)
+        mesh(rod,new T.CylinderGeometry(.019,.052,.18,8),metal,0,-4.065,.1)
+      }
+      hang(halls,fittings,-side*4.04,6.44,z-3.38,side*.45,1.02)
+      const trim=new T.Group()
+      chapels[index].add(trim)
+      for(const s of [-1,1])hang(chapels[index],trim,s*4.43,5.86,-11.23,-s*.42,1.08)
+      batch(trim)
+    })
+    batch(fittings)
+  }
+  return {houses,engrave,install}
+})()
+</script>
   <script >/* One world unit is a metre. The apse and all five portals share a local
    coordinate system: the viewer approaches along -Z, and Y is up. */
 window.buildCastle = function (scene, maps, time, galleries) {
@@ -2033,7 +2383,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   // Architectural camera projection. Each turret and buttress takes UVs
   // from the original entrance view. The bridge has its own UV mapping.
   const stonePhoto = new T.ShaderMaterial({
-    uniforms:{plate:{value:maps.valley}},
+    uniforms:{plate:{value:maps.valley},time},
     side,vertexShader:`
       varying vec3 wp;
       void main(){
@@ -2043,6 +2393,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
       }`,
     fragmentShader:`
       uniform sampler2D plate;
+      uniform float time;
       varying vec3 wp;
       void main(){
         vec3 cut=mix(cameraPosition,wp,cameraPosition.z/(cameraPosition.z-wp.z));
@@ -2050,6 +2401,11 @@ window.buildCastle = function (scene, maps, time, galleries) {
         vec2 uv=vec2(836.,181.)+900.*(wp.xy-vec2(0.,1.2))/(54.-wp.z);
         vec3 col=texture2D(plate,uv/vec2(1672.,941.)).rgb;
 
+        // Moonlight moves through the bright cloud layers, leaving masonry in shadow.
+        vec2 sky=uv/vec2(1672.,941.);
+        float cloud=smoothstep(.045,.22,col.b)*smoothstep(.33,.75,sky.y);
+        float haze=sin(11.*sky.x+time*.18+sky.y*3.)*.5+.5;
+        col+=vec3(.042,.068,.105)*cloud*haze;
         gl_FragColor=vec4(col*vec3(.69,.66,.65),1.);
         #include <colorspace_fragment>
       }`
@@ -2203,6 +2559,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   door(gate,0,true)
   batch(gate)
   const shine=new T.ShaderMaterial({
+    uniforms:{opening:{value:0}},
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:`
       varying vec2 p;
@@ -2212,12 +2569,15 @@ window.buildCastle = function (scene, maps, time, galleries) {
       }`,
     fragmentShader:`
       varying vec2 p;
+      uniform float opening;
       void main(){
         float dist=smoothstep(8.,49.,cameraPosition.z);
         vec2 q=vec2((p.x-.5)*2.,p.y*1.35);
         float b=pow(1.-min(length(q),1.),3.);
         vec3 col=vec3(1.,.51,.165)*(b+.03)*dist;
-        gl_FragColor=vec4(col*1.5,b*2.);
+        float veil=exp(-abs(q.x)*4.)*opening*(1.-smoothstep(.2,1.05,q.y));
+        col+=vec3(.091,.128,.194)*veil;
+        gl_FragColor=vec4(col*1.5,b*2.*dist+veil*.55);
         #include <colorspace_fragment>
       }`
   })
@@ -2330,6 +2690,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
       }
     }
     batch(halls)
+    Regalia.install(halls,chapels,rooms,maps,mesh,batch)
 
     // Light sprites have soft edges, no square alpha borders or hard depth writes.
     const lights=new T.BufferGeometry()
@@ -2365,6 +2726,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   return {buildInterior,update}
   function update(t,resolution,z,x){
     if(t<2.43)updateFire(z)
+    shine.uniforms.opening.value=smooth(1.45,1.92,t)*(1-smooth(1.92,2.39,t))
     wings.opacity=smooth(.94,1.32,t)
     if(lightMat)lightMat.uniforms.scale.value=resolution
     outside.visible=t<2.43
@@ -2387,6 +2749,7 @@ window.buildForest=function(scene, maps) {
   const T=THREE
   const group=new T.Group()
   scene.add(group)
+  const fly=buildRooks(group)
   const plane=new T.PlaneGeometry(1,1)
   function branch(z,tint){
     const material=new T.MeshBasicMaterial({map:maps.boughs,color:tint,transparent:true,
@@ -2464,6 +2827,7 @@ window.buildForest=function(scene, maps) {
   function update(z,time){
     group.visible=z>2
     if(!group.visible)return
+    fly(time)
     for(const {bank,x,y,w,h,opacity,phase} of layers){
       const distance=z-bank.position.z
       bank.visible=distance>.2
@@ -2474,6 +2838,53 @@ window.buildForest=function(scene, maps) {
     }
   }
   return {resize,update}
+}
+
+// A single dynamic mesh keeps the flock to one draw call. Each wing has
+// separate shoulder, wrist, and primary feathers with a delayed upstroke.
+window.buildRooks=function(parent){
+  const T=THREE
+  const birds=[
+    [-1.9,.3,2,.71],[-.5,.15,-1,.89],[.1,.86,0,.66],[1.1,-.14,-3,.82],
+    [2,.67,-2,.59],[2.8,-.36,1,.77],[4.2,.18,-2,.61],[5.3,-.45,0,.5]
+  ]
+  const shape=new T.BufferGeometry()
+  const positions=new T.BufferAttribute(new Float32Array(birds.length*2*8*9),3)
+  positions.setUsage(T.DynamicDrawUsage)
+  shape.setAttribute('position',positions)
+  const flock=new T.Mesh(shape,new T.MeshBasicMaterial({color:0x080c12,side:T.DoubleSide,fog:false}))
+  flock.frustumCulled=false
+  parent.add(flock)
+  return function fly(seconds){
+    let vertex=0
+    for(const [offset,height,depth,scale] of birds){
+      const size=scale*1.38
+      const phase=seconds*4.4+offset*2.7
+      const arc=seconds*.174+offset*.048
+      const x=30*Math.sin(arc-1.04)+offset
+      const z=depth+5*Math.cos(arc)
+      const y=24.6+height+2.6*Math.sin(arc*2)+.11*Math.cos(phase)
+      const glide=.58+.42*Math.cos(arc*4)
+      const wrist=.05+glide*.25*Math.sin(phase)
+      const tip=wrist+glide*.32*Math.sin(phase-.9)
+      for(const side of [-1,1]){
+        function point(span,lift,sweep){
+          positions.setXYZ(vertex++,x+size*(side*span*.76+sweep*.62),
+            y+size*(lift+.19*span*side*Math.sin(arc)),z+size*(sweep*.76-side*span*.62))
+        }
+        point(0,.07,.21);point(.098,-.025,-.08);point(0,-.09,-.45)
+        point(0,0,.08);point(.34,wrist,.085);point(.31,wrist,-.23)
+        point(0,0,.08);point(.31,wrist,-.23);point(0,-.055,-.19)
+        for(let feather=0;feather<5;feather++){
+          const sweep=.09-feather*.07
+          point(.31,wrist,sweep)
+          point(.71-feather*.045,tip-feather*.02,sweep-.19)
+          point(.31,wrist,sweep-.115)
+        }
+      }
+    }
+    positions.needsUpdate=true
+  }
 }
 </script>
   <script >window.prepareWorld=async function(canvas,initialTime,onError) {
@@ -2569,6 +2980,22 @@ window.buildForest=function(scene, maps) {
         light*=1.-.47*exp(-pow(abs(x-4.09)*1.96,2.)-pow(abs(min(bay,10.4-bay)-.9)*2.,2.));
         light*=1.-.42*exp(-pow(abs(x-4.2)*2.,2.)-pow(abs(bay-5.2)*1.8,2.));
         vec3 col=mix(tile,velvet*vec3(.84,.72,.77),strip)*light;
+        // A cross runner turns into each chamber and terminates below its frame.
+        float room=floor((-v.z-5.2)/20.8);
+        float along=v.x*mix(-1.,1.,mod(room,2.));
+        float across=v.z+15.6+20.8*room;
+        vec3 dye=room<.5?vec3(.88,.6,.58):room<1.5?vec3(.17,.94,1.28):
+                 room<2.5?vec3(.34,.55,1.43):vec3(.8,.91,.52);
+        float edgeRoom=max(abs(across)-1.46,max(5.27-along,along-16.05));
+        if(room>=0. && room<4. && edgeRoom<.18){
+          vec3 cloth=texture2D(rug,vec2(across/2.92+.5,along/4.6)).rgb;
+          float ink=dot(cloth,vec3(.32,.55,.13));
+          vec3 carpet=mix(ink*dye,cloth,smoothstep(.026,.075,ink));
+          float seam=abs(abs(across)-1.1);
+          carpet+=vec3(.15,.077,.022)*(1.-smoothstep(.008,.024,seam));
+          col*=.6+.4*smoothstep(0.,.18,edgeRoom);
+          col=mix(col,carpet*light*1.26,1.-smoothstep(-.025,0.,edgeRoom));
+        }
         col*=1.-hall*.62*exp(-abs(x-1.61)*26.);
 
         gl_FragColor=vec4(mix(col,vec3(.013,.021,.036),smoothstep(20.,57.,dist)),1.);
@@ -2670,12 +3097,193 @@ window.buildForest=function(scene, maps) {
   return {draw,resize,settle,get interiorReady(){return interiorReady}}
 }
 </script>
+  <script >window.setupExhibits=function(){
+  const plan=document.querySelector('.plan')
+  const links=Array.from(document.querySelectorAll('.stops a'))
+  const ctx=plan.querySelector('canvas').getContext('2d')
+  const rooms=Array.from(document.querySelectorAll('.room'))
+  const points=[[160,398],[65,328],[255,254],[65,180],[255,106],[160,41]]
+  const labels=['Главный вход','Парики ручной работы','Бухгалтерские услуги','Портфолио студии','Услуги и сроки','Контакты']
+  const pins=[]
+  let current=0
+  ctx.scale(2,2)
+  function stroke(d,width=1,color='#a98c58'){
+    ctx.lineWidth=width
+    ctx.strokeStyle=color
+    ctx.stroke(new Path2D(d))
+  }
+  function tower(x,y){
+    ctx.save()
+    ctx.translate(x,y)
+    ctx.fillStyle='#191611'
+    for(const r of [10,6]){
+      ctx.beginPath()
+      ctx.arc(0,0,r,0,Math.PI*2)
+      ctx.fill()
+      ctx.stroke()
+    }
+    stroke('M-3 0H3M0 -3V3')
+    ctx.restore()
+  }
+  function draw(destination){
+    ctx.fillStyle='#b39a6c'
+    ctx.clearRect(0,0,320,440)
+    stroke('M130 376V75L113 57V25L137 7H183L207 25V57L190 75V376',3)
+    stroke('M136 380V72L119 54V28L140 13H180L201 28V54L184 72V380')
+    for(let y=73;y<370;y+=37){
+      stroke('M136 '+y+'l48 37h-48l48 -37',.55,'#785d38')
+      for(const x of [135,185])ctx.fillRect(x-3,y-3,6,6)
+    }
+    for(let i=1;i<=4;i++){
+      const [x,y]=points[i]
+      const sign=x>160?1:-1
+      const house=Regalia.houses[i-1]
+      ctx.save()
+      ctx.translate(x,y)
+      ctx.scale(-sign,1)
+      const outline='M65 -12H44V-29H-30L-46 -14V14L-30 29H44V12H65'
+      ctx.fillStyle=destination===i?house.cloth:'#1d1916'
+      ctx.fill(new Path2D(outline))
+      stroke(outline,2.4)
+      stroke('M64 -8H39V-24H-28L-41 -11V11L-28 24H39V8H64')
+      tower(43,-29)
+      tower(43,29)
+      ctx.restore()
+    }
+    for(let i=0;i<8;i++)stroke('M134 '+(374+i*6)+'h52',1,'#896e48')
+    tower(125,382)
+    tower(195,382)
+    const [fromX,fromY]=points[current]
+    const [toX,toY]=points[destination]
+    if(destination!==current){
+      ctx.setLineDash([3,4])
+      stroke('M'+fromX+' '+fromY+'H160V'+toY+'H'+toX,2,'#efcb83')
+      ctx.setLineDash([])
+    }
+    for(const [i,pin] of pins.entries()){
+      pin.classList.toggle('here',i===current)
+      pin.classList.toggle('chosen',i===destination)
+      links[i].classList.toggle('chosen',i===destination && i!==current)
+    }
+  }
+  for(const [i,link] of links.entries()){
+    const name=link.textContent.trim()
+    const caption=document.createElement('span')
+    caption.textContent=name
+    const detail=document.createElement('small')
+    detail.textContent=labels[i]
+    caption.append(detail)
+    link.lastChild.replaceWith(caption)
+    const pin=document.createElement('button')
+    pin.type='button'
+    pin.className='pin'
+    pin.style.left=points[i][0]/3.2+'%'
+    pin.style.top=points[i][1]/4.4+'%'
+    pin.setAttribute('aria-label',name)
+    pin.tabIndex=-1
+    pin.onclick=()=>link.click()
+    if(i>0&&i<5){
+      const die=document.createElement('canvas')
+      die.width=die.height=200
+      const ink=die.getContext('2d')
+      ink.translate(100,100)
+      Regalia.engrave(ink,i-1)
+      pin.title=name+' · '+Regalia.houses[i-1].name
+      pin.style.backgroundColor=Regalia.houses[i-1].cloth
+      pin.append(die)
+      if(i<=rooms.length){
+        const seal=document.createElement('canvas')
+        seal.width=seal.height=200
+        seal.setAttribute('aria-hidden','true')
+        seal.className='seal'
+        seal.style.backgroundColor=Regalia.houses[i-1].cloth
+        seal.getContext('2d').drawImage(die,0,0)
+        rooms[i-1].querySelector('.caption').append(seal)
+      }
+    }else{
+      pin.textContent=i===0?'♜':'♛'
+      pin.title=name
+    }
+    pins.push(pin)
+    plan.append(pin)
+    for(const el of [pin,link]){
+      el.addEventListener('pointerenter',()=>draw(i))
+      el.addEventListener('focus',()=>draw(i))
+      el.addEventListener('pointerleave',()=>draw(current))
+      el.addEventListener('blur',()=>draw(current))
+    }
+  }
+  function locate(index){
+    current=index
+    draw(index)
+  }
+
+  const dialog=document.querySelector('#viewer')
+  const port=dialog.querySelector('.view-port')
+  const photo=port.querySelector('img')
+  const zoom=dialog.querySelector('.zoom')
+  let index=0
+  function magnify(enlarge,x=.5,y=.5){
+    port.classList.toggle('enlarged',enlarge)
+    port.setAttribute('aria-label',enlarge?'Увеличенное изображение. Прокрутите, чтобы рассмотреть детали':'Изображение проекта')
+    zoom.setAttribute('aria-pressed',String(enlarge))
+    zoom.textContent=enlarge?'Целиком':'Увеличить'
+    port.scrollLeft=x*port.scrollWidth-port.clientWidth/2
+    port.scrollTop=y*port.scrollHeight-port.clientHeight/2
+  }
+  function show(i){
+    drag=null
+    index=(i+rooms.length)%rooms.length
+    const room=rooms[index]
+    const original=room.querySelector('img')
+    photo.alt=original.alt
+    photo.src=original.src
+    dialog.querySelector('h2').textContent=room.querySelector('h2').textContent
+    dialog.querySelector('p').textContent=original.alt
+    dialog.querySelector('a').href=room.querySelector('.projection').href
+    magnify(false)
+  }
+  dialog.querySelector('.prev').onclick=()=>show(index-1)
+  dialog.querySelector('.next').onclick=()=>show(index+1)
+  zoom.onclick=()=>magnify(!port.classList.contains('enlarged'))
+  photo.draggable=false
+  let drag
+  port.onpointerdown=e=>{
+    if(e.pointerType!=='mouse'||!port.classList.contains('enlarged'))return
+    drag={x:e.clientX,y:e.clientY,left:port.scrollLeft,top:port.scrollTop}
+    photo.setPointerCapture(e.pointerId)
+  }
+  port.onpointermove=e=>{
+    if(!drag)return
+    port.scrollLeft=drag.left+drag.x-e.clientX
+    port.scrollTop=drag.top+drag.y-e.clientY
+  }
+  port.onpointercancel=()=>{drag=null}
+  photo.onclick=e=>{
+    const moved=drag && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4
+    drag=null
+    if(moved)return
+    const rect=photo.getBoundingClientRect()
+    magnify(!port.classList.contains('enlarged'),(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height)
+  }
+  dialog.onkeydown=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||port.classList.contains('enlarged'))return
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault()
+      show(index+(e.key==='ArrowLeft'?-1:1))
+    }
+  }
+  return {locate,view:room=>show(rooms.indexOf(room))}
+}
+</script>
   <script >(() => {
   const {smooth,stops,rooms}=Journey
   const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
   const root=document.documentElement
   const canvas=$('#world'),poster=$('#poster')
+  const rail=$('.rail')
   const sections=all('.destination'),links=all('[data-go]')
+  const exhibits=setupExhibits()
   const last=stops.length-1, duration=stops[last]
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const pause=$('.pause'), advance=$('.advance')
@@ -2705,11 +3313,14 @@ window.buildForest=function(scene, maps) {
     const count=Math.min(particles.length,Math.ceil(w*h/8400))
     for(let i=0;i<count;i++){
       const [a,b,c,d,e]=particles[i]
-      const x=w*(a+.028*Math.sin(seconds*.23+c*17)),y=(b-seconds*(.008+d*.013)-.018*t+20)%1
+      const breeze=.014*(1-smooth(.3,1.5,t))*e*driftX
+      const x=w*(a+.028*Math.sin(seconds*.23+c*17)+breeze)
+      const y=(b-seconds*(.008+d*.013)-.018*t+20)%1
       const power=(.52+.46*Math.sin(e*10+seconds*1.6))*Math.min(1,y*4,(1-y)*6)
       const glow=c>.38
       ctx.globalAlpha=power*(t>1?.43:glow?.68:.35)
-      ctx.fillStyle=glow?'#ffc18a':'#d9eaff'
+      const cold=t>6.6 && t<14
+      ctx.fillStyle=glow && !cold?'#ffc18a':'#d9eaff'
       const radius=.45+1.3*e
       ctx.beginPath();ctx.ellipse(x,y*h,radius*.7,radius,e*1.6,0,Math.PI*2);ctx.fill()
       if(glow){
@@ -2739,6 +3350,7 @@ window.buildForest=function(scene, maps) {
   function changeStop(index){
     if(index===current)return
     current=index
+    exhibits.locate(index)
     document.body.dataset.current=index
     for(const link of links){
       const i=+link.dataset.go
@@ -2748,7 +3360,9 @@ window.buildForest=function(scene, maps) {
     }
     const back=index===last
     advance.classList.toggle('back',back)
-    advance.querySelector('span').textContent=back?'К началу':'Листайте вниз'
+    const directions=['Листайте вниз','Ко второй работе','К третьей работе','В мастерскую','К трону','К началу']
+    advance.querySelector('span').textContent=directions[index]
+    advance.title=directions[index]
     advance.setAttribute('aria-label',back?'Вернуться к воротам':index===4?'К контактам':index===3?'К услугам':'К следующему проекту')
   }
   function update(t){
@@ -2760,6 +3374,9 @@ window.buildForest=function(scene, maps) {
       ?smooth(s-.76,s-.54,t)*(1-smooth(s+1.38,s+1.60,t))
       :smooth(s-.46,s-.02,t)*(1-smooth(s+.88,s+1.30,t))),end]
     $('#view').style.setProperty('--hero',intro)
+    const segment=stops.findIndex(stop=>stop>Math.max(0,t))
+    const fraction=segment<0?1:(segment-1+(t-stops[segment-1])/(stops[segment]-stops[segment-1]))/last
+    rail.style.setProperty('--journey',fraction)
     sections.forEach((section,i)=>{
       const show=alpha[i]>.002,interactive=alpha[i]>.76
       section.style.opacity=alpha[i]
@@ -2901,6 +3518,8 @@ window.buildForest=function(scene, maps) {
       $('dialog[open]')?.close()
       const dialog=$('#'+b.dataset.dialog)
       modalOpen=true
+      if(dialog.id==='viewer')exhibits.view(b.closest('.room'))
+      if(dialog.id==='map')exhibits.locate(current)
       if(b.dataset.service!==undefined){
         const item=dialog.querySelectorAll('details')[+b.dataset.service]
         item.open=true
@@ -2935,18 +3554,25 @@ window.buildForest=function(scene, maps) {
     fs.setAttribute('aria-label',fs.title)
     fs.querySelector('path').setAttribute('d',full()?'M9 3v6H3m12-6v6h6m-6 12v-6h6M9 21v-6H3':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6')
   })
+  let clearCopy
+  const copyIcon=$('#copy svg').innerHTML
   $('#copy').onclick=async()=>{
+    clearTimeout(clearCopy)
     const email=$('.email a')
     try{
       await navigator.clipboard.writeText(email.textContent)
       $('#feedback').textContent='Почта скопирована'
+      $('#copy svg').innerHTML='<path d="M4 12l5 5L20 6"/>'
     }catch{
       const range=document.createRange()
       range.selectNodeContents(email)
       getSelection().removeAllRanges();getSelection().addRange(range)
       $('#feedback').textContent='Выделено для копирования'
     }
-    setTimeout(()=>$('#feedback').textContent='',2400)
+    clearCopy=setTimeout(()=>{
+      $('#feedback').textContent=''
+      $('#copy svg').innerHTML=copyIcon
+    },2400)
   }
   const fromHash=()=>sections.findIndex(el=>location.hash==='#'+el.id)
   function readLocation(instant=false){
@@ -2963,6 +3589,10 @@ window.buildForest=function(scene, maps) {
     $('.hero .wrap').style.removeProperty('transform')
     for(const link of all('.projection'))link.removeAttribute('style')
     $('.codex').removeAttribute('style')
+    for(const room of all('.room')){
+      room.style.removeProperty('--corner-x')
+      room.style.removeProperty('--corner-y')
+    }
     flat=true
     world=null
     root.classList.remove('ready')

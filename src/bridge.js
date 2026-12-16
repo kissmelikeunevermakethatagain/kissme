@@ -53,7 +53,7 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
   const deck=mesh(wall,new T.PlaneGeometry(6.7,57,4,19),masonry,0,0,28.5)
   deck.rotation.x=-Math.PI/2
   const fire=new T.ShaderMaterial({
-    uniforms:{time},side,transparent:true,blending:T.AdditiveBlending,depthWrite:false,
+    uniforms:{time},side,forceSinglePass:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:`
       varying vec2 p;
       varying float seed;
@@ -76,6 +76,17 @@ window.buildBridge=function(outside,maps,time,mesh,batch){
         float flame=(1.-smoothstep(width*.42,width+.007,abs(x)))*smoothstep(-.02,.04,y)*(1.-smoothstep(h*.7,h,y));
         vec3 col=vec3(1.,.22,.024)*halo*(.19+.04*sin(t*3.))
                 +vec3(1.,.51,.067)*flame+vec3(1.,.79,.44)*flame*pow(max(0.,1.-y),4.);
+        // Secondary tongues peel away from the core over the brazier.
+        float fork=abs(x-.088*sin(y*11.+t*.5)-.09*y);
+        col+=vec3(.72,.16,.022)*(1.-smoothstep(.0,.046,fork))
+             *smoothstep(.10,.24,y)*(1.-smoothstep(h*.64,h*1.35,y));
+        for(int i=0;i<5;i++){
+          float n=float(i);
+          float age=fract(t*(.088+n*.009)+n*.216);
+          vec2 spark=vec2(.13*sin(seed+n*13.+age*3.)+.22*age*age,.08+.97*age);
+          float d=length((q-spark)*vec2(1.,.5));
+          col+=vec3(1.,.42,.066)*(1.-smoothstep(.002,.012,d))*(1.-age);
+        }
         gl_FragColor=vec4(col,1.);
         #include <colorspace_fragment>
       }`

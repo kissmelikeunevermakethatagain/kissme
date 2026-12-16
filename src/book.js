@@ -73,7 +73,11 @@ window.buildBook=function(parent,maps){
           float light=.89-.95*dot(uv-.5,uv-.5)+.08*uv.y;
           light+=.14*exp(-pow(abs(u-.31)*7.,2.))*(1.-single);
           light*=1.-.21*smoothstep(.92,1.,u);
-          vec3 c=texture2D(page,uv).rgb*vec3(1.,.88,.73)*light*gutter;
+          // Bounce light on the reading area, retaining the crease and worn edges.
+          vec2 border=min(uv,1.-uv);
+          float writing=smoothstep(.02,.105,min(border.x,border.y));
+          float exposure=mix(light*gutter,max(light*gutter,.99),writing);
+          vec3 c=texture2D(page,uv).rgb*vec3(1.,.88,.73)*exposure;
           gl_FragColor=vec4(c,1.);
           #include <colorspace_fragment>
         }`

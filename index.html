@@ -69,18 +69,27 @@
         <div class="screen"><img loading="lazy" decoding="async" src="public/media/evil-wig.webp" width="1368" height="798" alt="Сайт мастера париков ручной работы"></div>
         <div class="caption"><div><span>Зал I</span><h2>Evil Wig</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
+      <button class="inspect" data-dialog="viewer" aria-label="Рассмотреть работу" title="Рассмотреть работу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+      </button>
     </section>
     <section class="room destination" id="buh-innovacia">
       <a class="projection" href="https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com" aria-label="Зал II. Бух-инновация. Сайт бухгалтерской компании. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
         <div class="screen"><img loading="lazy" decoding="async" src="public/media/buh.webp" width="1368" height="798" alt="Сайт бухгалтерской компании"></div>
         <div class="caption"><div><span>Зал II</span><h2>Бух-инновация</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
+      <button class="inspect" data-dialog="viewer" aria-label="Рассмотреть работу" title="Рассмотреть работу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+      </button>
     </section>
     <section class="room destination" id="made-by-chopa">
       <a class="projection" href="https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com" aria-label="Зал III. made by chopa. Интерактивное портфолио цифровой студии. Открыть в новой вкладке" target="_blank" rel="noopener noreferrer">
         <div class="screen"><img loading="lazy" decoding="async" src="public/media/chopa.webp" width="1368" height="798" alt="Интерактивное портфолио цифровой студии"></div>
         <div class="caption"><div><span>Зал III</span><h2>made by chopa</h2></div><div class="visit">Открыть сайт <svg><use href="#arrow"/></svg></div></div>
       </a>
+      <button class="inspect" data-dialog="viewer" aria-label="Рассмотреть работу" title="Рассмотреть работу">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+      </button>
     </section>
     <section class="destination study" id="services" aria-labelledby="study-title">
       <div class="codex">
@@ -88,7 +97,7 @@
           <span class="chapter">Мастерская</span>
           <h2 id="study-title">kissme</h2>
           <p>Я делаю сайты и&nbsp;веб-сервисы, создаю 3D-модели и&nbsp;анимацию.</p>
-          <p class="story">Для своих работ я построил этот замок. Здесь вместо страниц — залы, а&nbsp;каждый поворот открывает новую историю.</p>
+          <p class="story">Могу провести проект от&nbsp;первого эскиза до&nbsp;запуска или взять отдельную часть работы — например, собрать 3D-сцену.</p>
           <a href="#contact" data-go="5">Написать мне</a>
         </div>
         <div class="leaf work">
@@ -105,7 +114,7 @@
     <section id="contact" class="destination">
       <div class="invitation">
         <h2>Есть идея?</h2>
-        <p>Расскажите о проекте, и я предложу, с чего начать.</p>
+        <p>Напишите, что хотите создать. Обсудим первый шаг.</p>
         <div class="contact-links">
           <a class="telegram" href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.2 3.5 2.8 10.6c-1.3.5-1.3 1.2-.2 1.6l4.7 1.5L18.1 7c.5-.3.9-.1.5.3L9.8 15l-.3 4.3c.4 0 .6-.2.9-.4l2.2-2.1 4.7 3.4c.9.5 1.6.2 1.8-.9l3.2-14.5c.3-1.1-.4-1.7-1.1-1.3Z"/></svg>@opm_boy</a>
           <div class="email"><a href="mailto:myalovatski@gmail.com">myalovatski@gmail.com</a>
@@ -140,9 +149,22 @@
     </div>
   </div>
 
+  <dialog id="viewer" aria-labelledby="work-title">
+    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <div class="work-heading" aria-live="polite"><h2 id="work-title"></h2><p></p></div>
+    <div class="view-port" tabindex="0" aria-label="Изображение проекта"><img alt=""></div>
+    <div class="work-tools">
+      <button class="prev" aria-label="Предыдущая работа">←</button>
+      <button class="zoom" aria-pressed="false">Увеличить</button>
+      <button class="next" aria-label="Следующая работа">→</button>
+      <a target="_blank" rel="noopener noreferrer">Открыть сайт <svg><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
   <dialog id="map" class="glass" aria-labelledby="map-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <h2 id="map-title">Карта замка</h2>
+    <div class="atlas">
+      <div class="plan"><canvas width="640" height="880" aria-hidden="true"></canvas></div>
     <div class="stops">
       <a href="#castle" data-go="0"><img loading="lazy" decoding="async" src="public/media/castle.webp" alt="" width="70" height="39">У ворот</a>
       <a href="#evil-wig" data-go="1"><img loading="lazy" decoding="async" src="public/media/evil-wig.webp" alt="" width="70" height="39">Evil Wig</a>
@@ -150,6 +172,7 @@
       <a href="#made-by-chopa" data-go="3"><img loading="lazy" decoding="async" src="public/media/chopa.webp" alt="" width="70" height="39">made by chopa</a>
       <a href="#services" data-go="4"><img loading="lazy" decoding="async" src="public/media/library.webp" alt="" width="70" height="39">Мастерская</a>
       <a href="#contact" data-go="5"><img loading="lazy" decoding="async" src="public/media/throne.webp" alt="" width="70" height="39">Тронный зал</a>
+    </div>
     </div>
     <button class="about-link" data-dialog="about">Обо мне <svg><use href="#arrow"/></svg></button>
   </dialog>
@@ -207,9 +230,11 @@
   <script defer src="src/gallery.js"></script>
   <script defer src="src/nave.js"></script>
   <script defer src="src/book.js"></script>
+  <script defer src="src/regalia.js"></script>
   <script defer src="src/architecture.js"></script>
   <script defer src="src/forest.js"></script>
   <script defer src="src/castle.js"></script>
+  <script defer src="src/exhibits.js"></script>
   <script defer src="src/main.js"></script>
 </body>
 </html>

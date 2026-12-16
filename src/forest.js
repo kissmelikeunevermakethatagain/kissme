@@ -4,6 +4,7 @@ window.buildForest=function(scene, maps) {
   const T=THREE
   const group=new T.Group()
   scene.add(group)
+  const fly=buildRooks(group)
   const plane=new T.PlaneGeometry(1,1)
   function branch(z,tint){
     const material=new T.MeshBasicMaterial({map:maps.boughs,color:tint,transparent:true,
@@ -81,6 +82,7 @@ window.buildForest=function(scene, maps) {
   function update(z,time){
     group.visible=z>2
     if(!group.visible)return
+    fly(time)
     for(const {bank,x,y,w,h,opacity,phase} of layers){
       const distance=z-bank.position.z
       bank.visible=distance>.2
@@ -91,4 +93,51 @@ window.buildForest=function(scene, maps) {
     }
   }
   return {resize,update}
+}
+
+// A single dynamic mesh keeps the flock to one draw call. Each wing has
+// separate shoulder, wrist, and primary feathers with a delayed upstroke.
+window.buildRooks=function(parent){
+  const T=THREE
+  const birds=[
+    [-1.9,.3,2,.71],[-.5,.15,-1,.89],[.1,.86,0,.66],[1.1,-.14,-3,.82],
+    [2,.67,-2,.59],[2.8,-.36,1,.77],[4.2,.18,-2,.61],[5.3,-.45,0,.5]
+  ]
+  const shape=new T.BufferGeometry()
+  const positions=new T.BufferAttribute(new Float32Array(birds.length*2*8*9),3)
+  positions.setUsage(T.DynamicDrawUsage)
+  shape.setAttribute('position',positions)
+  const flock=new T.Mesh(shape,new T.MeshBasicMaterial({color:0x080c12,side:T.DoubleSide,fog:false}))
+  flock.frustumCulled=false
+  parent.add(flock)
+  return function fly(seconds){
+    let vertex=0
+    for(const [offset,height,depth,scale] of birds){
+      const size=scale*1.38
+      const phase=seconds*4.4+offset*2.7
+      const arc=seconds*.174+offset*.048
+      const x=30*Math.sin(arc-1.04)+offset
+      const z=depth+5*Math.cos(arc)
+      const y=24.6+height+2.6*Math.sin(arc*2)+.11*Math.cos(phase)
+      const glide=.58+.42*Math.cos(arc*4)
+      const wrist=.05+glide*.25*Math.sin(phase)
+      const tip=wrist+glide*.32*Math.sin(phase-.9)
+      for(const side of [-1,1]){
+        function point(span,lift,sweep){
+          positions.setXYZ(vertex++,x+size*(side*span*.76+sweep*.62),
+            y+size*(lift+.19*span*side*Math.sin(arc)),z+size*(sweep*.76-side*span*.62))
+        }
+        point(0,.07,.21);point(.098,-.025,-.08);point(0,-.09,-.45)
+        point(0,0,.08);point(.34,wrist,.085);point(.31,wrist,-.23)
+        point(0,0,.08);point(.31,wrist,-.23);point(0,-.055,-.19)
+        for(let feather=0;feather<5;feather++){
+          const sweep=.09-feather*.07
+          point(.31,wrist,sweep)
+          point(.71-feather*.045,tip-feather*.02,sweep-.19)
+          point(.31,wrist,sweep-.115)
+        }
+      }
+    }
+    positions.needsUpdate=true
+  }
 }

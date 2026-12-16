@@ -49,7 +49,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   // Architectural camera projection. Each turret and buttress takes UVs
   // from the original entrance view. The bridge has its own UV mapping.
   const stonePhoto = new T.ShaderMaterial({
-    uniforms:{plate:{value:maps.valley}},
+    uniforms:{plate:{value:maps.valley},time},
     side,vertexShader:`
       varying vec3 wp;
       void main(){
@@ -59,6 +59,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
       }`,
     fragmentShader:`
       uniform sampler2D plate;
+      uniform float time;
       varying vec3 wp;
       void main(){
         vec3 cut=mix(cameraPosition,wp,cameraPosition.z/(cameraPosition.z-wp.z));
@@ -66,6 +67,11 @@ window.buildCastle = function (scene, maps, time, galleries) {
         vec2 uv=vec2(836.,181.)+900.*(wp.xy-vec2(0.,1.2))/(54.-wp.z);
         vec3 col=texture2D(plate,uv/vec2(1672.,941.)).rgb;
 
+        // Moonlight moves through the bright cloud layers, leaving masonry in shadow.
+        vec2 sky=uv/vec2(1672.,941.);
+        float cloud=smoothstep(.045,.22,col.b)*smoothstep(.33,.75,sky.y);
+        float haze=sin(11.*sky.x+time*.18+sky.y*3.)*.5+.5;
+        col+=vec3(.042,.068,.105)*cloud*haze;
         gl_FragColor=vec4(col*vec3(.69,.66,.65),1.);
         #include <colorspace_fragment>
       }`
@@ -219,6 +225,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   door(gate,0,true)
   batch(gate)
   const shine=new T.ShaderMaterial({
+    uniforms:{opening:{value:0}},
     transparent:true,blending:T.AdditiveBlending,depthWrite:false,
     vertexShader:`
       varying vec2 p;
@@ -228,12 +235,15 @@ window.buildCastle = function (scene, maps, time, galleries) {
       }`,
     fragmentShader:`
       varying vec2 p;
+      uniform float opening;
       void main(){
         float dist=smoothstep(8.,49.,cameraPosition.z);
         vec2 q=vec2((p.x-.5)*2.,p.y*1.35);
         float b=pow(1.-min(length(q),1.),3.);
         vec3 col=vec3(1.,.51,.165)*(b+.03)*dist;
-        gl_FragColor=vec4(col*1.5,b*2.);
+        float veil=exp(-abs(q.x)*4.)*opening*(1.-smoothstep(.2,1.05,q.y));
+        col+=vec3(.091,.128,.194)*veil;
+        gl_FragColor=vec4(col*1.5,b*2.*dist+veil*.55);
         #include <colorspace_fragment>
       }`
   })
@@ -346,6 +356,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
       }
     }
     batch(halls)
+    Regalia.install(halls,chapels,rooms,maps,mesh,batch)
 
     // Light sprites have soft edges, no square alpha borders or hard depth writes.
     const lights=new T.BufferGeometry()
@@ -381,6 +392,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   return {buildInterior,update}
   function update(t,resolution,z,x){
     if(t<2.43)updateFire(z)
+    shine.uniforms.opening.value=smooth(1.45,1.92,t)*(1-smooth(1.92,2.39,t))
     wings.opacity=smooth(.94,1.32,t)
     if(lightMat)lightMat.uniforms.scale.value=resolution
     outside.visible=t<2.43

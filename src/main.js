@@ -3,7 +3,9 @@
   const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
   const root=document.documentElement
   const canvas=$('#world'),poster=$('#poster')
+  const rail=$('.rail')
   const sections=all('.destination'),links=all('[data-go]')
+  const exhibits=setupExhibits()
   const last=stops.length-1, duration=stops[last]
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const pause=$('.pause'), advance=$('.advance')
@@ -33,11 +35,14 @@
     const count=Math.min(particles.length,Math.ceil(w*h/8400))
     for(let i=0;i<count;i++){
       const [a,b,c,d,e]=particles[i]
-      const x=w*(a+.028*Math.sin(seconds*.23+c*17)),y=(b-seconds*(.008+d*.013)-.018*t+20)%1
+      const breeze=.014*(1-smooth(.3,1.5,t))*e*driftX
+      const x=w*(a+.028*Math.sin(seconds*.23+c*17)+breeze)
+      const y=(b-seconds*(.008+d*.013)-.018*t+20)%1
       const power=(.52+.46*Math.sin(e*10+seconds*1.6))*Math.min(1,y*4,(1-y)*6)
       const glow=c>.38
       ctx.globalAlpha=power*(t>1?.43:glow?.68:.35)
-      ctx.fillStyle=glow?'#ffc18a':'#d9eaff'
+      const cold=t>6.6 && t<14
+      ctx.fillStyle=glow && !cold?'#ffc18a':'#d9eaff'
       const radius=.45+1.3*e
       ctx.beginPath();ctx.ellipse(x,y*h,radius*.7,radius,e*1.6,0,Math.PI*2);ctx.fill()
       if(glow){
@@ -67,6 +72,7 @@
   function changeStop(index){
     if(index===current)return
     current=index
+    exhibits.locate(index)
     document.body.dataset.current=index
     for(const link of links){
       const i=+link.dataset.go
@@ -76,7 +82,9 @@
     }
     const back=index===last
     advance.classList.toggle('back',back)
-    advance.querySelector('span').textContent=back?'К началу':'Листайте вниз'
+    const directions=['Листайте вниз','Ко второй работе','К третьей работе','В мастерскую','К трону','К началу']
+    advance.querySelector('span').textContent=directions[index]
+    advance.title=directions[index]
     advance.setAttribute('aria-label',back?'Вернуться к воротам':index===4?'К контактам':index===3?'К услугам':'К следующему проекту')
   }
   function update(t){
@@ -88,6 +96,9 @@
       ?smooth(s-.76,s-.54,t)*(1-smooth(s+1.38,s+1.60,t))
       :smooth(s-.46,s-.02,t)*(1-smooth(s+.88,s+1.30,t))),end]
     $('#view').style.setProperty('--hero',intro)
+    const segment=stops.findIndex(stop=>stop>Math.max(0,t))
+    const fraction=segment<0?1:(segment-1+(t-stops[segment-1])/(stops[segment]-stops[segment-1]))/last
+    rail.style.setProperty('--journey',fraction)
     sections.forEach((section,i)=>{
       const show=alpha[i]>.002,interactive=alpha[i]>.76
       section.style.opacity=alpha[i]
@@ -229,6 +240,8 @@
       $('dialog[open]')?.close()
       const dialog=$('#'+b.dataset.dialog)
       modalOpen=true
+      if(dialog.id==='viewer')exhibits.view(b.closest('.room'))
+      if(dialog.id==='map')exhibits.locate(current)
       if(b.dataset.service!==undefined){
         const item=dialog.querySelectorAll('details')[+b.dataset.service]
         item.open=true
@@ -263,18 +276,25 @@
     fs.setAttribute('aria-label',fs.title)
     fs.querySelector('path').setAttribute('d',full()?'M9 3v6H3m12-6v6h6m-6 12v-6h6M9 21v-6H3':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6')
   })
+  let clearCopy
+  const copyIcon=$('#copy svg').innerHTML
   $('#copy').onclick=async()=>{
+    clearTimeout(clearCopy)
     const email=$('.email a')
     try{
       await navigator.clipboard.writeText(email.textContent)
       $('#feedback').textContent='Почта скопирована'
+      $('#copy svg').innerHTML='<path d="M4 12l5 5L20 6"/>'
     }catch{
       const range=document.createRange()
       range.selectNodeContents(email)
       getSelection().removeAllRanges();getSelection().addRange(range)
       $('#feedback').textContent='Выделено для копирования'
     }
-    setTimeout(()=>$('#feedback').textContent='',2400)
+    clearCopy=setTimeout(()=>{
+      $('#feedback').textContent=''
+      $('#copy svg').innerHTML=copyIcon
+    },2400)
   }
   const fromHash=()=>sections.findIndex(el=>location.hash==='#'+el.id)
   function readLocation(instant=false){
@@ -291,6 +311,10 @@
     $('.hero .wrap').style.removeProperty('transform')
     for(const link of all('.projection'))link.removeAttribute('style')
     $('.codex').removeAttribute('style')
+    for(const room of all('.room')){
+      room.style.removeProperty('--corner-x')
+      room.style.removeProperty('--corner-y')
+    }
     flat=true
     world=null
     root.classList.remove('ready')

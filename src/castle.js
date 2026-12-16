@@ -91,6 +91,22 @@ window.prepareWorld=async function(canvas,initialTime,onError) {
         light*=1.-.47*exp(-pow(abs(x-4.09)*1.96,2.)-pow(abs(min(bay,10.4-bay)-.9)*2.,2.));
         light*=1.-.42*exp(-pow(abs(x-4.2)*2.,2.)-pow(abs(bay-5.2)*1.8,2.));
         vec3 col=mix(tile,velvet*vec3(.84,.72,.77),strip)*light;
+        // A cross runner turns into each chamber and terminates below its frame.
+        float room=floor((-v.z-5.2)/20.8);
+        float along=v.x*mix(-1.,1.,mod(room,2.));
+        float across=v.z+15.6+20.8*room;
+        vec3 dye=room<.5?vec3(.88,.6,.58):room<1.5?vec3(.17,.94,1.28):
+                 room<2.5?vec3(.34,.55,1.43):vec3(.8,.91,.52);
+        float edgeRoom=max(abs(across)-1.46,max(5.27-along,along-16.05));
+        if(room>=0. && room<4. && edgeRoom<.18){
+          vec3 cloth=texture2D(rug,vec2(across/2.92+.5,along/4.6)).rgb;
+          float ink=dot(cloth,vec3(.32,.55,.13));
+          vec3 carpet=mix(ink*dye,cloth,smoothstep(.026,.075,ink));
+          float seam=abs(abs(across)-1.1);
+          carpet+=vec3(.15,.077,.022)*(1.-smoothstep(.008,.024,seam));
+          col*=.6+.4*smoothstep(0.,.18,edgeRoom);
+          col=mix(col,carpet*light*1.26,1.-smoothstep(-.025,0.,edgeRoom));
+        }
         col*=1.-hall*.62*exp(-abs(x-1.61)*26.);
 
         gl_FragColor=vec4(mix(col,vec3(.013,.021,.036),smoothstep(20.,57.,dist)),1.);
