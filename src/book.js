@@ -13,8 +13,41 @@ window.buildBook=function(parent,maps){
     book.add(part)
     return part
   }
-  const cover=block(leather,0,0,-.18)
-  const rim=block(brass,0,0,-.13)
+  // Each leaf bends away from the seam. The lower leaves fan out over the boards.
+  function sheet(material){
+    const mesh=new T.Mesh(new T.PlaneGeometry(1,1,52,8),material)
+    book.add(mesh)
+    return mesh
+  }
+  function bend(mesh,sign,single,depth,overhang){
+    const {position,uv}=mesh.geometry.attributes
+    if(depth && !mesh.geometry.attributes.color){
+      mesh.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(position.count*3),3))
+    }
+    const shade=mesh.geometry.attributes.color
+    for(let i=0;i<position.count;i++){
+      const u=sign>0?uv.getX(i):1-uv.getX(i)
+      const v=uv.getY(i)-.5
+      const ridge=single ? .055*(1-u*u):.34*Math.sin(Math.PI*u**.63)
+      const curl=.038*u**5*Math.sin(v*6+depth*7)
+      const rise=ridge*(1-depth*.65)+curl
+      const x=sign*u*(width/2+overhang)
+      const y=v*(height+overhang*.65)+rise*(.61-.48*v)-depth*.34
+      if(shade){
+        const light=single ? .86: .42+.56*Math.sin(Math.PI*u**.6)
+        shade.setXYZ(i,light,light,light)
+      }
+      position.setXYZ(i,x,y,rise-depth*.36-.21*v)
+    }
+    if(shade) shade.needsUpdate=true
+    position.needsUpdate=true
+    mesh.geometry.computeBoundingSphere()
+  }
+  const layers=[leather,brass,leather]
+  for(let i=0;i<17;i++){
+    const tone=.32+.036*i+(i%3===0?.12:0)
+    layers.push(new T.MeshBasicMaterial({vertexColors:true,color:new T.Color(0xecc088).multiplyScalar(tone)}))
+  }
   const desk=block(wood,0,0,-.36)
   const lip=block(wood,0,0,0)
   const foot=block(brass,0,0,-.22)
@@ -34,53 +67,60 @@ window.buildBook=function(parent,maps){
           vec2 uv=st;
           if(single>.5)uv.x=st.x*.5+(direction>0.?.5:0.);
           float u=direction>0.?st.x:1.-st.x;
-          float gutter=1.-(1.-single)*(.6*exp(-u*15.)+.18*exp(-u*4.));
-          float light=.87-.92*dot(uv-.5,uv-.5);
+          float spine=(1.-single)*(.77*exp(-u*19.)+.17*exp(-u*6.));
+          float ridge=single>.5?1.:.84+.22*sin(3.9*u+direction*.4);
+          float gutter=(1.-spine)*ridge;
+          float light=.89-.95*dot(uv-.5,uv-.5)+.08*uv.y;
+          light+=.14*exp(-pow(abs(u-.31)*7.,2.))*(1.-single);
+          light*=1.-.21*smoothstep(.92,1.,u);
           vec3 c=texture2D(page,uv).rgb*vec3(1.,.88,.73)*light*gutter;
           gl_FragColor=vec4(c,1.);
           #include <colorspace_fragment>
         }`
     })
-    const page=new T.Mesh(new T.PlaneGeometry(1,1,40,1),paper)
-    book.add(page)
-    leaves.push({page,sign,stack:Array.from({length:6},(_,i)=>
-      block(i%2?brass:wood,0,0,-.11+i*.021))})
+    const page=sheet(paper)
+    leaves.push({page,sign,stack:layers.map(sheet)})
   }
-  const ribbon=block(leather,0,0,.09)
+  const silk=new T.PlaneGeometry(.19,.77,10,12)
+  const {position,uv}=silk.attributes
+  const dye=new T.BufferAttribute(new Float32Array(position.count*3),3)
+  for(let i=0;i<position.count;i++){
+    const u=uv.getX(i), v=uv.getY(i)
+    const notch=.12*(1-v)**3*(1-Math.abs(2*u-1))
+    const fold=Math.sin(v*7)
+    position.setXYZ(i,(u-.5)*.19+.08*(1-v),v*.77+notch,.038*fold)
+    const tint=new T.Color(Math.abs(u-.5)<.39?0x96132a:0xb77c38)
+    tint.multiplyScalar(.63+.31*fold)
+    dye.setXYZ(i,tint.r,tint.g,tint.b)
+  }
+  silk.setAttribute('color',dye)
+  const ribbon=new T.Mesh(silk,new T.MeshBasicMaterial({vertexColors:true}))
+  book.add(ribbon)
   let width,height,distance
   function resize(aspect){
     const single=aspect<1
     const span=6.6
     const fov=66+Math.max(0,1.25-aspect)*14
     distance=span/(2*Math.tan(fov*Math.PI/360))
-    width=span*Math.min(single?.855*aspect:.8*aspect,innerHeight<500?1.16:1.058)
+    width=span*Math.min(single ? .855*aspect:.8*aspect,innerHeight<500?1.16:1.058)
     height=span*Math.min(single?Math.min(.69,aspect*1.43):.63,innerHeight<500?.58:.69)
     const center=3.05+span*.0575
     book.position.set(0,center,-5.9-distance)
-    cover.scale.set(width+.24,height+.21,.12)
-    rim.scale.set(width+.18,height+.15,.027)
     desk.scale.set(width*.73,center,.48)
-    desk.position.y=-center*.5
+    desk.position.set(0,-center*.5,-.76)
     lip.scale.set(width+.36,.135,.48)
-    lip.position.y=-height/2-.16
+    lip.position.set(0,-height/2-.52,-.4)
     foot.scale.set(width*.84,.21,.78)
     foot.position.y=.105-center
     ribbon.visible=!single
-    ribbon.scale.set(.105,.63,.024)
-    ribbon.position.set(.09,-height/2-.29,.28)
+    ribbon.position.set(width*.205,-height/2-.68,.43)
     for(const {page,sign,stack} of leaves){
-      const {position,uv}=page.geometry.attributes
       page.material.uniforms.single.value=+single
-      for(let i=0;i<position.count;i++){
-        const u=sign>0?uv.getX(i):1-uv.getX(i)
-        const arch=single?0:.145*Math.sin(Math.PI*u**.65)-.045*u
-        position.setXYZ(i,sign*u*width/2,(uv.getY(i)-.5)*height+arch*.41,arch+.056)
-      }
-      position.needsUpdate=true
-      page.geometry.computeBoundingSphere()
+      bend(page,sign,single,0,0)
       stack.forEach((layer,i)=>{
-        layer.scale.set(width/2+.07-i*.01,height+.11-i*.018,.021)
-        layer.position.x=sign*(width/4+.028-.005*i)
+        const depth=(layers.length-i)/layers.length
+        const edge=i<3 ? .205-i*.018:.138*depth+.008*Math.sin(i*3.7)
+        bend(layer,sign,single,depth,edge)
       })
     }
   }

@@ -616,30 +616,43 @@ html:not(.ready) .screen::after{content:"";position:absolute;inset:-25% -9% -18%
 .codex{position:absolute;top:50%;left:50%;translate:-50% -50%;width:min(80vw,106vh);height:63vh;display:grid;grid-template-columns:1fr 1fr;container-type:size;color:#2e1b12;font-family:var(--serif)}
 html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0 6px #35190f}
 .leaf{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:5% 11%;min-width:0}
-.chapter{font-size:clamp(12px,1.65cqw,22px);letter-spacing:.12em;color:#71251b;text-transform:uppercase}
-.author h2,.work h3{color:#5b1711;font-weight:500}
-.author h2{font-size:6.9cqw;margin:3cqh 0}
-.leaf p{font-size:clamp(14px,2.45cqw,32px);line-height:1.28;font-weight:600;text-wrap:balance}
-.leaf .story{margin-top:2.2cqh}
-.author a{display:inline-flex;align-self:center;align-items:center;gap:8px;font-size:clamp(14px,2.3cqw,30px);margin-top:3cqh;border-bottom:1px solid #7e392f;color:#681d15;padding:4px 0}
-.author svg{width:1em;height:1em}
-.work h3{font-size:4.65cqw;margin:0 0 3cqh;line-height:1.1}
-.work button{width:100%;border-top:1px solid #72452b69;min-height:10.7cqh;justify-content:flex-start;font:600 clamp(15px,2.72cqw,34px)/1.1 var(--serif)}
-.work button:last-of-type{border-bottom:1px solid #72452b69}
-.work button span{color:#812c1d;font-size:.72em;min-width:16%;text-align:left}
-.work button:after{content:'+';margin-left:auto;font-size:.9em;color:#762719}
+.chapter{font-size:1.75cqw;letter-spacing:.26em;color:#6e2315;text-transform:uppercase}
+.author h2{
+  width:83%;align-self:center;aspect-ratio:3;margin:.6cqh 0 3cqh;
+  color:transparent;font-size:0;
+  background:linear-gradient(#731e12,#340f09 68%,#7a2916);
+  -webkit-mask:center/contain no-repeat var(--kissme);
+  mask:center/contain no-repeat var(--kissme)
+}
+.leaf p{font-size:2.4cqw;line-height:1.2;font-weight:500;text-wrap:pretty}
+.author p{text-align:left;margin-inline:2%;color:#31180b}
+.author p:first-of-type::first-letter{
+  float:left;font-size:2.22em;line-height:1;padding:0 .08em;margin:.045em .1em 0 0;
+  color:#771c10;border:3px double #893519;background:#aa5b261a
+}
+.leaf .story{margin-top:2cqh}
+.author a{display:inline-flex;align-self:center;align-items:center;gap:.55em;font-size:2.4cqw;margin-top:3cqh;color:#681d15;font-style:italic}
+.author a:before,.author a:after{content:'';width:2em;height:1px;background:linear-gradient(90deg,transparent,#802816)}
+.author a:after{rotate:180deg}
+.work h3{color:#651909;font-size:5.7cqw;font-weight:500;margin:0;line-height:1}
+.work h3:after{content:'✥';display:block;font:3.5cqw/1.25 Georgia;margin:.5cqh auto 1.4cqh;background:linear-gradient(90deg,transparent,#8f4921 37%,transparent 38% 62%,#8f4921 63%,transparent) center/100% 1px no-repeat;width:74%}
+.work button{width:100%;min-height:9.6cqh;justify-content:flex-start;font:500 2.95cqw/1.1 var(--serif);color:#301506}
+.work button span{color:#771c10;font-size:.76em;min-width:19%;text-align:center;margin-right:4%;border-right:1px solid #89401c88}
+.work button:after{content:'✧';margin-left:auto;font-size:.75em;color:#772513}
 .work button:hover,.author a:hover{color:#881d0e;background:#7b331110}
-.work p{margin-top:4cqh;font-size:clamp(12px,1.8cqw,26px);color:#503124}
+.work button:hover:after{content:'✦'}
+.work p{margin-top:3cqh;font-size:2cqw;font-style:italic;color:#592511}
 .codex :focus-visible{outline:2px solid #691906;outline-offset:2px}
 @media(max-aspect-ratio:999/1000){
   .codex{grid-template-columns:1fr;grid-template-rows:36% 64%;height:min(69vh,143vw);width:85.5vw}
   .leaf{padding:0 11%}
   .author{justify-content:end}
   .chapter{font-size:clamp(11px,3.5cqw,20px)}
-  .author h2{font-size:min(10cqw,7.6cqh);margin:1.2cqh 0}
+  .author h2{width:min(58%,26cqh);margin:1cqh 0 2cqh}
   .leaf p{font-size:clamp(14px,min(5cqw,3.48cqh),26px);line-height:1.14}
   .author .story,.author a{display:none}
-  .work h3{font-size:5.5cqh;margin-bottom:1.3cqh}
+  .work h3{font-size:5.5cqh}
+  .work h3:after{font-size:3cqh;margin-bottom:0}
   .work button{min-height:7.55cqh;font-size:clamp(16px,4.05cqh,30px)}
   .work p{margin-top:2cqh;font-size:clamp(12px,3cqh,20px)}
   .work{padding-bottom:4cqh}
@@ -650,7 +663,7 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
   .story,.work p{display:none}
   .work h3{font-size:10cqh}
   .work button{min-height:13cqh;font-size:8.2cqh}
-  .author h2{font-size:13cqh}
+  .author h2{width:72%}
   .author p,.author a{font-size:7cqh}
   .chapter{font-size:5.6cqh}
 }
@@ -741,20 +754,20 @@ html:not(.ready) .leaf{background:center/100% 100% var(--folio);box-shadow:0 0 0
     <section class="destination study" id="services" aria-labelledby="study-title">
       <div class="codex">
         <div class="leaf author">
-          <span class="chapter">Зал IV · Мастерская</span>
-          <h2 id="study-title">Я kissme</h2>
-          <p>Создаю сайты и веб-сервисы, моделирую в 3D и оживляю сцены с помощью анимации.</p>
-          <p class="story">В этом замке я превратил прокрутку в прогулку по галерее. Для вашего проекта могу придумать свой маршрут.</p>
-          <a href="#contact" data-go="5">Обсудить проект <svg><use href="#arrow"/></svg></a>
+          <span class="chapter">Мастерская</span>
+          <h2 id="study-title">kissme</h2>
+          <p>Я делаю сайты и&nbsp;веб-сервисы, создаю 3D-модели и&nbsp;анимацию.</p>
+          <p class="story">Для своих работ я построил этот замок. Здесь вместо страниц — залы, а&nbsp;каждый поворот открывает новую историю.</p>
+          <a href="#contact" data-go="5">Написать мне</a>
         </div>
         <div class="leaf work">
-          <h3>Мои услуги</h3>
+          <h3>Ремёсла</h3>
           <button data-dialog="catalog" data-service="0"><span>I</span>Сайт-визитка</button>
           <button data-dialog="catalog" data-service="1"><span>II</span>Лендинг</button>
           <button data-dialog="catalog" data-service="2"><span>III</span>Веб-сервис</button>
           <button data-dialog="catalog" data-service="3"><span>IV</span>3D и анимация</button>
           <button data-dialog="catalog" data-service="4"><span>V</span>Своя идея</button>
-          <p>Стоимость и сроки — по запросу</p>
+          <p>Сроки и стоимость обсудим лично</p>
         </div>
       </div>
     </section>
@@ -1769,8 +1782,41 @@ window.buildBook=function(parent,maps){
     book.add(part)
     return part
   }
-  const cover=block(leather,0,0,-.18)
-  const rim=block(brass,0,0,-.13)
+  // Each leaf bends away from the seam. The lower leaves fan out over the boards.
+  function sheet(material){
+    const mesh=new T.Mesh(new T.PlaneGeometry(1,1,52,8),material)
+    book.add(mesh)
+    return mesh
+  }
+  function bend(mesh,sign,single,depth,overhang){
+    const {position,uv}=mesh.geometry.attributes
+    if(depth && !mesh.geometry.attributes.color){
+      mesh.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(position.count*3),3))
+    }
+    const shade=mesh.geometry.attributes.color
+    for(let i=0;i<position.count;i++){
+      const u=sign>0?uv.getX(i):1-uv.getX(i)
+      const v=uv.getY(i)-.5
+      const ridge=single ? .055*(1-u*u):.34*Math.sin(Math.PI*u**.63)
+      const curl=.038*u**5*Math.sin(v*6+depth*7)
+      const rise=ridge*(1-depth*.65)+curl
+      const x=sign*u*(width/2+overhang)
+      const y=v*(height+overhang*.65)+rise*(.61-.48*v)-depth*.34
+      if(shade){
+        const light=single ? .86: .42+.56*Math.sin(Math.PI*u**.6)
+        shade.setXYZ(i,light,light,light)
+      }
+      position.setXYZ(i,x,y,rise-depth*.36-.21*v)
+    }
+    if(shade) shade.needsUpdate=true
+    position.needsUpdate=true
+    mesh.geometry.computeBoundingSphere()
+  }
+  const layers=[leather,brass,leather]
+  for(let i=0;i<17;i++){
+    const tone=.32+.036*i+(i%3===0?.12:0)
+    layers.push(new T.MeshBasicMaterial({vertexColors:true,color:new T.Color(0xecc088).multiplyScalar(tone)}))
+  }
   const desk=block(wood,0,0,-.36)
   const lip=block(wood,0,0,0)
   const foot=block(brass,0,0,-.22)
@@ -1790,53 +1836,60 @@ window.buildBook=function(parent,maps){
           vec2 uv=st;
           if(single>.5)uv.x=st.x*.5+(direction>0.?.5:0.);
           float u=direction>0.?st.x:1.-st.x;
-          float gutter=1.-(1.-single)*(.6*exp(-u*15.)+.18*exp(-u*4.));
-          float light=.87-.92*dot(uv-.5,uv-.5);
+          float spine=(1.-single)*(.77*exp(-u*19.)+.17*exp(-u*6.));
+          float ridge=single>.5?1.:.84+.22*sin(3.9*u+direction*.4);
+          float gutter=(1.-spine)*ridge;
+          float light=.89-.95*dot(uv-.5,uv-.5)+.08*uv.y;
+          light+=.14*exp(-pow(abs(u-.31)*7.,2.))*(1.-single);
+          light*=1.-.21*smoothstep(.92,1.,u);
           vec3 c=texture2D(page,uv).rgb*vec3(1.,.88,.73)*light*gutter;
           gl_FragColor=vec4(c,1.);
           #include <colorspace_fragment>
         }`
     })
-    const page=new T.Mesh(new T.PlaneGeometry(1,1,40,1),paper)
-    book.add(page)
-    leaves.push({page,sign,stack:Array.from({length:6},(_,i)=>
-      block(i%2?brass:wood,0,0,-.11+i*.021))})
+    const page=sheet(paper)
+    leaves.push({page,sign,stack:layers.map(sheet)})
   }
-  const ribbon=block(leather,0,0,.09)
+  const silk=new T.PlaneGeometry(.19,.77,10,12)
+  const {position,uv}=silk.attributes
+  const dye=new T.BufferAttribute(new Float32Array(position.count*3),3)
+  for(let i=0;i<position.count;i++){
+    const u=uv.getX(i), v=uv.getY(i)
+    const notch=.12*(1-v)**3*(1-Math.abs(2*u-1))
+    const fold=Math.sin(v*7)
+    position.setXYZ(i,(u-.5)*.19+.08*(1-v),v*.77+notch,.038*fold)
+    const tint=new T.Color(Math.abs(u-.5)<.39?0x96132a:0xb77c38)
+    tint.multiplyScalar(.63+.31*fold)
+    dye.setXYZ(i,tint.r,tint.g,tint.b)
+  }
+  silk.setAttribute('color',dye)
+  const ribbon=new T.Mesh(silk,new T.MeshBasicMaterial({vertexColors:true}))
+  book.add(ribbon)
   let width,height,distance
   function resize(aspect){
     const single=aspect<1
     const span=6.6
     const fov=66+Math.max(0,1.25-aspect)*14
     distance=span/(2*Math.tan(fov*Math.PI/360))
-    width=span*Math.min(single?.855*aspect:.8*aspect,innerHeight<500?1.16:1.058)
+    width=span*Math.min(single ? .855*aspect:.8*aspect,innerHeight<500?1.16:1.058)
     height=span*Math.min(single?Math.min(.69,aspect*1.43):.63,innerHeight<500?.58:.69)
     const center=3.05+span*.0575
     book.position.set(0,center,-5.9-distance)
-    cover.scale.set(width+.24,height+.21,.12)
-    rim.scale.set(width+.18,height+.15,.027)
     desk.scale.set(width*.73,center,.48)
-    desk.position.y=-center*.5
+    desk.position.set(0,-center*.5,-.76)
     lip.scale.set(width+.36,.135,.48)
-    lip.position.y=-height/2-.16
+    lip.position.set(0,-height/2-.52,-.4)
     foot.scale.set(width*.84,.21,.78)
     foot.position.y=.105-center
     ribbon.visible=!single
-    ribbon.scale.set(.105,.63,.024)
-    ribbon.position.set(.09,-height/2-.29,.28)
+    ribbon.position.set(width*.205,-height/2-.68,.43)
     for(const {page,sign,stack} of leaves){
-      const {position,uv}=page.geometry.attributes
       page.material.uniforms.single.value=+single
-      for(let i=0;i<position.count;i++){
-        const u=sign>0?uv.getX(i):1-uv.getX(i)
-        const arch=single?0:.145*Math.sin(Math.PI*u**.65)-.045*u
-        position.setXYZ(i,sign*u*width/2,(uv.getY(i)-.5)*height+arch*.41,arch+.056)
-      }
-      position.needsUpdate=true
-      page.geometry.computeBoundingSphere()
+      bend(page,sign,single,0,0)
       stack.forEach((layer,i)=>{
-        layer.scale.set(width/2+.07-i*.01,height+.11-i*.018,.021)
-        layer.position.x=sign*(width/4+.028-.005*i)
+        const depth=(layers.length-i)/layers.length
+        const edge=i<3 ? .205-i*.018:.138*depth+.008*Math.sin(i*3.7)
+        bend(layer,sign,single,depth,edge)
       })
     }
   }
