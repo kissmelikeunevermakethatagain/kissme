@@ -9,7 +9,7 @@ window.prepareWorld=async function(canvas) {
   scene.fog=new T.FogExp2(0x131b29,.031)
   const loader=new T.TextureLoader()
   const textures={}
-  const sources=['valley','boughs','bridge','gate','wall','throne','vault','limestone','runner','floor','frame','evil-wig','buh','chopa']
+  const sources=['valley','boughs','bridge','gate','wall','throne','vault','library','folio','limestone','runner','floor','frame','evil-wig','buh','chopa']
   await Promise.all(sources.map(async name=>{
     const texture=await loader.loadAsync(window.baked?.[name]||'public/media/'+name+'.webp')
     texture.colorSpace=T.SRGBColorSpace
@@ -26,7 +26,7 @@ window.prepareWorld=async function(canvas) {
   const moveDoors=buildCastle(scene,textures,time,galleries)
   const resolution={value:new T.Vector2()}
   const projector={value:new T.Vector4()}
-  const ground=new T.Mesh(new T.PlaneGeometry(60,92),new T.ShaderMaterial({
+  const ground=new T.Mesh(new T.PlaneGeometry(60,114),new T.ShaderMaterial({
     uniforms:{stone:{value:textures.floor},rug:{value:textures.runner},projector},
     vertexShader:`
       varying vec3 v;
@@ -55,7 +55,7 @@ window.prepareWorld=async function(canvas) {
         vec2 delta=(v.xz-projector.xy)*vec2(.31,.38);
         float spill=exp(-dot(delta,delta))*projector.w;
         light+=mix(vec3(.86,.43,.22),vec3(.20,.46,.76),projector.z)*spill;
-        float hall=1.-smoothstep(72.75,72.82,-v.z);
+        float hall=1.-smoothstep(93.55,93.62,-v.z);
         float lamp=exp(-pow(abs(bay-5.2)*.47,2.));
         float well=exp(-pow(abs(x-3.42)*.64,2.));
         float spillWindow=pow(max(0.,sin(bay*.302)),3.);
@@ -64,7 +64,7 @@ window.prepareWorld=async function(canvas) {
         float pillar=length(vec2(x-4.91,min(bay,10.4-bay)));
         light*=1.-hall*.83*(1.-smoothstep(.55,1.7,pillar));
         vec3 velvet=texture2D(rug,vec2(v.x/3.2+.5,-v.z/4.8)).rgb;
-        float endDist=min(-v.z-.6,86.25+v.z);
+        float endDist=min(-v.z-.6,107.05+v.z);
         float strip=smoothstep(0.,.03,endDist)*(1.-smoothstep(1.592,1.6,x));
         vec3 hem=texture2D(rug,vec2(endDist/3.2,v.x/4.8)).rgb;
         velvet=mix(hem,velvet,smoothstep(.25,.28,endDist));
@@ -78,7 +78,7 @@ window.prepareWorld=async function(canvas) {
       }`
   }))
   ground.rotation.x=-Math.PI/2
-  ground.position.set(0,-.004,-46)
+  ground.position.set(0,-.004,-57)
   scene.add(ground)
   let aspect,ratio,previous=-1,quality=1,slowFrames=0,fastFrames=0
   let settled=false
@@ -119,7 +119,7 @@ window.prepareWorld=async function(canvas) {
     const [x,y,z,turn]=pose(t)
     const enter=smooth(.03,1.83,t)
     const interior=smooth(1.7,2.95,t)
-    const apse=smooth(13.85,14.95,t)
+    const apse=smooth(17.60,18.70,t)
     const fit=Math.min(941,1672/aspect)
     const crop=(941-fit)/2
     const base=2*Math.atan(fit/1800)*180/Math.PI
@@ -147,9 +147,9 @@ window.prepareWorld=async function(canvas) {
     camera.updateMatrixWorld()
     Journey.rooms.forEach(({start,side,z:roomZ},i)=>{
       if(Math.abs(t-start-.42)<1.9){
-        if(t>=start-.47&&t<=start+1.31)galleries[i].project(camera)
+        if(i===3||t>=start-.47&&t<=start+1.31)galleries[i].project(camera)
         const power=smooth(start-.46,start,t)*(1-smooth(start+.84,start+1.30,t))
-        projector.value.set(-side*16.1,roomZ,i===0?0:1,power*.23)
+        projector.value.set(-side*16.1,roomZ,i===0||i===3?0:1,power*.23)
       }
     })
     moveDoors(t,resolution.value.y*.93,z)

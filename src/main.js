@@ -4,6 +4,7 @@
   const root=document.documentElement
   const canvas=$('#world'),poster=$('#poster')
   const sections=all('.destination'),links=all('[data-go]')
+  const last=stops.length-1, duration=stops[last]
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const pause=$('.pause'), advance=$('.advance')
   let paused=reduce.matches
@@ -12,8 +13,8 @@
   let flat=false, motionLimited=reduce.matches
   const shortRoute=()=>motionLimited||flat
   const readScroll=()=>shortRoute()
-    ? stops[Math.min(4,Math.max(0,Math.round(scrollY/unit)))]
-    : Math.max(0,Math.min(15,scrollY/unit))
+    ? stops[Math.min(last,Math.max(0,Math.round(scrollY/unit)))]
+    : Math.max(0,Math.min(duration,scrollY/unit))
   const dust=$('#embers'),ctx=dust.getContext('2d')
   const particles=Array.from({length:94},()=>Array.from({length:5},()=>Math.random()))
   let pointerX=0,pointerY=0,driftX=0,driftY=0
@@ -47,7 +48,7 @@
     const routeChanged=root.classList.contains('compact')!==shortRoute()
     root.classList.toggle('compact',shortRoute())
     const priorUnit=unit
-    unit=(root.scrollHeight-innerHeight)/(shortRoute()?4:15)
+    unit=(root.scrollHeight-innerHeight)/(shortRoute()?last:duration)
     if(priorUnit && (routeChanged||Math.abs(unit-priorUnit)>1))scrollTarget(target)
     else target=readScroll()
     dust.width=innerWidth;dust.height=innerHeight
@@ -64,17 +65,19 @@
       if(active)link.setAttribute('aria-current','location')
       else link.removeAttribute('aria-current')
     }
-    const back=index===4
+    const back=index===last
     advance.classList.toggle('back',back)
     advance.querySelector('span').textContent=back?'К началу':'Листайте вниз'
-    advance.setAttribute('aria-label',back?'Вернуться к воротам':index===3?'К контактам':'К следующему проекту')
+    advance.setAttribute('aria-label',back?'Вернуться к воротам':index===4?'К контактам':index===3?'К услугам':'К следующему проекту')
   }
   function update(t){
-    const index=t>=14.52?4:t>=10.53?3:t>=6.78?2:t>=2.95?1:0
+    const index=t>=duration-.48?last:t>=14.28?4:t>=10.53?3:t>=6.78?2:t>=2.95?1:0
     changeStop(index)
     const intro=1-smooth(.19,.78,t)
-    const end=t>=14.52?1:0
-    const alpha=[intro,...rooms.map(({start:s})=>smooth(s-.46,s-.02,t)*(1-smooth(s+.88,s+1.30,t))),end]
+    const end=smooth(duration-.64,duration-.16,t)
+    const alpha=[intro,...rooms.map(({start:s},i)=>i===3
+      ?smooth(s-.76,s-.54,t)*(1-smooth(s+1.38,s+1.60,t))
+      :smooth(s-.46,s-.02,t)*(1-smooth(s+.88,s+1.30,t))),end]
     $('#view').style.setProperty('--hero',intro)
     sections.forEach((section,i)=>{
       const show=alpha[i]>.002,interactive=alpha[i]>.76
@@ -84,7 +87,7 @@
       section.inert=!interactive
     })
     if(flat){
-      const image=index===0?'castle':index===4?'throne':'wall'
+      const image=index===0?'castle':index===last?'throne':index===4?'library':'wall'
       poster.style.backgroundImage='url("'+(window.baked?.[image]||'public/media/'+image+'.webp')+'")'
     }
   }
@@ -180,7 +183,7 @@
     go(+link.dataset.go)
   })
   advance.onclick=()=>{
-    const next=stops.findIndex((t,i)=>i>0&&progress<t-(i===4?.48:.58))
+    const next=stops.findIndex((t,i)=>i>0&&progress<t-(i===last?.48:.58))
     go(next<0?0:next)
   }
   pause.onclick=()=>{
@@ -193,8 +196,8 @@
     if($('dialog[open]')||event.altKey||event.ctrlKey||event.metaKey)return
     if(['ArrowRight','ArrowLeft','Home','End'].includes(event.key)){
       event.preventDefault()
-      const i=event.key==='Home'?0:event.key==='End'?4:current+(event.key==='ArrowRight'?1:-1)
-      go(Math.min(4,Math.max(0,i)))
+      const i=event.key==='Home'?0:event.key==='End'?last:current+(event.key==='ArrowRight'?1:-1)
+      go(Math.min(last,Math.max(0,i)))
     }
   })
   for(const link of all('.projection')){
@@ -206,7 +209,16 @@
     b.setAttribute('aria-haspopup','dialog')
     b.onclick=()=>{
       $('dialog[open]')?.close()
-      $('#'+b.dataset.dialog).showModal()
+      const dialog=$('#'+b.dataset.dialog)
+      if(b.dataset.service!==undefined){
+        const item=dialog.querySelectorAll('details')[+b.dataset.service]
+        item.open=true
+        dialog.showModal()
+        item.querySelector('summary').focus({preventScroll:true})
+        dialog.scrollTop=0
+        if(item.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom)
+          item.scrollIntoView({block:'nearest'})
+      }else dialog.showModal()
     }
   }
   for(const panel of all('dialog')){
@@ -245,16 +257,9 @@
     setTimeout(()=>$('#feedback').textContent='',2400)
   }
   const fromHash=()=>sections.findIndex(el=>location.hash==='#'+el.id)
-  const services=$('#services')
   function readLocation(instant=false){
-    if(location.hash==='#services'){
-      $('dialog[open]')?.close()
-      services.showModal()
-    }else if(fromHash()>=0)go(fromHash(),instant)
+    if(fromHash()>=0)go(fromHash(),instant)
   }
-  services.addEventListener('close',()=>{
-    if(location.hash==='#services'&&!services.open)history.replaceState(null,'','#'+sections[current<0?0:current].id)
-  })
   addEventListener('hashchange',()=>readLocation())
   resize()
   progress=target
@@ -265,6 +270,7 @@
     canvas.style.opacity=0
     $('.hero .wrap').style.removeProperty('transform')
     for(const link of all('.projection'))link.removeAttribute('style')
+    $('.codex').removeAttribute('style')
     flat=true
     world=null
     root.classList.remove('ready')

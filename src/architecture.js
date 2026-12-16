@@ -1,4 +1,4 @@
-/* One world unit is a metre. The apse and all four portals share a local
+/* One world unit is a metre. The apse and all five portals share a local
    coordinate system: the viewer approaches along -Z, and Y is up. */
 window.buildCastle = function (scene, maps, time, galleries) {
   const T=THREE, {rooms,smooth}=Journey, PI=Math.PI, W=10.4
@@ -291,7 +291,7 @@ window.buildCastle = function (scene, maps, time, galleries) {
   buildNave({halls,maps,mesh,place,light,W,rooms,door,vault,candles})
   const chapels=rooms.map((room,i)=>{
     const g=place(scene,new T.Group(),-room.side*W/2,0,room.z,room.side*PI/2)
-    const glass=material(maps.wall,[0xffa275,0x8cceff,0x7794ff][i])
+    const glass=i===3?material(maps.library,0xffe4c3):material(maps.wall,[0xffa275,0x8cceff,0x7794ff][i])
     for(let bay=0;bay<2;bay++){
       const z=-(bay+.5)*W
       vault(g,z)
@@ -310,13 +310,13 @@ window.buildCastle = function (scene, maps, time, galleries) {
       candles(g,s*3.55,-W*1.23,12)
     }
     batch(g)
-    galleries.push(buildGallery(g,maps,time,i))
+    galleries.push(i===3 ? buildBook(g,maps) : buildGallery(g,maps,time,i))
     return g
   })
 
   // The apse opens into a wider chamber. Relief follows the throne, the
   // stairs and the two statues so they separate from the far rose window.
-  const apse=place(halls,new T.Group(),0,0,-7*W)
+  const apse=place(halls,new T.Group(),0,0,-9*W)
   rib(apse,0)
   for(const s of [-1,1]){
     column(apse,s*5.09,0)

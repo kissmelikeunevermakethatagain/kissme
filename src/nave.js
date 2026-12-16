@@ -149,11 +149,11 @@ window.buildNave=function({halls,maps,mesh,place,light,W,rooms,door,vault,candle
   // Inner archivolt at the threshold of the throne room.
   for(const sign of [-1,1]){
     for(const [offset,r,m] of [[0,.28,finish],[.24,.105,gold],[.4,.14,finish]]){
-      line(halls,[[sign*4.85,7.14,-72.8+offset],[sign*4.08,10.6,-72.8+offset],[0,12.53,-72.8+offset]],r,m)
+      line(halls,[[sign*4.85,7.14,-9*W+offset],[sign*4.08,10.6,-9*W+offset],[0,12.53,-9*W+offset]],r,m)
     }
   }
   const glass=new T.MeshBasicMaterial({map:maps.wall,color:0xc1cdda,side:T.DoubleSide})
-  for(let i=0;i<7;i++){
+  for(let i=0;i<9;i++){
     const z=-(i+.5)*W
     vault(halls,z)
     cylinder(halls,0,13.23,z,.43,.23,.43,gold)

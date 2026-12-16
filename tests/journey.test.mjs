@@ -11,7 +11,7 @@ const html=code('index.html')
 
 test('Camera remains within the open span of every doorway',()=>{
   let intersections=new Set()
-  for(let i=0;i<=15000;i++){
+  for(let i=0;i<=18750;i++){
     const t=i*.001
     const [x,y,z,turn]=pose(t)
     assert.ok([x,y,z,turn].every(Number.isFinite))
@@ -30,11 +30,11 @@ test('Camera remains within the open span of every doorway',()=>{
       intersections.add(index+(t<start?'in':'out'))
     }
   }
-  assert.equal(intersections.size,7)
+  assert.equal(intersections.size,9)
 })
 
-test('All three stops look straight into the right room and hold still',()=>{
-  assert.equal(stops.length,5)
+test('All four stops look straight into the right room and hold still',()=>{
+  assert.equal(stops.length,6)
   assert.equal(rooms[0].side,1)
   rooms.forEach(({side,z},i)=>{
     const t=stops[i+1]
@@ -44,7 +44,7 @@ test('All three stops look straight into the right room and hold still',()=>{
     assert.equal(yaw,side)
     assert.deepEqual(pose(t-.4),pose(t+.4))
   })
-  assert.equal(pose(15)[3],0)
+  assert.equal(pose(18.75)[3],0)
 })
 
 test('Page assets and links are present, including all three original projects',()=>{
@@ -80,11 +80,13 @@ test('The portfolio has no sound controls or playback',()=>{
 })
 
 test('All five services are accessible from the hero and both menus',()=>{
-  const section=html.split('<dialog id="services"')[1].split('</dialog>')[0]
-  assert.equal(html.match(/data-dialog="services"/g).length,3)
+  const section=html.split('<dialog id="catalog"')[1].split('</dialog>')[0]
+  assert.equal(html.match(/data-go="4"/g).length,4)
   assert.deepEqual([...section.matchAll(/class="service-title">([^<]+)/g)].map(m=>m[1]),
     ['Сайт-визитка','Лендинг','Веб-сервис','3D и анимация','Своя идея'])
   assert.equal(section.match(/По запросу/g).length,5)
+  assert.deepEqual([...html.matchAll(/data-service="(\d)"/g)].map(m=>Number(m[1])),[0,1,2,3,4])
+  assert.deepEqual([...html.matchAll(/<section [^>]*id="([^"]+)"/g)].map(m=>m[1]),['castle','evil-wig','buh-innovacia','made-by-chopa','services','contact'])
   assert.equal(section.split('href="https://t.me/opm_boy"').length,6)
 })
 
@@ -102,9 +104,9 @@ test('Corridor textures ship offline and the camera clears every pier and lanter
   for(const id of ['limestone','runner']){
     assert.ok(bundle.includes('"'+id+'":"data:image/webp;base64,'))
   }
-  for(let k=2400;k<14930;k++){
+  for(let k=2400;k<18750;k++){
     const [x,y,z]=pose(k/1000)
-    for(let bay=1;bay<7;bay++){
+    for(let bay=1;bay<9;bay++){
       const dz=z+10.4*bay
       assert.ok(Math.hypot(Math.abs(x)-4.94,dz)>1.05)
       assert.ok(Math.hypot(Math.abs(x)-3.38,y-4.93,dz)>1.25)
