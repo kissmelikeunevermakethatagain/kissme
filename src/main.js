@@ -71,7 +71,7 @@
   function update(t){
     const index=t>=14.52?4:t>=10.53?3:t>=6.78?2:t>=2.95?1:0
     changeStop(index)
-    const intro=1-smooth(.015,.66,t)
+    const intro=1-smooth(.19,.78,t)
     const end=t>=14.52?1:0
     const alpha=[intro,...rooms.map(({start:s})=>smooth(s-.46,s-.02,t)*(1-smooth(s+.88,s+1.30,t))),end]
     $('#view').style.setProperty('--hero',intro)
@@ -87,7 +87,6 @@
       const image=index===0?'castle':index===4?'throne':'wall'
       poster.style.backgroundImage='url("'+(window.baked?.[image]||'public/media/'+image+'.webp')+'")'
     }
-    window.soundscape(t)
   }
   function updateMotion(){
     root.classList.toggle('paused',paused)
@@ -256,6 +255,7 @@
   requestAnimationFrame(frame)
   function fallback(){
     canvas.style.opacity=0
+    $('.hero .wrap').style.removeProperty('transform')
     flat=true
     world=null
     root.classList.remove('ready')

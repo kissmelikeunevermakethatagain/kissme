@@ -17,7 +17,7 @@ const html=read('index.html','utf8')
   .replace(/src="public\/media\/([\w-]+).webp"/g,'data-source="$1"')
   .replace(/<script (type="module" |defer )src="(.*?)"><\/script>/g,(_,type,src)=>'<script '+(type.startsWith('type')?type:'')+'>'+read(src,'utf8').replaceAll('</script>','<\\/script>')+'</script>')
   .replace('<body>',()=>'<body><script>window.baked='+JSON.stringify(baked)+
-    ';for(const name of ["castle"])document.documentElement.style.setProperty("--"+name,"url("+baked[name]+")")</script>')
+    ';for(const name of ["castle","kissme"])document.documentElement.style.setProperty("--"+name,"url("+baked[name]+")")</script>')
   .replace('</dialog>\n  <script type="module"',()=>'</dialog>\n  <script>for(const img of document.querySelectorAll("img[data-source]"))img.src=baked[img.dataset.source]</script>\n  <script type="module"')
 if(!html.includes('img.src=baked'))throw new Error('Missing image initialisation')
 writeFileSync(resolve(process.argv[2]||'kissme.html'),html)

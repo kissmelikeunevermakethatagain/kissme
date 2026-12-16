@@ -72,3 +72,9 @@ test('The welcome screen uses the new name and loads its depth layers',()=>{
     assert.ok(code('kissme.html').includes('"'+name+'":"data:image/webp;base64,'))
   }
 })
+
+test('The portfolio has no sound controls or playback',()=>{
+  for(const file of ['index.html','kissme.html','src/main.js']){
+    assert.doesNotMatch(code(file),/id="audio"|src\/audio\.js|window\.soundscape|new AudioContext\(/)
+  }
+})

@@ -16,7 +16,7 @@ a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transpar
 button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:none;border:0;padding:0;font:inherit}
 button[hidden]{display:none}
 a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:4px;border-radius:4px}
-a,button,.bars i{transition:color .25s, opacity .25s, transform .25s, background-color .25s,border-color .25s,box-shadow .25s}
+a,button{transition:color .25s, opacity .25s, transform .25s, background-color .25s,border-color .25s,box-shadow .25s}
 button:active,a:active{scale:.98}
 svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .symbols{position:absolute;width:0;height:0}
@@ -42,17 +42,7 @@ h2{font:400 clamp(36px,4.2vw,70px)/1.04 var(--serif);letter-spacing:-.03em}
   box-shadow:inset 0 1px 1px #fff3,inset 0 -1px 1px #fff1,0 6px 40px #03060d42;
   backdrop-filter:blur(20px) saturate(130%);-webkit-backdrop-filter:blur(20px) saturate(130%);
 }
-.sound{border-color:#bdb2a53d;color:#bbb1a2;font:500 13px/1 var(--serif);letter-spacing:.07em;text-transform:uppercase;height:44px;min-width:132px;border-radius:40px;gap:12px;background-color:#080a0da1;backdrop-filter:blur(12px)}
-.sound:hover,.telegram:hover{background-color:#dbeaff22;border-color:#cddffcaa;transform:translateY(-1px)}
-.bars{display:flex;align-items:center;gap:2px;height:20px}
-.bars i{height:5px;width:1.5px;background:currentColor;border-radius:5px}
-.bars i:nth-child(2){height:11px;animation-delay:-.32s}
-.bars i:nth-child(3){height:17px;animation-delay:-.5s}
-.bars i:nth-child(4){height:9px;animation-delay:-.2s}
-.bars i:nth-child(5){height:14px;animation-delay:-.4s}
-.bars i:nth-child(6){height:8px;animation-delay:-.1s}
-[aria-pressed=true] .bars i{animation-name:music;animation-duration:.58s;animation-iteration-count:infinite;animation-direction:alternate}
-@keyframes music{from{transform:scaleY(.35)}to{transform:scaleY(1.25)}}
+.telegram:hover{background-color:#dbeaff22;border-color:#cddffcaa;transform:translateY(-1px)}
 .menu{display:none}
 #view,#view>*{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #view{z-index:-1;background:var(--base)}
@@ -68,10 +58,18 @@ h2{font:400 clamp(36px,4.2vw,70px)/1.04 var(--serif);letter-spacing:-.03em}
 .js .destination.on{visibility:visible}
 .js .destination.active>*{pointer-events:auto}
 .js .hero{opacity:1;visibility:visible}
-.hero .wrap{transform:translateY(-1.6vh);pointer-events:none}
-.hero h1 img{width:min(45vw,73vh,850px);margin:0 auto 1.8vh;filter:brightness(.79) saturate(.72) drop-shadow(0 4px 18px #02050de6) drop-shadow(0 1px 2px #03060b)}
-.specialties{font-family:var(--serif);display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.15vw,24px);text-transform:uppercase;letter-spacing:.2em;font-size:clamp(14px,1.18vw,22px);text-shadow:0 1px 6px #000,0 0 18px #000,0 0 30px #000;color:#b9afa1;white-space:nowrap}
-.specialties svg{width:11px;height:15px;color:#ac865b}
+.hero .wrap{pointer-events:none;transform-origin:center;position:relative;top:-2vh}
+.hero h1{display:grid;justify-items:center;gap:clamp(6px,1.1vh,16px)}
+.carving{display:block;width:min(38vw,62vh,780px);position:relative;isolation:isolate;filter:drop-shadow(0 2px 1px #020407) drop-shadow(0 6px 7px #030609)}
+.carving img{filter:grayscale(.92) brightness(.82) contrast(1.08)}
+.carving::after{content:'';position:absolute;inset:0;mask:center/contain no-repeat url(../public/media/kissme.webp);background:linear-gradient(175deg,#acbfd3 4%,#627380 41%,#2c353f 66%,#936342 100%);mix-blend-mode:soft-light}
+.specialties{font:500 clamp(13px,1.07vw,21px)/1.3 var(--serif);display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.05vw,20px);text-transform:uppercase;letter-spacing:.17em;text-shadow:0 -1px 1px #020306,0 1px 3px #000,0 0 10px #000;color:#b2aca1;white-space:nowrap}
+.specialties svg{width:.61em;height:.95em;color:#a28d73}
+.specialties::before,.specialties::after,.navigation::before,.navigation::after{content:'';width:clamp(34px,5.7vw,130px);height:9px;background:linear-gradient(90deg,transparent,#807869 70%,#bfb39e);clip-path:polygon(0 50%,84% 39%,89% 0,94% 39%,100% 50%,94% 61%,89% 100%,84% 61%)}
+.specialties::after,.navigation::after{transform:scaleX(-1)}
+.navigation{align-items:center}
+.navigation::before,.navigation::after{width:4vw;opacity:.8}
+@media(max-width:980px){.navigation::before,.navigation::after{display:none}}
 .rail{filter:sepia(.46) brightness(.78);position:fixed;z-index:3;top:50%;right:calc(var(--edge) - 13px);translate:0 -50%;display:grid}
 .rail a{width:44px;height:clamp(46px,6.6vh,72px);position:relative;display:grid;place-items:center}
 .rail a::before,.rail a::after{content:"";position:absolute;width:6px;height:6px;border:1px solid #eeeff3aa;rotate:45deg;transition:background .3s,transform .3s,box-shadow .3s}
@@ -138,7 +136,7 @@ dialog h2{font-size:42px;margin:0 0 24px}
 .about-link:hover{text-decoration:underline;text-underline-offset:6px}
 #about p{margin-bottom:16px;color:#e3e9f1;line-height:1.65}
 @media (max-aspect-ratio: 1/1){
-  .hero h1 img{width:min(62vw,530px)}
+  .carving{width:min(60vw,530px)}
   .projection{width:79vw}
 }
 @media(max-width:760px){
@@ -148,11 +146,9 @@ dialog h2{font-size:42px;margin:0 0 24px}
   .menu span{width:22px;height:1px;background:#b4a797}
   .tools{gap:8px}
   .navigation,.rail{display:none}
-  .sound{min-width:44px;width:44px}
-  .sound>span:last-child{display:none}
-  .sound[aria-pressed=true]{background-color:#dadfea44}
-  .hero h1 img{width:min(87vw,60vh)}
-  .specialties{letter-spacing:.14em;gap:2.4vw;font-size:clamp(10px,2.85vw,14px)}
+  .carving{width:min(79vw,56vh)}
+  .specialties{letter-spacing:.11em;gap:1.6vw;font-size:clamp(9px,2.67vw,14px)}
+  .specialties::before,.specialties::after{width:7vw;height:6px}
   .specialties svg{width:8px}
   .map-link span{display:none}
   .map-link{width:44px;margin-left:-8px}
@@ -193,8 +189,9 @@ dialog h2{font-size:42px;margin:0 0 24px}
   .destination{padding-block:52px}
 }
 @media(max-height:480px){
-  .hero h1 img{width:54vh}
+  .carving{width:54vh}
   .specialties{font-size:10px}
+  .specialties::before,.specialties::after{display:none}
   .navigation{gap:18px;font-size:12px}
   .contact-links{flex-direction:row;gap:12px}
   .email{margin:0;font-size:12px}

@@ -78,6 +78,9 @@ window.prepareWorld=async function(canvas) {
     previous=-1
   }
   resize()
+  // Project the inscription at the gate plane, retaining crisp HTML text.
+  const inscription=document.querySelector('.hero .wrap')
+  const anchor=new T.Vector3()
   let offsetX=0,offsetY=0
   function draw(t,seconds,dt,moving,dx=offsetX,dy=offsetY) {
     offsetX=dx; offsetY=dy
@@ -118,6 +121,13 @@ window.prepareWorld=async function(canvas) {
     camera.projectionMatrix.elements[8]=-sway*22/(fit*aspect)
     camera.projectionMatrix.elements[9]=T.MathUtils.lerp(offset,.25,enter)+rise*22/fit-.135*interior-.16*apse
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
+    if(t<.8){
+      camera.updateMatrixWorld()
+      anchor.set(0,1.2+270*54/900,0).project(camera)
+      const zoom=camera.projectionMatrix.elements[5]*fit/1800*54/z
+      const scale=aspect<.95 ? 1+.14*Math.tanh((zoom-1)/.14) : zoom
+      inscription.style.transform='translate3d('+anchor.x*50+'vw,'+(-anchor.y*50)+'vh,0) scale('+scale+')'
+    }
     time.value=seconds
     Journey.rooms.forEach(({start,side,z:roomZ},i)=>{
       if(Math.abs(t-start-.42)<1.9){
