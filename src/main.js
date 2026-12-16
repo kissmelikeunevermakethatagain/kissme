@@ -44,10 +44,11 @@
     }
   }
   function resize(){
+    const routeChanged=root.classList.contains('compact')!==shortRoute()
     root.classList.toggle('compact',shortRoute())
     const priorUnit=unit
     unit=(root.scrollHeight-innerHeight)/(shortRoute()?4:15)
-    if(priorUnit && Math.abs(unit-priorUnit)>1)scrollTarget(target)
+    if(priorUnit && (routeChanged||Math.abs(unit-priorUnit)>1))scrollTarget(target)
     else target=readScroll()
     dust.width=innerWidth;dust.height=innerHeight
     world?.resize()
@@ -81,7 +82,6 @@
       section.classList.toggle('on',show)
       section.classList.toggle('active',interactive)
       section.inert=!interactive
-      if(show&&i>0&&i<4) section.style.setProperty('--size',.48+.52*alpha[i])
     })
     if(flat){
       const image=index===0?'castle':index===4?'throne':'wall'
@@ -197,12 +197,10 @@
       go(Math.min(4,Math.max(0,i)))
     }
   })
-  for(const a of all('.projection')){
-    a.addEventListener('pointermove',ev=>{
-      const r=a.getBoundingClientRect()
-      a.style.setProperty('--x',(ev.clientX-r.left)/r.width*100+'%')
-      a.style.setProperty('--y',(ev.clientY-r.top)/r.height*100+'%')
-    })
+  for(const link of all('.projection')){
+    for(const event of ['pointerenter','pointerleave','focus','blur']){
+      link.addEventListener(event,()=>{lastDraw=-1})
+    }
   }
   for(const b of all('[data-dialog]')){
     b.setAttribute('aria-haspopup','dialog')
@@ -266,6 +264,7 @@
   function fallback(){
     canvas.style.opacity=0
     $('.hero .wrap').style.removeProperty('transform')
+    for(const link of all('.projection'))link.removeAttribute('style')
     flat=true
     world=null
     root.classList.remove('ready')

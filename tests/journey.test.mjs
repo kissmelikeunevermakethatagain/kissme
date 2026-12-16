@@ -51,7 +51,7 @@ test('Page assets and links are present, including all three original projects',
   for(const [,path] of html.matchAll(/(?:src|href)="((?:public|src|assets)\/[^"]+)"/g)){
     assert.ok(existsSync(new URL('../'+path,import.meta.url)),path)
   }
-  const projects=[...html.matchAll(/class="projection glass" href="([^"]+)"/g)].map(m=>m[1])
+  const projects=[...html.matchAll(/class="projection" href="([^"]+)"/g)].map(m=>m[1])
   assert.deepEqual(projects,["https://kissmelikeunevermakethatagain.github.io/EvilWig/v2/#top","https://stathamricher-creator.github.io/buh-innovacia/?utm_source=chatgpt.com","https://stathamricher-creator.github.io/made-by-chopa/review/0.80/preview/?utm_source=chatgpt.com"])
   assert.ok(html.includes('mailto:myalovatski@gmail.com')&&html.includes('https://t.me/opm_boy'))
   const bundle=code('kissme.html')
@@ -86,4 +86,13 @@ test('All five services are accessible from the hero and both menus',()=>{
     ['Сайт-визитка','Лендинг','Веб-сервис','3D и анимация','Своя идея'])
   assert.equal(section.match(/По запросу/g).length,5)
   assert.equal(section.split('href="https://t.me/opm_boy"').length,6)
+})
+
+test('Gallery paintings use local textures and keep the project links',()=>{
+  const bundle=code('kissme.html')
+  assert.equal(html.split('class="projection"').length-1,3)
+  assert.ok(!html.includes('class="projection glass"'))
+  for(const id of ['frame','evil-wig','buh','chopa']){
+    assert.ok(bundle.includes('"'+id+'":"data:image/webp;base64,'))
+  }
 })

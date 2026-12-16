@@ -1,6 +1,6 @@
 /* One world unit is a metre. The apse and all four portals share a local
    coordinate system: the viewer approaches along -Z, and Y is up. */
-window.buildCastle = function (scene, maps, time) {
+window.buildCastle = function (scene, maps, time, galleries) {
   const T=THREE, {rooms,smooth}=Journey, PI=Math.PI, W=10.4
   const side=T.DoubleSide
   const halls=new T.Group(), outside=new T.Group()
@@ -327,6 +327,7 @@ window.buildCastle = function (scene, maps, time) {
       candles(g,s*3.55,-W*1.23,12)
     }
     batch(g)
+    galleries.push(buildGallery(g,maps,time,i))
     return g
   })
 

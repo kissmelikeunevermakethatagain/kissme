@@ -9,7 +9,7 @@ window.prepareWorld=async function(canvas) {
   scene.fog=new T.FogExp2(0x131b29,.031)
   const loader=new T.TextureLoader()
   const textures={}
-  const sources=['valley','boughs','bridge','gate','wall','throne','vault','floor']
+  const sources=['valley','boughs','bridge','gate','wall','throne','vault','floor','frame','evil-wig','buh','chopa']
   await Promise.all(sources.map(async name=>{
     const texture=await loader.loadAsync(window.baked?.[name]||'public/media/'+name+'.webp')
     texture.colorSpace=T.SRGBColorSpace
@@ -21,7 +21,8 @@ window.prepareWorld=async function(canvas) {
   for(const name of sources)textures[name].anisotropy=anisotropy
   const time={value:0}
   const forest=buildForest(scene,textures)
-  const moveDoors=buildCastle(scene,textures,time)
+  const galleries=[]
+  const moveDoors=buildCastle(scene,textures,time,galleries)
   const resolution={value:new T.Vector2()}
   const projector={value:new T.Vector4()}
   const ground=new T.Mesh(new T.PlaneGeometry(60,92),new T.ShaderMaterial({
@@ -66,6 +67,7 @@ window.prepareWorld=async function(canvas) {
   function resize(){
     aspect=innerWidth/innerHeight
     forest.resize(aspect)
+    galleries.forEach(g=>g.resize(aspect))
     ratio=Math.min(devicePixelRatio,1.65,Math.sqrt(2180000/(innerWidth*innerHeight)))*(settled?1:quality)
     renderer.setPixelRatio(ratio)
     renderer.setSize(innerWidth,innerHeight,false)
@@ -124,10 +126,12 @@ window.prepareWorld=async function(canvas) {
       inscription.style.transform='translate3d('+anchor.x*50+'vw,'+(-anchor.y*50)+'vh,0) scale('+scale+')'
     }
     time.value=seconds
+    camera.updateMatrixWorld()
     Journey.rooms.forEach(({start,side,z:roomZ},i)=>{
       if(Math.abs(t-start-.42)<1.9){
+        if(t>=start-.47&&t<=start+1.31)galleries[i].project(camera)
         const power=smooth(start-.46,start,t)*(1-smooth(start+.84,start+1.30,t))
-        projector.value.set(-side*16.1,roomZ,i===0?0:1,power)
+        projector.value.set(-side*16.1,roomZ,i===0?0:1,power*.23)
       }
     })
     moveDoors(t,resolution.value.y*.93,z)
