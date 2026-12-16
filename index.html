@@ -33,6 +33,7 @@
     <nav class="navigation" aria-label="Главное меню">
       <a href="#castle" data-go="0" aria-current="location">Главная</a>
       <a href="#evil-wig" data-go="1">Проекты</a>
+      <button data-dialog="services">Услуги</button>
       <button data-dialog="about">Обо мне</button>
       <a href="#contact" data-go="4">Контакты</a>
     </nav>
@@ -52,8 +53,8 @@
       <div class="wrap">
         <h1>
           <span class="carving"><img src="public/media/kissme.webp" width="2172" height="724" alt="kissme" fetchpriority="high"></span>
-          <span class="specialties">Сайты <svg aria-hidden="true"><use href="#star"/></svg> 3D-модели <svg aria-hidden="true"><use href="#star"/></svg> Анимация</span>
         </h1>
+        <button class="specialties" data-dialog="services" aria-label="Услуги — сайты, сервисы, 3D и анимация">Сайты <svg aria-hidden="true"><use href="#star"/></svg> Сервисы <svg aria-hidden="true"><use href="#star"/></svg> 3D и анимация</button>
       </div>
     </section>
     <section class="room destination" id="evil-wig">
@@ -121,12 +122,53 @@
       <a href="#made-by-chopa" data-go="3"><img src="public/media/chopa.webp" alt="" width="70" height="39">made by chopa</a>
       <a href="#contact" data-go="4"><img src="public/media/throne.webp" alt="" width="70" height="39">Контакты</a>
     </div>
+    <button class="about-link" data-dialog="services">Услуги <svg><use href="#arrow"/></svg></button>
     <button class="about-link" data-dialog="about">Обо мне <svg><use href="#arrow"/></svg></button>
+  </dialog>
+  <dialog id="services" class="glass" aria-labelledby="services-title">
+    <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+    <h2 id="services-title">Услуги</h2>
+    <p class="estimate">Стоимость и сроки рассчитаю после обсуждения задачи.</p>
+    <details name="service" open>
+      <summary><span class="roman" aria-hidden="true">I</span><span class="service-title">Сайт-визитка</span><span class="price">По запросу</span><span class="purpose">Для специалиста или студии</span></summary>
+      <div class="scope">
+        <p>Соберу на одной странице рассказ о вас, примеры работ и услуги. Помогу посетителю выбрать услугу и связаться с вами.</p>
+        <a href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer" aria-label="Обсудить в Telegram — Сайт-визитка">Обсудить в Telegram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </details>
+    <details name="service">
+      <summary><span class="roman" aria-hidden="true">II</span><span class="service-title">Лендинг</span><span class="price">По запросу</span><span class="purpose">Для запуска продукта или продвижения услуги</span></summary>
+      <div class="scope">
+        <p>Покажу, как работает продукт и кому он нужен. Продумаю путь от первого экрана до заявки или покупки, адаптирую страницу для телефона.</p>
+        <a href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer" aria-label="Обсудить в Telegram — Лендинг">Обсудить в Telegram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </details>
+    <details name="service">
+      <summary><span class="roman" aria-hidden="true">III</span><span class="service-title">Веб-сервис</span><span class="price">По запросу</span><span class="purpose">Для записи, заказов и личных кабинетов</span></summary>
+      <div class="scope">
+        <p>Спроектирую интерфейс и соберу нужные функции, от выбора времени до истории заказов. Объём серверной разработки и подключение внешних сервисов согласуем отдельно.</p>
+        <a href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer" aria-label="Обсудить в Telegram — Веб-сервис">Обсудить в Telegram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </details>
+    <details name="service">
+      <summary><span class="roman" aria-hidden="true">IV</span><span class="service-title">3D и анимация</span><span class="price">По запросу</span><span class="purpose">Для интерактивных сцен и презентаций</span></summary>
+      <div class="scope">
+        <p>Создам 3D-модель, настрою материалы, свет и движение камеры. Могу связать анимацию с прокруткой, как в этом замке, и адаптировать сцену для мобильных устройств.</p>
+        <a href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer" aria-label="Обсудить в Telegram — 3D и анимация">Обсудить в Telegram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </details>
+    <details name="service">
+      <summary><span class="roman" aria-hidden="true">V</span><span class="service-title">Своя идея</span><span class="price">По запросу</span><span class="purpose">Для проектов с нестандартной задачей</span></summary>
+      <div class="scope">
+        <p>Расскажите, что хотите сделать и для кого. Вместе определим, что проверить на прототипе, какие функции нужны в первой версии и сколько времени займёт разработка.</p>
+        <a href="https://t.me/opm_boy" target="_blank" rel="noopener noreferrer" aria-label="Обсудить в Telegram — Своя идея">Обсудить в Telegram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </details>
   </dialog>
   <dialog id="about" class="glass" aria-labelledby="about-title">
     <button class="close" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
     <h2 id="about-title">Я kissme</h2>
-    <p>Создаю сайты, моделирую в 3D и работаю с анимацией. Мне нравится придумывать, как посетитель будет двигаться по сайту.</p>
+    <p>Создаю сайты и веб-сервисы, моделирую в 3D и работаю с анимацией. Мне нравится придумывать, как посетитель будет двигаться по сайту.</p>
     <p>Для своего портфолио я выбрал готический замок. В каждом из трёх залов можно открыть одну из моих работ.</p>
     <a class="about-link" href="#contact" data-go="4">Обсудить проект <svg><use href="#arrow"/></svg></a>
   </dialog>

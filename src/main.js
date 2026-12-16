@@ -247,10 +247,20 @@
     setTimeout(()=>$('#feedback').textContent='',2400)
   }
   const fromHash=()=>sections.findIndex(el=>location.hash==='#'+el.id)
-  addEventListener('hashchange',()=>{if(fromHash()>=0)go(fromHash())})
+  const services=$('#services')
+  function readLocation(instant=false){
+    if(location.hash==='#services'){
+      $('dialog[open]')?.close()
+      services.showModal()
+    }else if(fromHash()>=0)go(fromHash(),instant)
+  }
+  services.addEventListener('close',()=>{
+    if(location.hash==='#services'&&!services.open)history.replaceState(null,'','#'+sections[current<0?0:current].id)
+  })
+  addEventListener('hashchange',()=>readLocation())
   resize()
-  if(fromHash()>=0)go(fromHash(),true)
-  else progress=target
+  progress=target
+  readLocation(true)
   updateMotion()
   requestAnimationFrame(frame)
   function fallback(){

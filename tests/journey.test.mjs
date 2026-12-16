@@ -78,3 +78,12 @@ test('The portfolio has no sound controls or playback',()=>{
     assert.doesNotMatch(code(file),/id="audio"|src\/audio\.js|window\.soundscape|new AudioContext\(/)
   }
 })
+
+test('All five services are accessible from the hero and both menus',()=>{
+  const section=html.split('<dialog id="services"')[1].split('</dialog>')[0]
+  assert.equal(html.match(/data-dialog="services"/g).length,3)
+  assert.deepEqual([...section.matchAll(/class="service-title">([^<]+)/g)].map(m=>m[1]),
+    ['Сайт-визитка','Лендинг','Веб-сервис','3D и анимация','Своя идея'])
+  assert.equal(section.match(/По запросу/g).length,5)
+  assert.equal(section.split('href="https://t.me/opm_boy"').length,6)
+})
