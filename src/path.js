@@ -28,7 +28,7 @@
       return x+(y-x)*u*u*(3-2*u)+(b-a)*u*(1-u)*((1-u)*tangents[i]-u*tangents[i+1])
     }
   }
-  const x=[[0,0]], z=[[0,54],[.6,32],[1.28,13.2],[1.9,6.6],[2.43,0],[2.97,-9.6]]
+  const x=[[0,0]], z=[[0,46.6],[.6,28],[1.28,13.2],[1.9,6.6],[2.43,0],[2.97,-9.6]]
   const yaw=[[0,0]], height=[[0,1.2],[1.05,1.75],[1.9,2.52],[2.6,2.3],[3,2.64]]
   rooms.forEach(({start:t,z:cz,side:s},i)=>{
     x.push([t-1.11,0],[t-.84,-s*.78],[t-.51,-s*5.2],[t,-s*11.1],[t+.84,-s*11.1],[t+1.35,-s*5.2],[t+1.68,-s*.78],[t+1.96,0])
@@ -40,5 +40,27 @@
   z.push([18.07,-85.9],[18.68,-94.6],[18.75,-94.6])
   height.push([17.90,2.55],[18.65,3.04])
   const coords=[x,height,z,yaw].map(curve)
-  window.Journey = {smooth,stops,rooms,pose:t=>coords.map(f=>f(t))}
+  // Pause short of the desk until the book clears the shelf.
+  const studyTime=t=>{
+    const u=stops[4]-Math.abs(t-stops[4])
+    return u+Math.max(0,u-15.09)*(.30/.51)
+  }
+  // Reserve more wheel travel for the flight without moving any doorway.
+  const toScroll=t=>t+Math.max(0,Math.min(1.86,t-15.09))
+  const fromScroll=v=>v-.5*Math.max(0,Math.min(3.72,v-15.09))
+  const walk=curve([[15.09,5.2],[15.31,7.58],[15.58,8.88],[15.73,9.65],[15.9,11.1]])
+  const pitch=.96,level=1.17,depth=6.38
+  const distance=(depth-5.9)/Math.cos(pitch)
+  function pose(t){
+    const p=coords.map(f=>f(t)),u=studyTime(t)
+    if(u>=15.09)p[0]=walk(u)
+    const enter=smooth(14.8,15.155,u)
+    if(enter){
+      const reading=smooth(15.58,15.9,u)
+      p[1]+=(1.72-p[1])*enter
+      p[1]+=(level+distance*Math.sin(pitch)-p[1])*reading
+    }
+    return p
+  }
+  window.Journey = {smooth,stops,rooms,pose,studyTime,toScroll,fromScroll,desk:{pitch,level,depth,distance}}
 })()

@@ -86,6 +86,12 @@ window.Regalia=(()=>{
       ctx.lineWidth=gap===23?3:1
       ctx.stroke(new Path2D('M'+gap+' 0V'+(885-gap)+'L128 '+(1017-gap*2)+'L'+(256-gap)+' '+(885-gap)+'V0'))
     }
+    ctx.fillStyle='#080505'
+    ctx.globalAlpha=.16
+    for(let line=0;line<1024;line+=3)ctx.fillRect(0,line,256,1)
+    ctx.globalAlpha=.094
+    for(let line=1;line<256;line+=2)ctx.fillRect(line,0,1,1024)
+    ctx.fillStyle=house.metal;ctx.globalAlpha=.94
     ctx.translate(128,466)
     engrave(ctx,index)
     for(const side of [1,-1]){
@@ -105,20 +111,23 @@ window.Regalia=(()=>{
     texture.anisotropy=4
     return texture
   }
-  function install(halls,chapels,rooms,maps,mesh,batch){
+  function install(halls,chapels,rooms,maps,mesh,batch,metal){
     const T=THREE
-    const metal=new T.MeshBasicMaterial({color:0xdfae6b,map:maps.gate})
-    const cloth=new T.PlaneGeometry(1,1,32,18)
+    const cloth=new T.PlaneGeometry(1,1,44,18)
     const {position,uv}=cloth.attributes
     const colors=[]
     for(let i=0;i<position.count;i++){
       const u=uv.getX(i),v=uv.getY(i)
-      const phase=u*tau*3.5+Math.sin(5*v+u*3)*.4
-      const fold=Math.sin(phase)+.37*Math.sin(phase*2.1)
-      const hem=Math.abs(u-.5)*.32*(1-v)**5
-      position.setXYZ(i,u-.5,v-1+hem,.074*fold+.07*(1-v))
+      const phase=u*tau*3.5+Math.sin(5*v+u*3)*.4+.32*(1-v)*Math.sin(9*u+4*v)
+      const fold=Math.sin(phase)+.37*Math.sin(phase*2.1)+.14*Math.sin(phase*3.9+v*5.)
+      const hem=(Math.abs(u-.5)*.32+.007*Math.sin(u*59))*(1-v)**5
+      const gather=.011*(1.-Math.cos(u*tau*5))*v**9
+      const curl=.042*Math.sin(u*12+v*2)*(1-v)**4
+      position.setXYZ(i,u-.5+.009*Math.sin(v*9)*(1-v),v-1+hem-gather,.074*fold*(1-.83*v**8)+.07*(1-v)+curl)
       const light=(.42+.26*Math.cos(phase)+.12*Math.sin(phase*2))*(.58+.55*Math.sin(v*3.14))
-      colors.push(light,light*.93,light*.87)
+      const edge=Math.abs(u-.5)**12*4096
+      const shade=light*(1-.34*v**11)
+      colors.push(shade+.068*edge,shade*.93+.046*edge,shade*.87+.026*edge)
     }
     cloth.setAttribute('color',new T.Float32BufferAttribute(colors,3))
     const fittings=new T.Group()
@@ -134,6 +143,10 @@ window.Regalia=(()=>{
         rod.rotation.y=angle
         rod.scale.setScalar(size)
         mesh(rod,new T.CylinderGeometry(.033,.033,1.38,8),metal).rotation.z=Math.PI/2
+        for(let i=0;i<=5;i++){
+          const hoop=mesh(rod,new T.TorusGeometry(.048,.008,4,10),metal,i*.2-.5,-.019,0)
+          hoop.rotation.y=Math.PI/2
+        }
         for(const s of [-1,1]){
           mesh(rod,new T.OctahedronGeometry(.096),metal,s*.72,0,0)
           mesh(rod,new T.CylinderGeometry(.047,.047,.095,8),metal,s*.58,0,0).rotation.z=Math.PI/2

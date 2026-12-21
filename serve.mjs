@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 const here=fileURLToPath(new URL('.',import.meta.url))
-const types={webp:'image/webp',jpg:'image/jpeg',woff2:'font/woff2',svg:'image/svg+xml',css:'text/css',html:'text/html',js:'text/javascript'}
+const types={webp:'image/webp',jpg:'image/jpeg',ttf:'font/ttf',woff2:'font/woff2',svg:'image/svg+xml',css:'text/css',html:'text/html',js:'text/javascript'}
 const port=Number(process.argv[2]||4173)
 createServer(async(req,res)=>{
   try{

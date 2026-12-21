@@ -5,7 +5,7 @@ window.buildForest=function(scene, maps) {
   const group=new T.Group()
   scene.add(group)
   const fly=buildRooks(group)
-  const plane=new T.PlaneGeometry(1,1)
+  const plane=new T.PlaneGeometry(1,1,6,3)
   function branch(z,tint){
     const material=new T.MeshBasicMaterial({map:maps.boughs,color:tint,transparent:true,
       fog:false,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,alphaTest:.02})
@@ -22,19 +22,19 @@ window.buildForest=function(scene, maps) {
     group.add(tree)
     return tree
   }
-  const left=branch(43,0x878891),right=branch(37,0x7d7e87)
+  const left=branch(35.6,0x878891),right=branch(29.6,0x7d7e87)
   function frame(tree,side,width,height,top,margin,horizon){
-    const u=(54-tree.position.z)/900
+    const u=(Journey.pose(0)[2]-tree.position.z)/818
     tree.scale.set(-side*height*u,height*u,1)
-    tree.position.x=side*(width*.5+margin-height*.5)*u
+    tree.position.x=side*(width*.62+margin-height*.5)*u
     tree.position.y=1.2+(horizon-top-height*.5)*u
   }
   function resize(aspect){
     const height=Math.min(941,1672/aspect), width=height*aspect
-    const horizon=height/2+270
-    const near=Math.min(height*1.22,width*.49)
-    frame(left,-1,width,near,-near*.069,near*.12,horizon)
-    frame(right,1,width,near*.74,-near*.082,near*.143,horizon)
+    const horizon=height/2+270+height*.19
+    const near=Math.min(height*1.35,width*.61)
+    frame(left,-1,width,near,-near*.165,near*.12,horizon)
+    frame(right,1,width,near*.74,-near*.134,near*.143,horizon)
     right.rotation.z=.12
   }
   // Bake band-limited noise once. Thin overlapping banks live on both
@@ -60,37 +60,67 @@ window.buildForest=function(scene, maps) {
       x=x*2+1.5;y=y*2+2
     }
     const edge=Math.max(0,1-(u*2-1)**2-(v*2-1)**2)
-    pixels.data.set([156,181,209,255*edge**1.7*Math.max(0,.39+d*.96)],i*4)
+    pixels.data.set([145,169,196,255*edge**1.6*Math.max(0,.36+d*1.14)],i*4)
   }
   ctx.putImageData(pixels,0,0)
   const texture=new T.CanvasTexture(map)
   texture.colorSpace=T.SRGBColorSpace
-  const layers=[]
-  for(const s of [-1,1]){
-    for(const [z,x,y,w,h,opacity] of [[2,25,5,50,14,.32],[13,13,1.3,30,8,.35],[24,14,2,27,6.2,.36],[34,7,.6,19,4.6,.33],[43,5,1.05,12,2.4,.31],[48,2.4,.62,9,1.7,.32],[51,1.6,.73,5.6,1.25,.25]]){
-      const mat=new T.MeshBasicMaterial({map:texture,forceSinglePass:true,fog:false,transparent:true,depthWrite:false})
-      const bank=new T.Mesh(plane,mat)
-      bank.scale.set(w*s,h*(s===1?1:-1),1)
-      bank.position.set(s*x,y,z+s*.24)
-      bank.rotation.z=.1*Math.sin(z*s)
-      bank.material.side=T.DoubleSide
-      bank.renderOrder=2
-      group.add(bank)
-      layers.push({bank,x:s*x,y,w,h,opacity,phase:z*s*2.15})
+  // All mist banks share one back-to-front pass. The shader advects each layer in world space.
+  const mist=new T.ShaderMaterial({
+    side:T.DoubleSide,forceSinglePass:true,transparent:true,depthWrite:false,
+    uniforms:{bank:{value:texture},seconds:{value:0}},
+    vertexShader:`
+      uniform float seconds;
+      varying vec2 st;
+      varying float strength;
+      varying float altitude;
+      void main(){
+        vec3 centre=instanceMatrix[3].xyz;
+        vec2 size=vec2(instanceMatrix[0].x,instanceMatrix[1].y);
+        float z=cameraPosition.z;
+        float phase=centre.z*sign(centre.x)*2.15;
+        vec2 drift=vec2(.105*sin(phase+seconds*.13),.085*sin(phase+seconds*.17));
+        vec3 p=centre+vec3(position.xy*size+abs(size)*drift,0.);
+        p.y+=.13*(p.x-centre.x)*sin(phase)+.095*size.y*sin(7.*uv.x+seconds*.19+phase);
+        strength=instanceColor.r*smoothstep(.2,max(1.,abs(size.x)*.15),z-centre.z);
+        altitude=smoothstep(4.,20.,centre.y);
+        st=uv+.045*sin(uv.yx*6.+seconds*.22+phase)*uv*(1.-uv)*4.;
+        gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+      }`,
+    fragmentShader:`
+      uniform sampler2D bank;
+      uniform float seconds;
+      varying vec2 st;
+      varying float strength;
+      varying float altitude;
+      void main(){
+        vec4 cloud=texture2D(bank,st);
+        vec3 tint=mix(cloud.rgb,vec3(.16,.236,.34),altitude);
+        gl_FragColor=vec4(tint,cloud.a*strength);
+        #include <colorspace_fragment>
+      }`
+  })
+  const layers=[[-26,31,34,65,21,.39],[-9,21,24,49,12,.41],
+    [-2,21,15,36,14,.23],[4,19,5.6,33,12,.27],[14,12,1.1,26,6,.23],
+    [26,10,1.4,22,4,.19],[37,6,.65,15,3,.23],[46,3,.66,9,1.7,.26],[51,1.6,.73,5.6,1.25,.18]]
+  const banks=new T.InstancedMesh(plane,mist,layers.length*2)
+  banks.frustumCulled=false
+  banks.renderOrder=2
+  group.add(banks)
+  layers.forEach(([z,x,y,w,h,opacity],j)=>{
+    for(const s of [-1,1]){
+      const i=j*2+(s+1)/2
+      banks.setMatrixAt(i,new T.Matrix4().makeScale(w*s,h*s,1).setPosition(s*x,y,z+s*.24))
+      banks.setColorAt(i,new T.Color(opacity,0,0))
     }
-  }
+  })
   function update(z,time){
     group.visible=z>2
     if(!group.visible)return
     fly(time)
-    for(const {bank,x,y,w,h,opacity,phase} of layers){
-      const distance=z-bank.position.z
-      bank.visible=distance>.2
-      if(!bank.visible)continue
-      bank.position.x=x+w*.125*Math.sin(phase+time*(.095+.002*z))
-      bank.position.y=y+h*.085*Math.sin(phase+time*.17)
-      bank.material.opacity=opacity*Journey.smooth(.2,Math.max(1,w*.15),distance)
-    }
+    mist.uniforms.seconds.value=time
+    banks.count=layers.length*2
+    while(banks.count && layers[banks.count/2-1][0]>z+.04)banks.count-=2
   }
   return {resize,update}
 }

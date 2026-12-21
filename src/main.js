@@ -16,8 +16,9 @@
   const shortRoute=()=>motionLimited||flat
   const readScroll=()=>shortRoute()
     ? stops[Math.min(last,Math.max(0,Math.round(scrollY/unit)))]
-    : Math.max(0,Math.min(duration,scrollY/unit))
+    : Math.max(0,Math.min(duration,Journey.fromScroll(scrollY/unit)))
   const dust=$('#embers'),ctx=dust.getContext('2d')
+  const rain=Array.from({length:5},()=>Array.from({length:38},()=>[Math.random(),Math.random()]))
   const particles=Array.from({length:94},()=>Array.from({length:5},()=>Math.random()))
   let pointerX=0,pointerY=0,driftX=0,driftY=0
   addEventListener('pointermove',ev=>{
@@ -32,6 +33,26 @@
     ctx.clearRect(0,0,w,h)
     ctx.globalCompositeOperation='lighter'
 
+    if(t<2.35){
+      const wind=.14+.055*Math.sin(seconds*.67)
+      ctx.strokeStyle='#bcd6ef'
+      ctx.lineWidth=.8
+      // Share a path between raindrops on the same depth plane.
+      for(let i=0;i<rain.length;i++){
+        const depth=(i+.5)/rain.length
+        const fall=seconds*(.29+.53*depth)+.16*t
+        const streak=(.006+.018*depth)*h
+        ctx.globalAlpha=(.05+.16*depth)*(1-smooth(1.45,2.35,t))
+        ctx.beginPath()
+        for(const [u,v] of rain[i]){
+          const y=(v+fall)%1
+          const x=(u+2-(fall*.13)%1-wind*y*.26)%1
+          ctx.moveTo(x*w,y*h)
+          ctx.lineTo(x*w-wind*streak,y*h+streak)
+        }
+        ctx.stroke()
+      }
+    }
     const count=Math.min(particles.length,Math.ceil(w*h/8400))
     for(let i=0;i<count;i++){
       const [a,b,c,d,e]=particles[i]
@@ -55,10 +76,10 @@
     const routeChanged=root.classList.contains('compact')!==shortRoute()
     root.classList.toggle('compact',shortRoute())
     const priorUnit=unit
-    unit=(root.scrollHeight-innerHeight)/(shortRoute()?last:duration)
+    unit=(root.scrollHeight-innerHeight)/(shortRoute()?last:Journey.toScroll(duration))
     if(priorUnit && (routeChanged||Math.abs(unit-priorUnit)>1))scrollTarget(target)
     else target=readScroll()
-    const scale=Math.min(1,1440/innerWidth)
+    const scale=Math.min(1,Math.sqrt(850000/(innerWidth*innerHeight)))
     dust.width=innerWidth*scale;dust.height=innerHeight*scale
     world?.resize()
     lastDraw=lastDust=-1
@@ -85,6 +106,7 @@
     const directions=['Листайте вниз','Ко второй работе','К третьей работе','В мастерскую','К трону','К началу']
     advance.querySelector('span').textContent=directions[index]
     advance.title=directions[index]
+    if(!touring)tourLabel()
     advance.setAttribute('aria-label',back?'Вернуться к воротам':index===4?'К контактам':index===3?'К услугам':'К следующему проекту')
   }
   function update(t){
@@ -93,7 +115,7 @@
     const intro=1-smooth(.19,.78,t)
     const end=smooth(duration-.64,duration-.16,t)
     const alpha=[intro,...rooms.map(({start:s},i)=>i===3
-      ?smooth(s-.76,s-.54,t)*(1-smooth(s+1.38,s+1.60,t))
+      ?smooth(15.59,15.60,t)*(1-smooth(16.44,16.45,t))
       :smooth(s-.46,s-.02,t)*(1-smooth(s+.88,s+1.30,t))),end]
     $('#view').style.setProperty('--hero',intro)
     const segment=stops.findIndex(stop=>stop>Math.max(0,t))
@@ -116,7 +138,7 @@
     pause.setAttribute('aria-pressed',String(paused))
     pause.title=paused?'Включить эффекты':'Остановить эффекты'
     pause.setAttribute('aria-label',pause.title)
-    pause.querySelector('path').setAttribute('d',paused?'M6 4v16l13-8Z':'M8 5v14M16 5v14')
+    pause.querySelector('path').setAttribute('d',paused?'M3 3l18 18M4 10l-2 2 7 3 3 7 2-5M10 6l2-4 3 7 7 3-4 2':'M8 5v14M16 5v14')
     lastDust=lastDraw=-1
   }
   function nearest(t){
@@ -124,7 +146,7 @@
   }
   function scrollTarget(t){
     target=shortRoute()?nearest(t):t
-    window.scrollTo(0,(shortRoute()?stops.indexOf(target):target)*unit)
+    window.scrollTo(0,(shortRoute()?stops.indexOf(target):Journey.toScroll(target))*unit)
   }
   function go(i,instant=false){
     $('dialog[open]')?.close()
@@ -133,6 +155,8 @@
     if(shortRoute()||instant||Math.abs(stop-progress)<.02){
       trip=null
       scrollTarget(stop);progress=stop;lastDraw=-1
+    }else if(i===4 && progress<14.94){
+      trip={from:progress,to:stop,start:performance.now(),duration:progress<11?4700:5700,study:true}
     }else if(Math.abs(stop-progress)>5.25){
       // Distant map destinations skip intermediate rooms.
       trip={from:progress,to:stop,start:performance.now(),duration:820,skip:true}
@@ -141,9 +165,42 @@
     }
     try {history.replaceState(null,'','#'+sections[i].id)}catch{}
   }
+  const tour=$('.tour')
+  let touring=false,remaining=0
+  function tourLabel(){
+    const replay=current===last
+    tour.title=touring?'Остановить экскурсию':replay?'Повторить экскурсию':'Начать экскурсию'
+    tour.setAttribute('aria-label',tour.title)
+    tour.querySelector('span').textContent=touring?'Остановить':replay?'Повторить':'Экскурсия'
+  }
+  function setTour(active){
+    if(!active)$('main').style.removeProperty('opacity')
+    touring=active
+    tour.setAttribute('aria-pressed',String(active))
+    tourLabel()
+    tour.querySelector('path').setAttribute('d',active?'M13 13H23V23H13Z':'M15 11.5 24 18 15 24.5Z')
+    tour.style.setProperty('--remaining',0)
+    remaining=0
+  }
+  function nextLeg(){
+    const next=stops.findIndex(stop=>stop>progress+.015)
+    if(next<0){setTour(false);return}
+    go(next)
+    remaining=next===4?11:6
+  }
+  tour.onclick=()=>{
+    if(touring){
+      trip=null
+      setTour(false)
+      return
+    }
+    if(current===last)go(0,true)
+    setTour(true)
+    nextLeg()
+  }
   let modalOpen=false
   function frame(now){
-    const dt=Math.min(.09,(now-lastFrame)/1000)
+    const elapsed=(now-lastFrame)/1000,dt=Math.min(.09,elapsed)
     lastFrame=now
     if(!paused && !modalOpen){
       sceneTime+=dt
@@ -151,9 +208,28 @@
       driftX+=(pointerX-driftX)*follow
       driftY+=(pointerY-driftY)*follow
     }
+    if(touring && !trip && !modalOpen && (!world || world.interiorReady)){
+      if(progress>=duration-.015)setTour(false)
+      else{
+        remaining=Math.max(0,remaining-elapsed)
+        tour.style.setProperty('--remaining',remaining/(current===4?11:6))
+        if(!remaining)nextLeg()
+      }
+    }
     if(trip){
       const k=Math.min(1,(now-trip.start)/trip.duration)
-      if(trip.skip){
+      if(trip.study){
+        const lead=trip.from<11?.18:.34
+        if(trip.from<11 && k<lead){
+          progress=k<lead/2?trip.from:14.94
+          $('main').style.opacity=1-Math.sin(Math.PI*k/lead)
+        }else{
+          $('main').style.removeProperty('opacity')
+          progress=k<lead?trip.from+(14.94-trip.from)*smooth(0,lead,k)
+            :14.94+(15.61-14.94)*smooth(lead,1,k)
+          if(k>=1)progress=trip.to
+        }
+      }else if(trip.skip){
         progress=k<.5?trip.from:trip.to
         $('main').style.opacity=1-Math.sin(Math.PI*k)
         if(k>=1)$('main').style.removeProperty('opacity')
@@ -184,11 +260,14 @@
       world?.settle(progress,sceneTime)
       lastMove=0
     }
-    if(world && (changed||(!paused && !modalOpen && (progress<1.6 || (lastMove&&!still)) && now-lastDust>=40))){
+    const followPointer=(progress>17.76 || (still && still!==rooms[3])) &&
+      Math.abs(pointerX-driftX)+Math.abs(pointerY-driftY)>.002
+    const animate=!paused && !modalOpen && now-lastDust>=40
+    if(world && (changed || (animate && (progress<1.6 || followPointer || (lastMove&&!still))))){
       world.draw(progress,sceneTime,dt,changed,driftX,driftY)
       if(!root.classList.contains('ready'))root.classList.add('ready')
     }
-    if(lastDust<0 || (!paused && !modalOpen && now-lastDust>=40) || (changed&&paused)){
+    if(lastDust<0 || animate || (changed&&paused)){
       atmosphere(progress,sceneTime)
       lastDust=now
     }
@@ -200,11 +279,14 @@
     if(!trip)target=readScroll()
   },{passive:true})
   for(const event of ['touchstart','wheel','pointerdown','keydown']){
-    addEventListener(event,()=>{
-      if(trip?.skip)$('main').style.removeProperty('opacity')
+    addEventListener(event,e=>{
+      if(event!=='wheel' && e.target.closest?.('.tour') && (event!=='keydown'||['Enter',' '].includes(e.key)))return
+      if(touring)setTour(false)
+      if(trip?.skip||trip?.study)$('main').style.removeProperty('opacity')
       trip=null
     },{passive:true})
   }
+  $('.codex').addEventListener('pagechange',()=>{lastDraw=-1})
   addEventListener('resize',resize)
   for(const link of links)link.addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey)return
@@ -277,30 +359,34 @@
     fs.querySelector('path').setAttribute('d',full()?'M9 3v6H3m12-6v6h6m-6 12v-6h6M9 21v-6H3':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6')
   })
   let clearCopy
-  const copyIcon=$('#copy svg').innerHTML
-  $('#copy').onclick=async()=>{
+  const copyIcon=$('.copy svg').innerHTML
+  for(const button of document.querySelectorAll('.copy'))button.onclick=async()=>{
     clearTimeout(clearCopy)
-    const email=$('.email a')
+    const contact=button.previousElementSibling
+    for(const icon of document.querySelectorAll('.copy svg'))icon.innerHTML=copyIcon
     try{
-      await navigator.clipboard.writeText(email.textContent)
-      $('#feedback').textContent='Почта скопирована'
-      $('#copy svg').innerHTML='<path d="M4 12l5 5L20 6"/>'
+      await navigator.clipboard.writeText(contact.textContent)
+      $('#feedback').textContent=contact.matches('.telegram')?'Ник скопирован':'Почта скопирована'
+      button.querySelector('svg').innerHTML='<path d="M4 12l5 5L20 6"/>'
     }catch{
       const range=document.createRange()
-      range.selectNodeContents(email)
+      range.selectNodeContents(contact)
       getSelection().removeAllRanges();getSelection().addRange(range)
       $('#feedback').textContent='Выделено для копирования'
     }
     clearCopy=setTimeout(()=>{
       $('#feedback').textContent=''
-      $('#copy svg').innerHTML=copyIcon
+      button.querySelector('svg').innerHTML=copyIcon
     },2400)
   }
   const fromHash=()=>sections.findIndex(el=>location.hash==='#'+el.id)
   function readLocation(instant=false){
     if(fromHash()>=0)go(fromHash(),instant)
   }
-  addEventListener('hashchange',()=>readLocation())
+  addEventListener('hashchange',()=>{setTour(false);readLocation()})
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && touring){trip=null;setTour(false)}
+  })
   resize()
   progress=target
   readLocation(true)
@@ -310,7 +396,8 @@
     canvas.style.opacity=0
     $('.hero .wrap').style.removeProperty('transform')
     for(const link of all('.projection'))link.removeAttribute('style')
-    $('.codex').removeAttribute('style')
+    $('.turn-leaf').hidden=true
+    for(const b of all('.codex a,.codex button')){b.hidden=false;b.removeAttribute('style')}
     for(const room of all('.room')){
       room.style.removeProperty('--corner-x')
       room.style.removeProperty('--corner-y')

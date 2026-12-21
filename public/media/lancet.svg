@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="2048" viewBox="0 0 768 2048">
+  <defs>
+    <linearGradient id="blue" x2=".92" y2=".41">
+      <stop stop-color="#496383"/><stop offset=".38" stop-color="#a2c6da"/><stop offset="1" stop-color="#587eac"/>
+    </linearGradient>
+    <radialGradient id="milk">
+      <stop stop-color="#e9ecdd"/><stop offset=".67" stop-color="#a5c9d9"/><stop offset="1" stop-color="#7499af"/>
+    </radialGradient>
+    <pattern id="diamonds" patternUnits="userSpaceOnUse" width="96" height="144">
+      <rect width="96" height="144" fill="#819fba"/>
+      <path d="M48 0L96 72 48 144 0 72Z" fill="url(#blue)" stroke="#141d30" stroke-width="6"/>
+      <path d="M48 56L60 72 48 88 36 72Z" fill="#465d80" stroke="#15192d" stroke-width="4"/>
+    </pattern>
+    <g id="foil" stroke="#162034" stroke-linejoin="round">
+      <path d="M0-130C-25-81-89-63-87 0S-20 92 0 130C20 92 87 63 87 0S25-81 0-130Z" fill="#354e70" stroke-width="8"/>
+      <path d="M0-106C-10-58-69-54-69 0S-10 58 0 106C10 58 69 54 69 0S10-58 0-106Z" fill="url(#milk)" stroke-width="5"/>
+      <path d="M0-83Q-24-47-10-26C-54-58-74 25-24 13Q-50 54 0 78Q50 54 24 13C74 25 54-58 10-26Q24-47 0-83Z" fill="url(#blue)" stroke-width="6"/>
+      <path d="M0-78V77M-46-19L46 39M46-19L-46 39" fill="none" stroke-width="4"/>
+      <circle r="22" fill="#c6ab75" stroke-width="6"/><path d="M0-12L9 0 0 12-9 0Z" fill="#ffe2a1" stroke-width="3"/>
+    </g>
+    <g id="vine" stroke="#152139">
+      <path d="M0 0C0 141 125 120 125 240S0 339 0 480" stroke-width="12" fill="none"/>
+      <path d="M60 124Q-8 131 4 218Q20 172 88 173Q80 137 60 124ZM125 240Q45 215 73 180Q124 191 125 240Z" fill="url(#milk)" stroke-width="6"/>
+      <path d="M30 374Q16 288 96 280Q56 310 30 374Z" fill="#ced6d5" stroke-width="6"/>
+      <path d="M110 151Q64 69 119 49Q130 84 110 151Z" fill="#baa06a" stroke-width="6"/>
+    </g>
+    <pattern id="tracery" width="384" height="480" patternUnits="userSpaceOnUse">
+      <rect width="384" height="480" fill="url(#diamonds)"/>
+      <use xlink:href="#vine" x="43"/><use xlink:href="#vine" transform="translate(341) scale(-1 1)"/>
+      <use xlink:href="#foil" transform="translate(192 120) scale(1.06 .92)"/>
+      <use xlink:href="#foil" transform="translate(192 360) scale(.87 .91) rotate(180)"/>
+      <path d="M0 240H384M0 0H384" stroke="#19202a" stroke-width="8"/>
+    </pattern>
+    <pattern id="border" width="36" height="96" patternUnits="userSpaceOnUse">
+      <rect width="36" height="96" fill="#354867"/>
+      <path d="M18 4L34 48 18 92 2 48Z" stroke="#171a28" stroke-width="5" fill="#c2a671"/>
+      <circle cx="18" cy="48" r="8" fill="url(#milk)" stroke="#171a28" stroke-width="4"/>
+    </pattern>
+    <g id="petal" stroke="#151b2d" stroke-width="6">
+      <path d="M0-12 Q-65-63 0-127 Q65-63 0-12Z" fill="url(#milk)"/>
+      <path d="M0-29 Q-28-63 0-100 Q28-63 0-29Z" fill="#435b82"/>
+      <path d="M0-53V-126" fill="none" stroke-width="4"/>
+    </g>
+    <g id="pair">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(45)"/>
+    </g>
+    <pattern id="medallions" width="384" height="576" patternTransform="translate(0 60) scale(1 .833333)" patternUnits="userSpaceOnUse">
+      <rect width="384" height="576" fill="url(#diamonds)"/>
+      <path d="M192 0L358 288 192 576 26 288Z" fill="#293d5c" stroke="#131d2b" stroke-width="14"/>
+      <path d="M192 0L358 288 192 576 26 288Z" fill="none" stroke="#af9766" stroke-width="5"/>
+      <path d="M36 0L348 576M348 0L36 576" stroke="#192437" stroke-width="9"/>
+      <use xlink:href="#foil" transform="translate(192 0)"/>
+      <use xlink:href="#foil" transform="translate(192 576)"/>
+      <g transform="translate(192 288) scale(1 1.16)">
+        <circle r="141" fill="url(#blue)" stroke="#11192d" stroke-width="13"/>
+        <circle r="132" fill="none" stroke="#b79b70" stroke-width="5"/>
+        <use xlink:href="#pair"/><use xlink:href="#pair" transform="rotate(90)"/>
+        <use xlink:href="#pair" transform="rotate(180)"/><use xlink:href="#pair" transform="rotate(270)"/>
+        <circle r="35" fill="#cfa866" stroke="#191d2d" stroke-width="8"/>
+        <path d="M0-27L22 0 0 27-22 0Z" fill="#863931" stroke="#192034" stroke-width="5"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="384" height="2048" fill="url(#tracery)"/>
+  <path d="M0 0H36V2048H0ZM348 0H384V2048H348Z" fill="url(#border)" stroke="#131927" stroke-width="9"/>
+  <g transform="translate(384)">
+    <rect width="384" height="2048" fill="url(#medallions)"/>
+    <path d="M0 0H36V2048H0ZM348 0H384V2048H348Z" fill="url(#border)" stroke="#131927" stroke-width="9"/>
+  </g>
+</svg>

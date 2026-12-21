@@ -29,6 +29,22 @@ window.setupExhibits=function(){
   function draw(destination){
     ctx.fillStyle='#b39a6c'
     ctx.clearRect(0,0,320,440)
+    ctx.save()
+    ctx.translate(52,58)
+    for(const radius of [20,24]){
+      ctx.beginPath()
+      ctx.arc(0,0,radius,0,2*Math.PI)
+      ctx.strokeStyle='#87683d'
+      ctx.lineWidth=.8
+      ctx.stroke()
+    }
+    for(let j=0;j<8;j++){
+      const tip=j%2?15:31
+      stroke('M-4 0L0 -'+tip+'L4 0Z',.9,'#cfab70')
+      ctx.fill(new Path2D('M-4 0L0 -'+tip+'V0Z'))
+      ctx.rotate(Math.PI/4)
+    }
+    ctx.restore()
     stroke('M130 376V75L113 57V25L137 7H183L207 25V57L190 75V376',3)
     stroke('M136 380V72L119 54V28L140 13H180L201 28V54L184 72V380')
     for(let y=73;y<370;y+=37){
@@ -63,12 +79,14 @@ window.setupExhibits=function(){
     }
     for(const [i,pin] of pins.entries()){
       pin.classList.toggle('here',i===current)
+      pin.setAttribute('aria-current',i===current?'location':'false')
       pin.classList.toggle('chosen',i===destination)
       links[i].classList.toggle('chosen',i===destination && i!==current)
     }
   }
   for(const [i,link] of links.entries()){
     const name=link.textContent.trim()
+    link.dataset.name=name
     const caption=document.createElement('span')
     caption.textContent=name
     const detail=document.createElement('small')
@@ -116,6 +134,7 @@ window.setupExhibits=function(){
   }
   function locate(index){
     current=index
+    document.querySelector('#map .location').textContent='Вы здесь · '+links[index].dataset.name
     draw(index)
   }
 
@@ -123,6 +142,17 @@ window.setupExhibits=function(){
   const port=dialog.querySelector('.view-port')
   const photo=port.querySelector('img')
   const zoom=dialog.querySelector('.zoom')
+  const plates=rooms.map((room,i)=>{
+    const button=document.createElement('button')
+    button.setAttribute('aria-label',room.querySelector('h2').textContent)
+    button.title=button.getAttribute('aria-label')
+    const thumb=room.querySelector('img').cloneNode()
+    thumb.alt=''
+    button.append(thumb)
+    button.onclick=()=>show(i)
+    dialog.querySelector('.plates').append(button)
+    return button
+  })
   let index=0
   function magnify(enlarge,x=.5,y=.5){
     port.classList.toggle('enlarged',enlarge)
@@ -136,6 +166,9 @@ window.setupExhibits=function(){
     drag=null
     index=(i+rooms.length)%rooms.length
     const room=rooms[index]
+    plates.forEach((plate,n)=>plate.setAttribute('aria-pressed',String(n===index)))
+    dialog.style.setProperty('--cloth',Regalia.houses[index].cloth)
+    dialog.style.setProperty('--thread',Regalia.houses[index].metal)
     const original=room.querySelector('img')
     photo.alt=original.alt
     photo.src=original.src
@@ -143,6 +176,7 @@ window.setupExhibits=function(){
     dialog.querySelector('p').textContent=original.alt
     dialog.querySelector('a').href=room.querySelector('.projection').href
     magnify(false)
+    photo.animate?.([{opacity:.45},{opacity:1}],matchMedia('(prefers-reduced-motion: reduce)').matches?0:230)
   }
   dialog.querySelector('.prev').onclick=()=>show(index-1)
   dialog.querySelector('.next').onclick=()=>show(index+1)
@@ -167,6 +201,20 @@ window.setupExhibits=function(){
     const rect=photo.getBoundingClientRect()
     magnify(!port.classList.contains('enlarged'),(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height)
   }
+  let swipe
+  port.addEventListener('touchstart',e=>{
+    swipe=e.touches.length===1 && !port.classList.contains('enlarged')?e.touches[0]:null
+  },{passive:true})
+  port.addEventListener('touchend',e=>{
+    if(!swipe)return
+    const dx=e.changedTouches[0].clientX-swipe.clientX
+    const dy=e.changedTouches[0].clientY-swipe.clientY
+    swipe=null
+    if(Math.abs(dx)>55 && Math.abs(dx)>2*Math.abs(dy)){
+      e.preventDefault()
+      show(index+(dx<0?1:-1))
+    }
+  },{passive:false})
   dialog.onkeydown=e=>{
     if(e.ctrlKey||e.metaKey||e.altKey||port.classList.contains('enlarged'))return
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
